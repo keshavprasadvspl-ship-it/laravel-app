@@ -236,6 +236,14 @@
     /* Sidebar Header on Category Archives */
     .archive-right-sidebar .elementor-element-5dcd9cb {
         margin: 0 !important;
+        padding: 0 !important;
+    }
+    .archive-right-sidebar .elementor-element-5dcd9cb > .elementor-widget-container {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: none !important;
+        background-color: transparent !important;
+        background-image: none !important;
     }
     .archive-right-sidebar .elementor-element-5dcd9cb .elementor-heading-title {
         color: #FFFFFF !important;

@@ -238,8 +238,24 @@
     }
 
     /* Products Range Sidebar Header */
+    .elementor-element-e64c1d7 {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    .elementor-element-e64c1d7 > .elementor-widget-container {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: none !important;
+        background-color: transparent !important;
+        background-image: none !important;
+    }
+    .elementor-element-bb74f12 > .elementor-widget-container {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
     .elementor-element-e64c1d7 .elementor-heading-title {
         background-color: #73001B !important;
+        background-image: linear-gradient(180deg, #941533 0%, #74001B 100%) !important;
         color: #ffffff !important;
         font-family: "Poppins", sans-serif !important;
         font-size: 19px !important;
@@ -248,6 +264,8 @@
         padding: 10px 15px !important;
         margin: 0 !important;
         border-radius: 4px 4px 0 0 !important;
+        letter-spacing: 0.5px !important;
+        line-height: 1.3 !important;
     }
     .sidebar-tree-container {
         border: none !important;

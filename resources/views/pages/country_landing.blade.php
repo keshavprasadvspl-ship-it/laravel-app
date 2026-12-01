@@ -110,6 +110,22 @@
         text-transform: none !important;
     }
 
+    .country-intro-sidebar .bellows-sidebar-header {
+        display: block !important;
+        background-color: #73001B !important;
+        background-image: linear-gradient(180deg, #941533 0%, #74001B 100%) !important;
+        color: #ffffff !important;
+        padding: 10px 15px !important;
+        font-family: 'Poppins', sans-serif !important;
+        font-size: 19px !important;
+        font-weight: 600 !important;
+        text-transform: uppercase !important;
+        border-radius: 4px 4px 0 0 !important;
+        letter-spacing: 0.5px !important;
+        line-height: 1.3 !important;
+        margin: 0 !important;
+    }
+
     /* Headings in Main Body */
     .country-page-wrap h1,
     .country-page-wrap h2,
