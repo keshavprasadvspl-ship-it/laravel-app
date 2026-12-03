@@ -597,14 +597,20 @@ class PageController extends Controller
             $content = str_replace($mapMatch[0], $destRow, $content);
         }
 
-        // 8. Ensure image src uses fast static /uploads/ when on disk, or direct CDN URL when absent
+        // 8. Ensure image src uses fast static /uploads/ when on disk (including unsuffixed full file for -WxH thumbs), or direct CDN URL
         $content = preg_replace_callback('/<img([^>]+)src="([^"]+)"([^>]*)>/i', function($m) {
             $src = $m[2];
             if (preg_match('#(?:wp-content/)?uploads/(.+)$#i', $src, $um)) {
                 $relPath = ltrim($um[1], '/');
-                $localRel = '/uploads/' . $relPath;
                 $liveFallback = 'https://sdinternational.com/wp-content/uploads/' . $relPath;
-                $finalSrc = file_exists(public_path('uploads/' . $relPath)) ? $localRel : $liveFallback;
+                $unsuffixedRel = preg_replace('/-\d+x\d+(?=\.[a-z]+$)/i', '', $relPath);
+                if (file_exists(public_path('uploads/' . $relPath))) {
+                    $finalSrc = '/uploads/' . $relPath;
+                } elseif ($unsuffixedRel !== $relPath && file_exists(public_path('uploads/' . $unsuffixedRel))) {
+                    $finalSrc = '/uploads/' . $unsuffixedRel;
+                } else {
+                    $finalSrc = $liveFallback;
+                }
             } else {
                 $cleanPath = preg_replace('#^https?://[^/]+#', '', $src);
                 if (!str_starts_with($cleanPath, '/')) $cleanPath = '/' . $cleanPath;
