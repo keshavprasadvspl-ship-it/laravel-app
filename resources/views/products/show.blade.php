@@ -105,35 +105,40 @@
         line-height: 1.4 !important;
     }
 
-    /* Short Description - Exact SD International Parity (Merriweather 18px, transparent, borderless) */
-    .elementor-element-e21bf1e > .elementor-widget-container {
+    /* Short Description - Exact SD International Parity (#FAFAFA box, 30px 0px radius, Merriweather 18px) */
+    .elementor-element-e21bf1e {
         margin: 0 0 20px 0 !important;
-        padding: 0 !important;
-        background-color: transparent !important;
-        border: none !important;
-        border-radius: 0 !important;
+    }
+    .elementor-element-e21bf1e > .elementor-widget-container {
+        margin: 0 !important;
+        padding: 20px 20px 3px 20px !important;
+        background-color: #FAFAFA !important;
+        border-style: solid !important;
+        border-width: 0px !important;
+        border-color: #0a0909 !important;
+        border-radius: 30px 0px 30px 0px !important;
         box-shadow: none !important;
     }
     .elementor-element-e21bf1e .woocommerce-product-details__short-description {
         font-family: 'Merriweather', serif !important;
         font-size: 18px !important;
         font-weight: 400 !important;
-        line-height: 1.85 !important;
+        line-height: 1.857142857 !important;
         color: #0a0909 !important;
         background-color: transparent !important;
         border: none !important;
         border-radius: 0 !important;
         padding: 0 !important;
-        margin: 0 0 20px 0 !important;
+        margin: 0 !important;
         box-shadow: none !important;
     }
     .elementor-element-e21bf1e .woocommerce-product-details__short-description p {
         font-family: 'Merriweather', serif !important;
         font-size: 18px !important;
         font-weight: 400 !important;
-        line-height: 1.85 !important;
+        line-height: 1.857142857 !important;
         color: #0a0909 !important;
-        margin: 0 0 20px 0 !important;
+        margin: 0 0 1.75em 0 !important;
     }
     .elementor-element-e21bf1e .woocommerce-product-details__short-description img {
         max-width: 100%;
