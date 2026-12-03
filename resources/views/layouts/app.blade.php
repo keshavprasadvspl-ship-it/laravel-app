@@ -1446,30 +1446,48 @@ html, body {
     font-size: 12px !important;
 }
 
-/* Section 7: Pre-Footer Banner */
+/* Section 7: Office Contacts & Google Maps (Elementor Section 5a5c4582) */
 .elementor-element-5a5c4582 {
-    background: linear-gradient(180deg, #C49F6A 0%, #966F37 100%) !important;
-    padding: 30px 0 !important;
+    background-color: #FFFFFF !important;
+    background-image: none !important;
+    margin-top: -30px !important;
+    margin-bottom: 0 !important;
+    padding: 74px 0px 80px 0px !important;
     width: 100% !important;
 }
 .elementor-element-5a5c4582 > .elementor-container {
     max-width: 1240px !important;
+    width: 100% !important;
     margin: 0 auto !important;
-    padding: 0 15px !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
 }
-.elementor-element-5a5c4582 .elementor-row {
+.elementor-element-5a5c4582 > .elementor-container > .elementor-row {
     display: flex !important;
     flex-direction: row !important;
-    align-items: center !important;
-    justify-content: space-between !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
     width: 100% !important;
 }
-.elementor-element-5a5c4582 .elementor-button {
-    background: #64141F !important;
-    color: #ffffff !important;
-    font-weight: 600 !important;
-    border-radius: 4px !important;
-    padding: 10px 22px !important;
+@media (min-width: 768px) {
+    .elementor-element-5a5c4582 .elementor-element-7514fbfe {
+        width: 52.984% !important;
+        flex: 0 0 52.984% !important;
+    }
+    .elementor-element-5a5c4582 .elementor-element-6d0db1d5 {
+        width: 46.976% !important;
+        flex: 0 0 46.976% !important;
+    }
+}
+.elementor-element-57e6817 > .elementor-container {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+.elementor-element-5a5c4582 .elementor-element-349690b0 iframe {
+    height: 450px !important;
+    width: 100% !important;
 }
 
 /* Footer Section 2c99f6d */
@@ -1995,25 +2013,26 @@ html, body {
     }
 
     .elementor-element-5a5c4582 {
-        padding: 20px 0 !important;
+        padding: 35px 15px !important;
+        margin-top: 0 !important;
     }
-    .elementor-element-5a5c4582 .elementor-row {
+    .elementor-element-5a5c4582 > .elementor-container > .elementor-row {
         flex-direction: column !important;
-        align-items: center !important;
-        text-align: center !important;
-        gap: 12px !important;
+        align-items: stretch !important;
+        text-align: left !important;
+        gap: 20px !important;
     }
     .elementor-element-5a5c4582 .elementor-column {
         width: 100% !important;
         flex: 0 0 auto !important;
         max-width: 100% !important;
-        text-align: center !important;
+        text-align: left !important;
     }
-    .elementor-element-5a5c4582 .elementor-heading-title,
-    .elementor-element-5a5c4582 p,
-    .elementor-element-5a5c4582 .elementor-social-icons-wrapper {
-        text-align: center !important;
-        justify-content: center !important;
+    .elementor-element-5a5c4582 .elementor-element-7514fbfe > .elementor-element-populated > .elementor-widget-wrap {
+        padding: 10px !important;
+    }
+    .elementor-element-5a5c4582 .elementor-element-349690b0 iframe {
+        height: 300px !important;
     }
 
     .elementor-element-2c99f6d {
