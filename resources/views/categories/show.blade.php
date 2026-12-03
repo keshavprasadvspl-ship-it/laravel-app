@@ -92,7 +92,7 @@
         color: #000000;
         font-family: 'Poppins', sans-serif;
         font-size: 15px;
-        line-height: 1.7;
+        line-height: 1.857142857;
     }
 
     .category-inner-banner-row {
@@ -172,7 +172,7 @@
     .category-intro-text {
         font-family: 'Poppins', sans-serif;
         font-size: 15px;
-        line-height: 1.7;
+        line-height: 1.857142857;
         color: #1e293b;
     }
 
@@ -182,7 +182,7 @@
         font-size: 29px !important;
         font-weight: 600 !important;
         color: #951634 !important;
-        margin: 22px 0 10px 0 !important;
+        margin: 22px 0 0 0 !important;
         text-transform: none !important;
         letter-spacing: normal !important;
         line-height: 1.3 !important;
@@ -193,10 +193,10 @@
         font-size: 29px !important;
         font-weight: 600 !important;
         color: #951634 !important;
-        margin: 18px 0 8px 0 !important;
+        margin: 0 !important;
         text-transform: none !important;
         letter-spacing: normal !important;
-        line-height: 1.3 !important;
+        line-height: 1.4 !important;
     }
 
     .term-description-box b,
@@ -218,18 +218,18 @@
     }
 
     .term-description-box p {
-        margin: 0 0 14px 0;
-        line-height: 1.7;
+        margin: 0 0 1.75em 0;
+        line-height: 1.857142857;
     }
 
     .term-description-box ul {
-        margin: 0 0 22.5px 24px;
+        margin: 0 0 1.5em 24px;
         padding: 0;
     }
 
     .term-description-box ul li {
         margin-bottom: 6px;
-        line-height: 1.6;
+        line-height: 1.857142857;
         color: #334155;
     }
 
