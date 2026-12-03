@@ -1455,7 +1455,7 @@ html, body {
     padding: 74px 0px 80px 0px !important;
     width: 100% !important;
 }
-.elementor-element-5a5c4582 > .elementor-container {
+.elementor-section.elementor-section-boxed.elementor-element-5a5c4582 > .elementor-container {
     max-width: 1240px !important;
     width: 100% !important;
     margin: 0 auto !important;
@@ -1479,7 +1479,7 @@ html, body {
         flex: 0 0 46.976% !important;
     }
 }
-.elementor-element-57e6817 > .elementor-container {
+.elementor-section.elementor-section-boxed.elementor-element-57e6817 > .elementor-container {
     max-width: 100% !important;
     width: 100% !important;
     padding-left: 0 !important;
