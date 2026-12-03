@@ -514,26 +514,26 @@
 </style>
 
 @php
-    $prodImage = $product->image_url ?: 'https://sdinternational.com/wp-content/uploads/woocommerce-placeholder-120x120.png';
+    $prodImage = $product->image_url ?: 'uploads/woocommerce-placeholder-120x120.png';
     if (!str_starts_with($prodImage, 'http')) {
         $prodImage = asset($prodImage);
     }
     $industriesList = [
-        ['title' => 'Plastic & Polymers', 'url' => '/applications/plastic-polymers', 'img' => 'uploads/2020/07/plastic-polymer.jpg'],
+        ['title' => 'Plastic & Polymers', 'url' => '/applications/plastic-polymers', 'img' => 'uploads/2020/07/plastic_polymer.jpg'],
         ['title' => 'Textiles', 'url' => '/applications/textiles', 'img' => 'uploads/2020/07/textiles.jpg'],
         ['title' => 'Leather', 'url' => '/applications/leather', 'img' => 'uploads/2020/07/lather.jpg'],
-        ['title' => 'Petroleum & Lubricants', 'url' => '/applications/petroleum-lubricants', 'img' => 'uploads/2020/07/petroleum.jpg'],
+        ['title' => 'Petroleum & Lubricants', 'url' => '/applications/petroleum-lubricants', 'img' => 'uploads/2020/07/petroleum_and_lubricant.jpg'],
         ['title' => 'Paper & Pulp', 'url' => '/applications/paper-pulp', 'img' => 'uploads/2020/07/paper_and_pulp.jpg'],
-        ['title' => 'Printing Inks', 'url' => '/applications/printing-inks', 'img' => 'uploads/2020/07/ink_and_paint.jpg'],
-        ['title' => 'Food Drug & Cosmetics', 'url' => '/applications/food-drug-cosmetics', 'img' => 'uploads/2020/07/cosmetic.jpg'],
+        ['title' => 'Printing Inks', 'url' => '/applications/printing-inks', 'img' => 'uploads/2020/07/ink_industry.jpg'],
+        ['title' => 'Food Drug & Cosmetics', 'url' => '/applications/food-drug-cosmetics', 'img' => 'uploads/2020/07/food_drug_app-1.jpg'],
         ['title' => 'Coatings', 'url' => '/applications/coating', 'img' => 'uploads/2020/07/coating_dyes.jpg'],
-        ['title' => 'Wood Stains', 'url' => '/applications/wood-stains', 'img' => 'uploads/2020/07/wood_stain.jpg'],
+        ['title' => 'Wood Stains', 'url' => '/applications/wood-stains', 'img' => 'uploads/2020/07/wood_stain_treatment.jpg'],
         ['title' => 'Smoke Dyes', 'url' => '/applications/smoke-dyes', 'img' => 'uploads/2020/07/smoke-dyes.jpg'],
-        ['title' => 'Pigment Intermediates', 'url' => '/applications/pigment-intermediates', 'img' => 'uploads/2020/07/textiles.jpg'],
+        ['title' => 'Pigment Intermediates', 'url' => '/applications/pigment-intermediates', 'img' => 'uploads/applications/pigmanets_intermediates_app.jpg'],
         ['title' => 'Wax', 'url' => '/applications/wax', 'img' => 'uploads/applications/wax.jpg'],
         ['title' => 'Rubber', 'url' => '/applications/rubber', 'img' => 'uploads/applications/rubberq.jpg'],
         ['title' => 'Glass', 'url' => '/applications/glass', 'img' => 'uploads/applications/glass.jpg'],
-        ['title' => 'Intermediates', 'url' => '/applications/intermediates', 'img' => 'uploads/applications/intermediates.jpg'],
+        ['title' => 'Intermediates', 'url' => '/applications/intermediates', 'img' => 'uploads/applications/interm.jpg'],
     ];
 @endphp
 
@@ -615,7 +615,7 @@
                                                                 <div class="product-image-frame" onclick="openProductLightbox('{{ $prodImage }}')">
                                                                     <img src="{{ $prodImage }}"
                                                                          alt="{{ $product->title }}"
-                                                                         onerror="this.onerror=null; this.src='https://sdinternational.com/wp-content/uploads/woocommerce-placeholder-120x120.png';">
+                                                                         onerror="this.onerror=null; this.src='{{ asset('uploads/woocommerce-placeholder-120x120.png') }}';">
                                                                     <div class="product-zoom-icon-badge" title="Click to Zoom">
                                                                         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
                                                                     </div>
@@ -721,7 +721,7 @@
                                         <ul class="related-products-grid-6">
                                             @foreach($relatedProducts as $rel)
                                                 @php
-                                                    $relImg = $rel->image_url ?: 'https://sdinternational.com/wp-content/uploads/woocommerce-placeholder-120x120.png';
+                                                    $relImg = $rel->image_url ?: 'uploads/woocommerce-placeholder-120x120.png';
                                                     if (!str_starts_with($relImg, 'http')) {
                                                         $relImg = asset($relImg);
                                                     }
@@ -731,7 +731,7 @@
                                                     <a href="/{{ $rel->slug }}/" style="text-decoration:none; display:flex; flex-direction:column; align-items:center;">
                                                         <img src="{{ $relImg }}"
                                                              alt="{{ $rel->title }}"
-                                                             onerror="this.onerror=null; this.src='https://sdinternational.com/wp-content/uploads/woocommerce-placeholder-120x120.png';">
+                                                             onerror="this.onerror=null; this.src='{{ asset('uploads/woocommerce-placeholder-120x120.png') }}';">
                                                         <span class="related-product-cat">{{ $relCat }}</span>
                                                         <span class="related-product-title">{{ $rel->title }}</span>
                                                     </a>
@@ -754,9 +754,9 @@
                                 <div class="industries-grid-5">
                                     @foreach($industriesList as $ind)
                                         <a href="{{ $ind['url'] }}/" class="industry-card-item">
-                                            <img src="/{{ $ind['img'] }}"
+                                            <img src="{{ asset($ind['img']) }}"
                                                  alt="{{ $ind['title'] }}"
-                                                 onerror="this.onerror=null; this.src='https://sdinternational.com/wp-content/uploads/{{ basename($ind['img']) }}';">
+                                                 onerror="this.onerror=null; this.src='{{ asset('uploads/woocommerce-placeholder-120x120.png') }}';">
                                             <h5>{{ $ind['title'] }}</h5>
                                         </a>
                                     @endforeach
@@ -856,7 +856,7 @@
 <!-- Image Lightbox Modal -->
 <div id="productLightbox" class="product-lightbox-modal" onclick="closeProductLightbox()">
     <span class="product-lightbox-close" onclick="closeProductLightbox()">&times;</span>
-    <img id="productLightboxImg" src="" alt="Product Full View" onclick="event.stopPropagation()">
+    <img id="productLightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Product Full View" onclick="event.stopPropagation()">
 </div>
 
 <!-- Product Quotation Modal -->

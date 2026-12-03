@@ -215,15 +215,18 @@
                                                                 165
                                                             );
                                                         }
+                                                        $blogImgSrc = $post->image_url
+                                                            ? (str_starts_with($post->image_url, 'http') ? $post->image_url : asset($post->image_url))
+                                                            : asset('uploads/2020/07/logo.png');
                                                         $blogImgFallback = $post->image_url
                                                             ? (str_starts_with($post->image_url, 'http') ? $post->image_url : 'https://sdinternational.com/wp-content' . (str_starts_with($post->image_url, '/') ? '' : '/') . $post->image_url)
-                                                            : 'https://sdinternational.com/wp-content/uploads/2020/07/logo.png';
+                                                            : asset('uploads/2020/07/logo.png');
                                                     @endphp
                                                     <article class="elementor-post elementor-grid-item post-{{ $post->id }} post type-post status-publish format-standard has-post-thumbnail hentry category-blogs">
                                                         <div class="elementor-post__card">
                                                             <a class="elementor-post__thumbnail__link" href="{{ url('/blogs/' . $post->slug) }}" target="_blank" rel="noopener noreferrer">
                                                                 <div class="elementor-post__thumbnail">
-                                                                    <img src="{{ asset($post->image_url) }}" alt="{{ $post->title }}" decoding="async" loading="lazy" onerror="this.onerror=null;this.src='{{ $blogImgFallback }}';" />
+                                                                    <img src="{{ $blogImgSrc }}" alt="{{ $post->title }}" decoding="async" loading="lazy" onerror="this.onerror=null;this.src='{{ $blogImgFallback }}';" />
                                                                 </div>
                                                             </a>
                                                             <div class="elementor-post__text">

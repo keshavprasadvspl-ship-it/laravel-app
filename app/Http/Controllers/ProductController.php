@@ -77,7 +77,7 @@ class ProductController extends Controller
                 'cas_number' => $p->cas_number,
                 'ci_number' => $p->ci_number,
                 'category' => $cat ? $cat->name : null,
-                'image_url' => $p->image_url ?: 'https://sdinternational.com/wp-content/uploads/2020/07/logo.png',
+                'image_url' => $p->image_url ?: asset('uploads/2020/07/logo.png'),
             ];
         });
 

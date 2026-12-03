@@ -869,7 +869,7 @@
                             @php
                                 $bannerReplacement = '<div class="col-md-5">
                                     <div class="category-featured-card">
-                                        <img src="' . $category->featured_image_url . '" alt="' . e($category->name) . ' manufacturer, exporter, supplier in Mumbai- India" class="category-featured-img" onerror="this.onerror=null; this.src=\'' . ($category->slug === 'liquid-solvent-dyes' ? 'https://sdinternational.com/wp-content/uploads/2026/04/solvent-dyes-e1775805465464.jpg' : ($category->slug === 'other-products' ? 'https://sdinternational.com/wp-content/uploads/2022/05/other-product.jpg' : 'https://sdinternational.com/wp-content/uploads/2022/04/' . $category->slug . '.jpg')) . '\';">
+                                        <img src="' . $category->featured_image_url . '" alt="' . e($category->name) . ' manufacturer, exporter, supplier in Mumbai- India" class="category-featured-img" onerror="this.onerror=null; this.src=\'' . ($category->slug === 'liquid-solvent-dyes' ? 'https://sdinternational.com/wp-content/uploads/2026/04/solvent-dyes-e1775805465464.jpg' : ($category->slug === 'other-products' ? 'https://sdinternational.com/wp-content/uploads/2022/05/other-product.jpg' : 'https://sdinternational.com/wp-content/uploads/2022/04/' . ($category->slug === 'powder-solvent-dyes' ? 'solvent-dyes' : $category->slug) . '.jpg')) . '\';">
                                         <button type="button" class="btn-category-enquiry" onclick="openCategoryQuoteModal(\'' . addslashes($category->name) . '\', \'' . $category->slug . '\')">
                                             Enquiry Now
                                         </button>
@@ -922,7 +922,7 @@
                         <li class="product-category-card">
                             <a href="{{ url('/' . $child->slug . '/') }}">
                                 <div class="cat-thumb-box">
-                                    <img src="{{ $child->thumbnail_url }}" alt="{{ $child->name }}" onerror="this.onerror=null; this.src='https://sdinternational.com/wp-content/uploads/2022/04/{{ $child->slug }}-120x120.jpg';">
+                                    <img src="{{ $child->thumbnail_url }}" alt="{{ $child->name }}" onerror="this.onerror=null; this.src='{{ $child->slug === 'ultra-marine-pigments' ? asset('uploads/2022/04/pigments-120x120.jpg') : 'https://sdinternational.com/wp-content/uploads/2022/04/' . ($child->slug === 'powder-solvent-dyes' ? 'solvent-dyes' : $child->slug) . '-120x120.jpg' }}';">
                                 </div>
                                 <h2 class="woocommerce-loop-category__title">
                                     {{ $child->name }}
@@ -941,7 +941,7 @@
                         <li class="product-item-card">
                             <div class="product-thumb-wrap">
                                 <a href="{{ $product->url }}">
-                                    <img src="{{ $product->thumbnail_url }}" alt="{{ $product->title }}" onerror="this.onerror=null; this.src='https://sdinternational.com/wp-content/uploads/woocommerce-placeholder-120x120.png';">
+                                    <img src="{{ $product->thumbnail_url }}" alt="{{ $product->title }}" onerror="this.onerror=null; this.src='{{ asset('uploads/woocommerce-placeholder-120x120.png') }}';">
                                 </a>
                             </div>
                             <span class="product-category-label">{{ $category->name }}</span>

@@ -273,9 +273,9 @@
                     <div class="product-catalog-card">
                         <a href="{{ slash_url($prod->slug) }}" class="prod-thumb">
                             @if($prod->image_url)
-                                <img src="{{ $prod->image_url }}" alt="{{ $prod->title }}" loading="lazy">
+                                <img src="{{ asset(ltrim($prod->image_url, '/')) }}" alt="{{ $prod->title }}" loading="lazy" onerror="this.onerror=null;this.src='{{ asset('uploads/woocommerce-placeholder-120x120.png') }}';">
                             @else
-                                <img src="https://sdinternational.com/wp-content/uploads/2020/07/logo.png" alt="{{ $prod->title }}" style="max-height: 40px; opacity: 0.6;">
+                                <img src="{{ asset('uploads/woocommerce-placeholder-120x120.png') }}" alt="{{ $prod->title }}" loading="lazy">
                             @endif
                         </a>
                         <div class="prod-info">

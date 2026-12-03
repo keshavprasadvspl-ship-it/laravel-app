@@ -67,8 +67,9 @@ class Category extends Model
             return 'https://sdinternational.com/wp-content/uploads/2026/04/solvent-dyes-e1775805465464.jpg';
         }
 
-        // 3. Local slug path
-        $slugPath = 'uploads/2022/04/' . $this->slug . '.jpg';
+        // 3. Local slug path (powder-solvent-dyes uses solvent-dyes.jpg)
+        $bannerSlug = $this->slug === 'powder-solvent-dyes' ? 'solvent-dyes' : $this->slug;
+        $slugPath = 'uploads/2022/04/' . $bannerSlug . '.jpg';
         if (file_exists(public_path($slugPath))) {
             return asset($slugPath);
         }
@@ -99,6 +100,15 @@ class Category extends Model
 
     public function getThumbnailUrlAttribute(): string
     {
+        if ($this->slug === 'ultra-marine-pigments') {
+            if (file_exists(public_path('uploads/2024/05/Ultramarine_blue-120x120.jpeg'))) {
+                return asset('uploads/2024/05/Ultramarine_blue-120x120.jpeg');
+            }
+            if (file_exists(public_path('uploads/2022/04/pigments-120x120.jpg'))) {
+                return asset('uploads/2022/04/pigments-120x120.jpg');
+            }
+        }
+
         $thumbSlug = $this->slug === 'powder-solvent-dyes' ? 'solvent-dyes' : $this->slug;
         $thumbPath = 'uploads/2022/04/' . $thumbSlug . '-120x120.jpg';
         if (file_exists(public_path($thumbPath))) {
