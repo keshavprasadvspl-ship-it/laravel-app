@@ -618,7 +618,7 @@ class PageController extends Controller
                 $liveFallback = 'https://sdinternational.com' . $cleanPath;
             }
             $attrs = $m[1] . ' ' . $m[3];
-            $attrs = preg_replace('/onerror="[^"]*"/i', '', $attrs);
+            $attrs = preg_replace('/\b(?:onerror|srcset|sizes)="[^"]*"/i', '', $attrs);
             return '<img' . $attrs . ' src="' . $finalSrc . '" onerror="this.onerror=null;this.src=\'' . $liveFallback . '\';">';
         }, $content);
 
