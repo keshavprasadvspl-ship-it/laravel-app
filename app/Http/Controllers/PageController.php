@@ -551,10 +551,10 @@ class PageController extends Controller
                 $appSlug = trim($am[1]);
                 $appImg = trim($am[2]);
                 $appTitle = trim(strip_tags($am[3]));
-                $cleanImg = preg_replace('#^https?://[^/]+#', '', $appImg);
-                if (!str_starts_with($cleanImg, '/')) $cleanImg = '/' . $cleanImg;
-                if (str_starts_with($cleanImg, '/uploads/')) $cleanImg = '/wp-content' . $cleanImg;
-                $fallback = 'https://sdinternational.com' . $cleanImg;
+                $relAppImg = preg_replace('#^(?:https?://[^/]+)?/(?:wp-content/)?uploads/#i', '', $appImg);
+                $relAppImg = ltrim($relAppImg, '/');
+                $fallback = 'https://sdinternational.com/wp-content/uploads/' . $relAppImg;
+                $cleanImg = file_exists(public_path('uploads/' . $relAppImg)) ? ('/uploads/' . $relAppImg) : $fallback;
 
                 $gridHtml .= '<div class="country-industry-card">';
                 $gridHtml .= '  <a href="/applications/' . $appSlug . '">';
@@ -590,23 +590,30 @@ class PageController extends Controller
                        '    <div class="country-destinations-links">' . $linksHtml . '</div>' .
                        '  </div>' .
                        '  <div class="country-destinations-map">' .
-                       '    <img src="/wp-content/uploads/2020/07/world_map.png" onerror="this.onerror=null;this.src=\'https://sdinternational.com/wp-content/uploads/2020/07/world_map.png\';" alt="SD International Global Export Presence">' .
+                       '    <img src="' . (file_exists(public_path('uploads/2020/07/world_map.png')) ? '/uploads/2020/07/world_map.png' : 'https://sdinternational.com/wp-content/uploads/2020/07/world_map.png') . '" onerror="this.onerror=null;this.src=\'https://sdinternational.com/wp-content/uploads/2020/07/world_map.png\';" alt="SD International Global Export Presence">' .
                        '  </div>' .
                        '</div>';
 
             $content = str_replace($mapMatch[0], $destRow, $content);
         }
 
-        // 8. Ensure image onerror fallback to live CDN
+        // 8. Ensure image src uses fast static /uploads/ when on disk, or direct CDN URL when absent
         $content = preg_replace_callback('/<img([^>]+)src="([^"]+)"([^>]*)>/i', function($m) {
             $src = $m[2];
-            $cleanPath = preg_replace('#^https?://[^/]+#', '', $src);
-            if (!str_starts_with($cleanPath, '/')) $cleanPath = '/' . $cleanPath;
-            if (str_starts_with($cleanPath, '/uploads/')) $cleanPath = '/wp-content' . $cleanPath;
-            $liveFallback = 'https://sdinternational.com' . $cleanPath;
+            if (preg_match('#(?:wp-content/)?uploads/(.+)$#i', $src, $um)) {
+                $relPath = ltrim($um[1], '/');
+                $localRel = '/uploads/' . $relPath;
+                $liveFallback = 'https://sdinternational.com/wp-content/uploads/' . $relPath;
+                $finalSrc = file_exists(public_path('uploads/' . $relPath)) ? $localRel : $liveFallback;
+            } else {
+                $cleanPath = preg_replace('#^https?://[^/]+#', '', $src);
+                if (!str_starts_with($cleanPath, '/')) $cleanPath = '/' . $cleanPath;
+                $finalSrc = $cleanPath;
+                $liveFallback = 'https://sdinternational.com' . $cleanPath;
+            }
             $attrs = $m[1] . ' ' . $m[3];
             $attrs = preg_replace('/onerror="[^"]*"/i', '', $attrs);
-            return '<img' . $attrs . ' src="' . $cleanPath . '" onerror="this.onerror=null;this.src=\'' . $liveFallback . '\';">';
+            return '<img' . $attrs . ' src="' . $finalSrc . '" onerror="this.onerror=null;this.src=\'' . $liveFallback . '\';">';
         }, $content);
 
         // 9. Hook up Contact Form 7 to /inquiries endpoint
