@@ -852,9 +852,10 @@
                     <div class="term-description-box">
                         @php
                             $rawDesc = $category->description ?? '';
-                            // Ensure Properties of ... or any list intro ending with : before <ul> is cleanly on its own line
-                            $desc = preg_replace('/(<\/?span[^>]*>)?\s*(<b>|<strong>)\s*(Properties of [^<]+)(<\/b>|<\/strong>)/i', '$1<div class="category-properties-title">$3</div>', $rawDesc);
-                            $desc = preg_replace('/(<b>|<strong>)([^<]+:)(<\/b>|<\/strong>)\s*(<ul>|<ol>)/i', '<p class="category-properties-title"><strong>$2</strong></p>$4', $desc);
+                            // Handle inline Properties of ... preceded by <br> (e.g. Organic Pigments) cleanly on its own line
+                            $desc = preg_replace('/(<\/span>)?\s*(?:<span[^>]*>\s*<br\s*\/?>\s*<\/span>|<br\s*\/?>)\s*(<b>|<strong>)\s*(?:<br\s*\/?>\s*)*(Properties of [^<]+)(<\/b>|<\/strong>)\s*<\/p>/i', '$1</p><div class="category-properties-title">$3</div>', $rawDesc);
+                            // Ensure list intro ending with : before <ul>/<ol> is cleanly styled without duplicate nested paragraphs
+                            $desc = preg_replace('/(?:<p>\s*)?(<b>|<strong>)([^<]+:)(<\/b>|<\/strong>)(?:\s*<\/p>)?\s*(<ul>|<ol>)/i', '<p class="category-properties-title"><strong>$2</strong></p>$4', $desc);
                             // Wrap unwrapped text after h2 in p
                             $desc = preg_replace('/<\/h2>\s*(<span[^>]*>.*?<\/span>)\s*(<div class="category-properties-title">|<p class="category-properties-title">)/is', '</h2><p>$1</p>$2', $desc);
                             if (!str_contains($desc, '<p>') && (str_contains($desc, "\n") || str_contains($desc, "\r"))) {
