@@ -268,12 +268,171 @@
             height: 95px;
         }
     }
+    /* Textiles Application Full-Width Cream Split Banner (matching sdinternational.com/applications/textiles/) */
+    .app-textiles-shell {
+        width: 100%;
+        padding: 60px 0 60px 0;
+        background: #ffffff;
+        overflow-x: hidden;
+    }
+    .app-textiles-banner {
+        width: 100%;
+        background-color: #F4EBDD;
+        overflow: visible;
+    }
+    .app-textiles-row {
+        display: flex;
+        flex-wrap: nowrap;
+        width: 100%;
+        align-items: center;
+    }
+    .app-textiles-col-left {
+        width: 53%;
+        flex: 0 0 53%;
+        box-sizing: border-box;
+    }
+    .app-textiles-img-wrap {
+        margin: -12px -12px 0px -12px;
+        text-align: center;
+    }
+    .app-textiles-img-wrap img {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        display: block;
+    }
+    .app-textiles-col-right {
+        width: 47%;
+        flex: 0 0 47%;
+        padding: 10px;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    .app-textiles-heading {
+        font-family: "Open Sans", sans-serif !important;
+        font-size: 20px !important;
+        font-weight: 600 !important;
+        line-height: 1.3 !important;
+        color: #202020 !important;
+        text-align: center !important;
+        text-transform: uppercase !important;
+        margin: 0 0 40px 0 !important;
+        padding: 0 !important;
+    }
+    .app-textiles-desc {
+        width: 100%;
+        padding: 0 30px;
+        box-sizing: border-box;
+        text-align: justify;
+    }
+    .app-textiles-desc p {
+        font-family: "Open Sans", sans-serif !important;
+        font-size: 15px !important;
+        font-weight: 400 !important;
+        line-height: 1.857142857 !important;
+        color: #000000 !important;
+        margin: 0 0 44px 0 !important;
+        text-align: justify;
+    }
+    .app-textiles-links-row {
+        display: flex;
+        width: 100%;
+        padding: 0 10px;
+        box-sizing: border-box;
+    }
+    .app-textiles-spacer-left {
+        width: 15.789%;
+        flex: 0 0 15.789%;
+    }
+    .app-textiles-spacer-right {
+        width: 14.626%;
+        flex: 0 0 14.626%;
+    }
+    .app-textiles-links-col {
+        width: 35.319%;
+        flex: 0 0 35.319%;
+        padding: 10px;
+        box-sizing: border-box;
+    }
+    .app-textiles-links-col-right {
+        width: 34.204%;
+        flex: 0 0 34.204%;
+    }
+    .app-textiles-list {
+        list-style: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    .app-textiles-list li {
+        margin: 0 !important;
+        padding: 0 !important;
+        line-height: 27.8571px !important;
+    }
+    .app-textiles-list li a {
+        font-family: "Open Sans", sans-serif !important;
+        font-size: 15px !important;
+        font-weight: 700 !important;
+        text-transform: uppercase !important;
+        line-height: 27.8571px !important;
+        color: #64141F !important;
+        text-decoration: none !important;
+        transition: color 0.2s ease;
+    }
+    .app-textiles-list li a:hover {
+        color: #000000 !important;
+    }
+    @media (max-width: 767px) {
+        .app-textiles-shell {
+            padding: 25px 0 35px 0;
+        }
+        .app-textiles-row {
+            flex-wrap: wrap;
+        }
+        .app-textiles-col-left,
+        .app-textiles-col-right {
+            width: 100%;
+            flex: 0 0 100%;
+        }
+        .app-textiles-img-wrap {
+            margin: 0;
+        }
+        .app-textiles-col-right {
+            padding: 24px 16px;
+        }
+        .app-textiles-heading {
+            margin-bottom: 20px !important;
+        }
+        .app-textiles-desc {
+            padding: 0 10px;
+        }
+        .app-textiles-desc p {
+            margin-bottom: 24px !important;
+        }
+        .app-textiles-spacer-left,
+        .app-textiles-spacer-right {
+            display: none;
+        }
+        .app-textiles-links-col,
+        .app-textiles-links-col-right {
+            width: 50%;
+            flex: 0 0 50%;
+        }
+    }
 </style>
 
-<!-- Main Products & Content -->
-<main class="app-content-container">
-    <div class="app-products-wrap">
+@if(str_contains($content, 'app-textiles-page'))
+    <main class="app-textiles-shell">
         {!! $content !!}
-    </div>
-</main>
+    </main>
+@else
+    <!-- Main Products & Content -->
+    <main class="app-content-container">
+        <div class="app-products-wrap">
+            {!! $content !!}
+        </div>
+    </main>
+@endif
 @endsection
