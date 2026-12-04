@@ -188,7 +188,8 @@
         line-height: 1.3 !important;
     }
 
-    .term-description-box h3 {
+    .term-description-box h3,
+    .term-description-box h4 {
         font-family: 'Teko', sans-serif !important;
         font-size: 29px !important;
         font-weight: 600 !important;
@@ -225,12 +226,14 @@
     .term-description-box ul {
         margin: 0 0 1.5em 24px;
         padding: 0;
+        list-style-type: disc !important;
     }
 
     .term-description-box ul li {
         margin-bottom: 6px;
         line-height: 1.857142857;
         color: #334155;
+        list-style-type: disc !important;
     }
 
     /* Sidebar Header on Category Archives */
