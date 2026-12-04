@@ -289,6 +289,7 @@
     .app-textiles-col-left {
         width: 53%;
         flex: 0 0 53%;
+        padding: 10px;
         box-sizing: border-box;
     }
     .app-textiles-img-wrap {
@@ -377,12 +378,12 @@
         font-weight: 700 !important;
         text-transform: uppercase !important;
         line-height: 27.8571px !important;
-        color: #64141F !important;
+        color: #0a0909 !important;
         text-decoration: none !important;
         transition: color 0.2s ease;
     }
     .app-textiles-list li a:hover {
-        color: #000000 !important;
+        color: #64141F !important;
     }
     @media (max-width: 767px) {
         .app-textiles-shell {
@@ -395,6 +396,7 @@
         .app-textiles-col-right {
             width: 100%;
             flex: 0 0 100%;
+            padding: 0;
         }
         .app-textiles-img-wrap {
             margin: 0;
