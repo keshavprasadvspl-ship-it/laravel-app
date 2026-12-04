@@ -296,14 +296,15 @@
         margin: 0 0 40px 0 !important;
     }
 
-    /* Subcategory Card (ul.products li.product-category) */
+    /* Subcategory Card (ul.products li.product-category - Overlay Style matching SD International) */
     .product-category-card {
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: center !important;
+        position: relative !important;
+        display: block !important;
+        width: 100% !important;
         text-align: center !important;
         background: transparent !important;
         padding: 0 !important;
+        margin: 0 !important;
         border-radius: 0 !important;
         transition: none !important;
         border: none !important;
@@ -318,11 +319,10 @@
     }
 
     .product-category-card a {
+        position: relative !important;
         text-decoration: none !important;
         color: inherit !important;
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: center !important;
+        display: block !important;
         width: 100% !important;
     }
 
@@ -330,7 +330,7 @@
         width: 100% !important;
         height: auto !important;
         aspect-ratio: 1 / 1 !important;
-        margin-bottom: 0 !important;
+        margin: 0 0 12px 0 !important;
         display: block !important;
         overflow: hidden !important;
         border-radius: 0 !important;
@@ -341,7 +341,7 @@
         width: 100% !important;
         height: 100% !important;
         aspect-ratio: 1 / 1 !important;
-        object-fit: fill !important;
+        object-fit: cover !important;
         display: block !important;
         border-radius: 0 !important;
         border: none !important;
@@ -355,24 +355,40 @@
     }
 
     .woocommerce-loop-category__title {
+        position: absolute !important;
+        bottom: 1.8em !important;
+        left: 1em !important;
+        right: 1em !important;
+        background-color: rgba(255, 255, 255, 0.88) !important;
+        padding: 0.5em 0 0.7em !important;
+        margin: 0 !important;
         font-family: 'Teko', sans-serif !important;
         font-size: 29px !important;
         font-weight: 600 !important;
         color: #951634 !important;
-        margin: 8px 0 0 0 !important;
-        line-height: 1.3 !important;
+        line-height: 1.5 !important;
+        text-transform: uppercase !important;
         text-align: center !important;
+        transition: background-color 0.25s ease !important;
+        display: block !important;
+    }
+
+    .product-category-card:hover .woocommerce-loop-category__title {
+        background-color: #ffffff !important;
     }
 
     .woocommerce-loop-category__title mark.count {
         display: block !important;
         font-family: 'Teko', sans-serif !important;
-        font-size: 21.75px !important;
-        font-weight: 400 !important;
+        font-size: 0.75em !important;
+        font-weight: 600 !important;
+        line-height: 1.5 !important;
         color: #000000 !important;
         background: transparent !important;
-        margin-top: 2px !important;
-        text-transform: capitalize !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        text-transform: uppercase !important;
+        text-align: center !important;
     }
 
     /* Regular Product Card (li.product) */
@@ -805,6 +821,14 @@
 
         .category-section-heading {
             font-size: 24px;
+        }
+
+        .woocommerce-loop-category__title {
+            font-size: 22px !important;
+            left: 0.7em !important;
+            right: 0.7em !important;
+            bottom: 1.2em !important;
+            padding: 0.4em 0 0.5em !important;
         }
     }
 </style>
