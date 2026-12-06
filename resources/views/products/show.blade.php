@@ -206,40 +206,63 @@
         color: #ffffff !important;
     }
 
-    /* Table of Contents Box */
+    /* Table of Contents Box - Matching SD International 1:1 */
     .pp-toc {
         background-color: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-radius: 8px;
-        padding: 16px;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        border: 1px solid #ffffff;
+        border-radius: 0;
+        padding: 0;
+        box-shadow: none;
     }
     .pp-toc__header-title {
-        font-family: "Poppins", sans-serif;
-        font-size: 15px;
-        font-weight: 600;
-        color: #000000;
-        margin: 0 0 10px 0;
-        padding-bottom: 8px;
-        border-bottom: 1px solid #edf2f7;
+        font-family: "Poppins", sans-serif !important;
+        font-size: 18px !important;
+        font-weight: 600 !important;
+        color: #000000 !important;
+        margin: 0 0 12px 0 !important;
+        padding: 0 !important;
+        border-bottom: none !important;
+        line-height: 1.4 !important;
+        text-transform: none !important;
+        letter-spacing: normal !important;
     }
     .pp-toc__list {
-        list-style: none;
-        margin: 0;
-        padding: 0;
+        list-style: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
     }
     .pp-toc__list-item {
-        font-family: "Poppins", sans-serif;
-        font-size: 13.5px;
-        margin-bottom: 6px;
+        font-family: "Poppins", sans-serif !important;
+        font-size: 15px !important;
+        font-weight: 400 !important;
+        line-height: 27.8571px !important;
+        margin-bottom: 7.5px !important;
+        display: flex;
+        align-items: baseline;
+    }
+    .pp-toc__list-item::before {
+        content: "";
+        display: inline-block;
+        width: 7.5px;
+        height: 7.5px;
+        border-radius: 50%;
+        background-color: #000000;
+        margin-right: 8px;
+        flex-shrink: 0;
+        transform: translateY(-2px);
     }
     .pp-toc__list-item a {
-        color: #4a5568;
+        color: #000000 !important;
+        font-family: "Poppins", sans-serif !important;
+        font-size: 15px !important;
+        font-weight: 400 !important;
+        line-height: 27.8571px !important;
         text-decoration: none;
-        transition: color 0.15s;
+        transition: text-decoration 0.15s;
     }
     .pp-toc__list-item a:hover {
-        color: #73001B;
+        color: #000000 !important;
+        text-decoration: underline !important;
     }
 
     /* Products Range Sidebar Header */
@@ -648,18 +671,20 @@
                                                         <div class="elementor-element elementor-element-2acfc1c elementor-widget elementor-widget-pp-table-of-contents">
                                                             <div class="elementor-widget-container">
                                                                 <div class="pp-toc">
-                                                                    <h3 class="pp-toc__header-title">Table of Contents</h3>
+                                                                    <div class="pp-toc__header-title">Table of Contents</div>
                                                                     <ul class="pp-toc__list">
                                                                         @if(!empty($tocItems))
                                                                             @foreach($tocItems as $item)
                                                                                 <li class="pp-toc__list-item"><a href="#{{ $item['id'] }}">{{ $item['label'] }}</a></li>
                                                                             @endforeach
-                                                                        @else
-                                                                            <li class="pp-toc__list-item"><a href="#related-products">Browse Related Products</a></li>
-                                                                            <li class="pp-toc__list-item"><a href="#industries-we-serve">Industries We Serve</a></li>
-                                                                            <li class="pp-toc__list-item"><a href="#why-sd-international">Why SD International</a></li>
-                                                                            <li class="pp-toc__list-item"><a href="#market-area-sd">Market Area of SD International</a></li>
                                                                         @endif
+                                                                        <li class="pp-toc__list-item"><a href="#related-products">Browse Related Products offered by SD International</a></li>
+                                                                        @foreach($relatedProducts as $rel)
+                                                                            <li class="pp-toc__list-item"><a href="#related-prod-{{ $loop->index }}">{{ $rel->title }}</a></li>
+                                                                        @endforeach
+                                                                        <li class="pp-toc__list-item"><a href="#industries-we-serve">Industries We Serve</a></li>
+                                                                        <li class="pp-toc__list-item"><a href="#why-sd-international">Why SD International</a></li>
+                                                                        <li class="pp-toc__list-item"><a href="#market-area-sd">Market Area of SD International</a></li>
                                                                     </ul>
                                                                 </div>
                                                             </div>
@@ -738,7 +763,7 @@
                                                              alt="{{ $rel->title }}"
                                                              onerror="this.onerror=null; this.src='{{ asset('uploads/woocommerce-placeholder-120x120.png') }}';">
                                                         <span class="related-product-cat">{{ $relCat }}</span>
-                                                        <span class="related-product-title">{{ $rel->title }}</span>
+                                                        <span id="related-prod-{{ $loop->index }}" class="related-product-title">{{ $rel->title }}</span>
                                                     </a>
                                                 </li>
                                             @endforeach

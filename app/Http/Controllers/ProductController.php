@@ -290,10 +290,10 @@ class ProductController extends Controller
             $raw
         );
 
-        // Attach anchor IDs to all h2/h3/h4 headings and build Table of Contents array
+        // Attach anchor IDs to all h2/h3/h4/h5/h6 headings and build Table of Contents array
         $tocItems = [];
         $idx = 0;
-        $raw = preg_replace_callback('/<(h[2-4])([^>]*)>([\s\S]*?)<\/\1>/i', function ($m) use (&$tocItems, &$idx) {
+        $raw = preg_replace_callback('/<(h[2-6])([^>]*)>([\s\S]*?)<\/\1>/i', function ($m) use (&$tocItems, &$idx) {
             $tag = $m[1];
             $attrs = $m[2];
             $inner = trim(preg_replace('/\s+/', ' ', strip_tags($m[3])));
