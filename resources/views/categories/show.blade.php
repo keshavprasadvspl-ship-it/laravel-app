@@ -689,10 +689,10 @@
 
     .seo-disclaimer-text {
         font-family: 'Poppins', sans-serif;
-        font-size: 10px;
+        font-size: 12px;
         font-weight: 400;
-        line-height: 1.7;
-        color: #64748b;
+        line-height: 1.857142857;
+        color: #000000;
     }
 
     .seo-disclaimer-text p {

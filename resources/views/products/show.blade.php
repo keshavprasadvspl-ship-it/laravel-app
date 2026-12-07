@@ -583,10 +583,21 @@
     .elementor-element-a2e20fd {
         padding: 20px 0 40px 0;
         font-family: "Poppins", sans-serif;
-        font-size: 12px;
-        line-height: 1.6;
-        color: #888888;
+        font-size: 11px !important;
+        line-height: 1.857142857 !important;
+        color: #000000 !important;
         border-top: 1px solid #eeeeee;
+    }
+    .elementor-element-a2e20fd .elementor-element-9ac6f25,
+    .elementor-element-a2e20fd p {
+        font-family: "Poppins", sans-serif !important;
+        font-size: 11px !important;
+        line-height: 1.857142857 !important;
+        color: #000000 !important;
+        margin: 0 0 14px 0 !important;
+    }
+    .elementor-element-a2e20fd p:last-child {
+        margin-bottom: 0 !important;
     }
 
     /* Lightbox Modal */
@@ -972,9 +983,8 @@
                             <div class="elementor-widget-wrap">
                                 <div class="elementor-element elementor-element-9ac6f25 elementor-widget elementor-widget-text-editor">
                                     <div class="elementor-widget-container">
-                                        <p style="margin:0;">
-                                            Manufacturer, Supplier, Importer, Exporter, Dealer, Distributor & Service Provider of {{ $product->title }} in Mumbai, Maharashtra, India to various domestic and international locations including UAE, Saudi Arabia, Qatar, Oman, Egypt, Nigeria, Kenya, South Africa, Bangladesh, Vietnam, Indonesia, Thailand, Malaysia, Brazil, Argentina, USA, UK, Germany, Italy, Spain and European markets. All trademarks, logos and trade names belong to their respective owners.
-                                        </p>
+                                        <p>Manufacturer, Supplier, Importer, Exporter, Dealer, Distributor &amp; Service Provider of Industrial Chemicals, Pharma Excipients, Pharma Raw material Importer, Pharmaceutical, Active Pharmaceutical Ingredients, Bulk Drugs, Industrial Acid &amp; Salts, Agriculture Chemicals, Food chemicals, Phase Transfer Catalyst, Quats, Agriculture Chemicals, Fine Chemicals, Epoxy Coating chemicals, Construction Chemicals, Cosmetic Chemicals, Bulk Drugs, Oil field chemicals, Phase Transfer Catalyst, Water Treatment Chemicals, Swimming Pool Chemicals, Chlorinated Intermediates, Cosmetic Chemicals, Gujarat, India. Top chemicals &amp; pharmaceutical company in India. Industrial Chemicals, Surplus Chemicals, intermediates in Vadodara, Industrial Acid, Speciality Chemicals, Pharmaceutical Chemicals, Active Pharma Ingredients, By-product/Waste Grade Chemicals Buyer &amp; Seller in India, Best &amp; Contract Manufacturer of Pharmaceuticals &amp; Chemicals, Top Chemical &amp; Pharma companies in India, Pharma impurities for formulation manufacturer &amp; pharma companies, Chlorine Chemicals, Importer of Industrial &amp; Pharma Chemicals in India, ETP Chemicals, STP Chemicals, Buyer &amp; Seller Used Machinery for Pharma &amp; Chemicals Industries in India, Pharma Raw Materials, Surplus/Non-Moving Chemicals buyer &amp; Seller in India, Solvents (Distilled, Recovered &amp; Pure), Quats &amp; Phase transfer catalyst, Ashland pharma excipients dealer &amp; distributor in India, Detergent Chemicals, Detergent Raw materials, BASF Products, oil &amp; gas chemicals, Biocides &amp; Hygiene chemicals, hand sanitizer, disinfection &amp; sanitation spray (corona-covid virus spray), Pharmaceutical sanitization, lubrication additives.</p>
+                                        <p><strong>Note :</strong> Please note that the information on this document is for illustration purposes only as information may vary with individual chemical compounds and their purity, concentration and applications subjects and therefore cannot be guaranteed as accurate. &copy; Copyright 2022 &copy; SD International. All Rights Reserved (Terms of Use). Recreation of any materials from the site is strictly prohibited without permission. SD International’s products are sold exclusively through SD International’s website. Use Terms | Privacy. Please contact us to discuss precise product specifications and requirements and obtain advice on which products are required to suit your exact application needs: <strong>info@sdinternational.com</strong></p>
                                     </div>
                                 </div>
                             </div>

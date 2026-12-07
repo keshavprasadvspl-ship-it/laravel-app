@@ -67,7 +67,7 @@
         gap: 10px !important;
         padding: 12px 16px !important;
         font-family: 'Poppins', sans-serif !important;
-        font-size: 14.5px !important;
+        font-size: 16.5px !important;
         font-weight: 600 !important;
         color: #1e293b !important;
         cursor: pointer !important;
@@ -92,7 +92,7 @@
         text-decoration: none !important;
         flex: 1 !important;
         font-weight: 600 !important;
-        font-size: 14.5px !important;
+        font-size: 16.5px !important;
     }
 
     .bellows-title-link:hover {
@@ -143,7 +143,7 @@
         gap: 8px !important;
         padding: 8px 16px 8px 24px !important;
         font-family: 'Poppins', sans-serif !important;
-        font-size: 13.5px !important;
+        font-size: 15.5px !important;
         font-weight: 500 !important;
         color: #334155 !important;
         cursor: pointer !important;
@@ -203,7 +203,7 @@
         text-decoration: none !important;
         flex: 1 !important;
         transition: color 0.15s ease !important;
-        font-size: 13.5px !important;
+        font-size: 15.5px !important;
     }
 
     .bellows-sub-link:hover {
@@ -237,7 +237,7 @@
         display: block !important;
         padding: 6px 16px 6px 40px !important;
         font-family: 'Poppins', sans-serif !important;
-        font-size: 13px !important;
+        font-size: 15px !important;
         line-height: 1.45 !important;
         color: #475569 !important;
         text-decoration: none !important;
