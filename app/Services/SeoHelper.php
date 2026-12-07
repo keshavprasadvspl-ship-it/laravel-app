@@ -51,11 +51,11 @@ class SeoHelper
         ];
         $metaTitle = str_ireplace(array_keys($replacements), array_values($replacements), $metaTitle);
         $metaTitle = preg_replace('/%[a-zA-Z0-9_-]+%/', '', $metaTitle);
-        $metaTitle = trim(preg_replace('/\s+/', ' ', $metaTitle));
+        $metaTitle = html_entity_decode(trim(preg_replace('/\s+/', ' ', $metaTitle)), ENT_QUOTES, 'UTF-8');
 
         $metaDescription = str_ireplace(array_keys($replacements), array_values($replacements), $metaDescription);
         $metaDescription = preg_replace('/%[a-zA-Z0-9_-]+%/', '', $metaDescription);
-        $metaDescription = trim(preg_replace('/\s+/', ' ', $metaDescription));
+        $metaDescription = html_entity_decode(trim(preg_replace('/\s+/', ' ', $metaDescription)), ENT_QUOTES, 'UTF-8');
 
         // Ensure canonical and URL have trailing slash matching WordPress / SD International
         if ($canonical && !str_ends_with($canonical, '/') && !preg_match('/\.[a-zA-Z0-9]{2,5}$/', parse_url($canonical, PHP_URL_PATH) ?? '')) {

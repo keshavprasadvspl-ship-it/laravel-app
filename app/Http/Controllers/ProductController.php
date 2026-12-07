@@ -91,9 +91,10 @@ class ProductController extends Controller
             ->with(['categories.parent', 'seo'])
             ->firstOrFail();
 
+        $cleanProductTitle = html_entity_decode($product->title, ENT_QUOTES, 'UTF-8');
         $seo = SeoHelper::generateTags($product, [
-            'title' => "{$product->title} | CAS no {$product->cas_number} manufacturer, exporter, supplier in Mumbai- India",
-            'description' => $product->short_description ?: "Buy high purity {$product->title} from SD International - leading manufacturer, supplier and exporter in India.",
+            'title' => "{$cleanProductTitle} | CAS no {$product->cas_number} manufacturer, exporter, supplier in Mumbai- India",
+            'description' => $product->short_description ?: "Buy high purity {$cleanProductTitle} from SD International - leading manufacturer, supplier and exporter in India.",
             'canonical' => url('/' . $product->slug . '/'),
             'og_image' => $product->thumbnail_url,
             'og_type' => 'product',
@@ -123,7 +124,7 @@ class ProductController extends Controller
             }
             $breadcrumbs[$primaryCat->name] = url('/' . $primaryCat->slug . '/');
         }
-        $breadcrumbs[$product->title] = url('/' . $product->slug . '/');
+        $breadcrumbs[$cleanProductTitle] = url('/' . $product->slug . '/');
 
         $breadcrumbSchema = SeoHelper::breadcrumbSchema($breadcrumbs);
         $productSchema = SeoHelper::productSchema($product);
@@ -233,8 +234,7 @@ class ProductController extends Controller
         $tdsUrl = route('products.tds', $product->slug);
 
         $pdfButtonHtml = '<a href="' . e($tdsUrl) . '" target="_blank" rel="noopener" class="sd-download-pdf-btn" title="Download Technical Data Sheet (PDF)">'
-            . '<span class="sd-pdf-icon-box"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15h6"/><path d="M9 11h6"/></svg><span>PDF</span></span>'
-            . '<span class="sd-pdf-label">Download PDF</span>'
+            . '<img src="' . asset('uploads/2020/09/download.jpg') . '" alt="Download PDF" width="170" height="52" onerror="this.onerror=null;this.src=\'https://sdinternational.com/wp-content/uploads/2020/09/download.jpg\';">'
             . '</a>';
 
         $goldBannerHtml = '<div class="product-gold-cta-banner">'

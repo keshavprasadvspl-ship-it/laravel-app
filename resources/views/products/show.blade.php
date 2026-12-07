@@ -186,23 +186,25 @@
     /* Enquiry Button */
     .elementor-element-5032e29 .elementor-button {
         display: inline-block;
-        width: 100%;
+        width: auto !important;
         text-align: center;
-        background-color: #73001B !important;
+        background-color: transparent !important;
+        background-image: linear-gradient(180deg, #951634 0%, #73001B 100%) !important;
         color: #ffffff !important;
         font-family: "Poppins", sans-serif !important;
-        font-size: 16px !important;
+        font-size: 17px !important;
         font-weight: 600 !important;
+        line-height: 1 !important;
         padding: 12px 24px !important;
-        border-radius: 6px !important;
+        border-radius: 3px !important;
         border: none !important;
         cursor: pointer !important;
-        transition: background-color 0.2s, transform 0.1s !important;
-        box-shadow: 0 4px 12px rgba(115, 0, 27, 0.25) !important;
+        transition: opacity 0.2s, transform 0.1s !important;
+        box-shadow: none !important;
         margin-bottom: 18px !important;
     }
     .elementor-element-5032e29 .elementor-button:hover {
-        background-color: #550014 !important;
+        opacity: 0.92;
         color: #ffffff !important;
     }
 
@@ -300,6 +302,108 @@
         background: transparent !important;
         padding: 0 !important;
         margin-bottom: 30px !important;
+    }
+
+    /* Product Rich Content, Headings, Gold CTA Banner & PDF Button (matching Elementor 11806 1:1) */
+    .product-rich-extra-specs {
+        margin-top: 25px;
+        font-family: 'Poppins', sans-serif;
+        font-size: 15px;
+        line-height: 1.857142857;
+        color: #000000;
+    }
+    .product-rich-extra-specs h2,
+    .product-rich-extra-specs h3,
+    .product-rich-extra-specs h4,
+    .product-rich-extra-specs h5,
+    .product-rich-extra-specs h6 {
+        font-family: 'Teko', sans-serif !important;
+        font-size: 29px !important;
+        font-weight: 600 !important;
+        color: #951634 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        text-transform: none !important;
+        letter-spacing: normal !important;
+    }
+    .product-rich-extra-specs h2 { line-height: 1.3 !important; }
+    .product-rich-extra-specs h3 { line-height: 1.4 !important; }
+    .product-rich-extra-specs h4,
+    .product-rich-extra-specs h5,
+    .product-rich-extra-specs h6 { line-height: 1.5 !important; }
+    .product-rich-extra-specs p {
+        font-family: 'Poppins', sans-serif !important;
+        font-size: 15px !important;
+        font-weight: 400 !important;
+        line-height: 1.857142857 !important;
+        color: #000000 !important;
+        margin: 0 0 1.75em 0 !important;
+    }
+    .product-rich-extra-specs ul,
+    .product-rich-extra-specs ol {
+        font-family: 'Poppins', sans-serif !important;
+        font-size: 15px !important;
+        line-height: 1.857142857 !important;
+        color: #000000 !important;
+        margin: 0 0 1.5em 24px !important;
+        padding: 0 !important;
+    }
+    .product-rich-extra-specs ul li,
+    .product-rich-extra-specs ol li {
+        margin-bottom: 6px;
+        line-height: 1.857142857;
+    }
+    .product-rich-extra-specs table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0 0 1.75em 0;
+        font-family: 'Poppins', sans-serif;
+        font-size: 15px;
+        color: #000000;
+    }
+    .product-rich-extra-specs table th,
+    .product-rich-extra-specs table td {
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        padding: 8px 12px;
+        text-align: left;
+        line-height: 1.6;
+    }
+    .product-rich-extra-specs a.inline-enquiry-link {
+        color: #951634 !important;
+        font-weight: 600;
+        text-decoration: underline;
+    }
+    .product-gold-cta-banner {
+        display: block !important;
+        background-color: transparent !important;
+        background-image: linear-gradient(180deg, #C49F6A 36%, #966F37 100%) !important;
+        border-radius: 20px 0px 20px 0px !important;
+        padding: 20px !important;
+        margin: 0 0 21px 0 !important;
+        color: #FFFFFF !important;
+        font-family: 'Poppins', sans-serif !important;
+        font-size: 20px !important;
+        font-weight: 400 !important;
+        line-height: 1.4em !important;
+        box-sizing: border-box !important;
+    }
+    .product-gold-cta-banner a,
+    .product-gold-cta-banner a:hover {
+        color: #FFFFFF !important;
+        text-decoration: none !important;
+    }
+    .sd-download-pdf-btn {
+        display: inline-block;
+        vertical-align: middle;
+        margin-left: 6px;
+        text-decoration: none !important;
+    }
+    .sd-download-pdf-btn img {
+        width: 170px;
+        height: 52px;
+        display: inline-block;
+        vertical-align: middle;
+        border: none !important;
     }
 
     /* Section 2: Related Products & Industries */
