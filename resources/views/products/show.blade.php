@@ -383,7 +383,11 @@
         font-weight: 600;
         text-decoration: underline;
     }
-    .product-gold-cta-banner {
+    .product-gold-cta-banner,
+    a.product-gold-cta-banner,
+    a.product-gold-cta-banner:hover,
+    a.product-gold-cta-banner:focus,
+    a.product-gold-cta-banner:visited {
         display: block !important;
         background-color: transparent !important;
         background-image: linear-gradient(180deg, #C49F6A 36%, #966F37 100%) !important;
@@ -396,6 +400,11 @@
         font-weight: 400 !important;
         line-height: 1.4em !important;
         box-sizing: border-box !important;
+        text-decoration: none !important;
+        cursor: pointer !important;
+    }
+    a.product-gold-cta-banner:hover {
+        filter: brightness(1.03);
     }
     .product-gold-cta-banner a,
     .product-gold-cta-banner a:hover {

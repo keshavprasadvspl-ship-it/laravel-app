@@ -237,9 +237,11 @@ class ProductController extends Controller
             . '<img src="' . asset('uploads/2020/09/download.jpg') . '" alt="Download PDF" width="170" height="52" onerror="this.onerror=null;this.src=\'https://sdinternational.com/wp-content/uploads/2020/09/download.jpg\';">'
             . '</a>';
 
-        $goldBannerHtml = '<div class="product-gold-cta-banner">'
-            . 'For more detailed information about ' . e($product->title) . ' chemical, its chemical composition, physical properties, uses and applications or your exact chemical needs, call us at <a href="tel:+919920669561">+91 99206 69561</a> contact SD International.'
-            . '</div>';
+        $whatsappMessage = 'Hello SD International, I would like more detailed information about ' . html_entity_decode($product->title, ENT_QUOTES, 'UTF-8') . '.';
+        $whatsappUrl = 'https://wa.me/919920669561?text=' . rawurlencode($whatsappMessage);
+        $goldBannerHtml = '<a href="' . e($whatsappUrl) . '" target="_blank" rel="noopener noreferrer" class="product-gold-cta-banner">'
+            . 'For more detailed information about ' . e($product->title) . ' chemical, its chemical composition, physical properties, uses and applications or your exact chemical needs, call us at +91 99206 69561 contact SD International.'
+            . '</a>';
 
         if ($raw === '') {
             $attrs = is_array($product->attributes_json) ? $product->attributes_json : [];
