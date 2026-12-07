@@ -138,56 +138,28 @@ class PageController extends Controller
         // Strip staging and live hostnames from internal links
         $content = preg_replace('#https?://(?:www\.)?(?:sdinternational\.com|moccasin-worm-620280\.hostingersite\.com)(?!/wp-content/uploads/)#i', '', $content);
 
-        // 2. Ensure all image tags have a valid source
-        $content = preg_replace_callback('/<img([^>]+)>/i', function ($m) {
-            $tag = $m[1];
-            // If already an absolute URL (http/https), leave untouched
-            if (preg_match('/src="https?:\/\//i', $tag)) {
-                return '<img' . $tag . '>';
-            }
-            // If src starts with /uploads/ or /wp-content/uploads/
-            if (preg_match('/src="([^"]+)"/i', $tag, $srcMatch)) {
-                $src = $srcMatch[1];
-                $cleanUploadPath = preg_replace('#^(?:https?://[^/]+)?/(?:wp-content/)?uploads/#i', '', $src);
-                $cleanUploadPath = ltrim($cleanUploadPath, '/');
-                $liveUrl = 'https://sdinternational.com/wp-content/uploads/' . $cleanUploadPath;
-                $localPath = public_path('uploads/' . $cleanUploadPath);
-
-                if (file_exists($localPath)) {
-                    $newTag = preg_replace('/src="[^"]+"/i', 'src="' . asset('uploads/' . $cleanUploadPath) . '"', $tag);
-                    if (!str_contains($newTag, 'onerror=')) {
-                        $newTag .= ' onerror="this.onerror=null; this.src=\'' . $liveUrl . '\';"';
-                    }
+        // 2. Ensure all image tags resolve locally (including unsuffixed full file for -WxH thumbs) with live fallback
+        $content = preg_replace_callback('/<img([^>]+?)src=["\']([^"\']+)["\']([^>]*)>/i', function ($m) {
+            $src = $m[2];
+            if (preg_match('#(?:wp-content/)?uploads/(.+?)(?:\?.*)?$#i', $src, $um)) {
+                $relPath = ltrim($um[1], '/');
+                $liveUrl = 'https://sdinternational.com/wp-content/uploads/' . $relPath;
+                $unsuffixedRel = preg_replace('/-\d+x\d+(?=\.[a-z]+$)/i', '', $relPath);
+                if (file_exists(public_path('uploads/' . $relPath))) {
+                    $finalSrc = asset('uploads/' . $relPath);
+                } elseif ($unsuffixedRel !== $relPath && file_exists(public_path('uploads/' . $unsuffixedRel))) {
+                    $finalSrc = asset('uploads/' . $unsuffixedRel);
                 } else {
-                    $newTag = preg_replace('/src="[^"]+"/i', 'src="' . $liveUrl . '"', $tag);
+                    $finalSrc = $liveUrl;
                 }
-
-                // Clean srcset so it never doubles domain or breaks paths
-                $newTag = preg_replace_callback('/srcset="([^"]+)"/i', function ($ssm) {
-                    $pairs = explode(',', $ssm[1]);
-                    $fixedPairs = [];
-                    foreach ($pairs as $p) {
-                        $p = trim($p);
-                        if (empty($p)) continue;
-                        $parts = preg_split('/\s+/', $p, 2);
-                        $pUrl = $parts[0];
-                        $pSize = $parts[1] ?? '';
-                        $pClean = preg_replace('#^(?:https?://[^/]+)?/(?:wp-content/)?uploads/#i', '', $pUrl);
-                        $pClean = ltrim($pClean, '/');
-                        $pLocal = public_path('uploads/' . $pClean);
-                        if (file_exists($pLocal)) {
-                            $fixedUrl = asset('uploads/' . $pClean);
-                        } else {
-                            $fixedUrl = 'https://sdinternational.com/wp-content/uploads/' . $pClean;
-                        }
-                        $fixedPairs[] = $fixedUrl . ($pSize ? ' ' . $pSize : '');
-                    }
-                    return 'srcset="' . implode(', ', $fixedPairs) . '"';
-                }, $newTag);
-
-                return '<img ' . trim($newTag) . '>';
+            } else {
+                $finalSrc = $src;
+                $liveUrl = preg_match('#^https?://#i', $src) ? $src : ('https://sdinternational.com/' . ltrim($src, '/'));
             }
-            return '<img' . $tag . '>';
+
+            $attrs = $m[1] . ' ' . $m[3];
+            $attrs = preg_replace('/\b(?:onerror|srcset|sizes)=["\'][^"\']*["\']/i', '', $attrs);
+            return '<img ' . trim($attrs) . ' src="' . $finalSrc . '" onerror="this.onerror=null; this.src=\'' . $liveUrl . '\';">';
         }, $content);
 
         // 3. Ensure ul has WooCommerce / product-grid classes
