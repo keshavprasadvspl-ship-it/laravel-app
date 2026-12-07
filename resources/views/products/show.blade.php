@@ -347,11 +347,21 @@
         color: #000000 !important;
         margin: 0 0 1.5em 24px !important;
         padding: 0 !important;
+        list-style-position: outside !important;
+    }
+    .product-rich-extra-specs ul,
+    .product-rich-extra-specs ul li {
+        list-style-type: disc !important;
+    }
+    .product-rich-extra-specs ol,
+    .product-rich-extra-specs ol li {
+        list-style-type: decimal !important;
     }
     .product-rich-extra-specs ul li,
     .product-rich-extra-specs ol li {
         margin-bottom: 6px;
         line-height: 1.857142857;
+        display: list-item !important;
     }
     .product-rich-extra-specs table {
         width: 100%;
