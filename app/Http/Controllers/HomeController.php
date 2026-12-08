@@ -20,7 +20,7 @@ class HomeController extends Controller
         $page = Page::where('slug', 'home')->first();
 
         $seo = SeoHelper::generateTags($page, [
-            'title' => 'SD International - Vat dyes manufacturer in india, solvent dyes manufacturer in india, Disperse dyes, food colours, organic pigments, Naphthols, fast bases & salts manufacturer in india',
+            'title' => 'SDInternational - Vat dyes manufacturer in india, solvent dyes manufacturer in india, Disperse dyes, food colours, organic pigments, Naphthols, fast bases & salts manufacturer in india',
             'description' => 'Vat dyes manufacturer in india, solvent dyes manufacturer in india, Disperse dyes, food colours, organic pigments, Naphthols, fast bases & salts manufacturer in india',
             'canonical' => url('/'),
         ]);

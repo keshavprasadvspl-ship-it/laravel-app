@@ -146,12 +146,12 @@ class CategoryController extends Controller
 
         $isCountryCategory = str_contains($category->name, ' in ') || str_contains($category->slug, '-in-');
         $seoTitle = $isCountryCategory
-            ? "{$category->name} | SD International"
-            : "{$category->name} Manufacturer, Exporter, Supplier in India | SD International";
+            ? "{$category->name} | SDInternational"
+            : "{$category->name} Manufacturer, Exporter, Supplier in India | SDInternational";
 
         $seoDesc = $isCountryCategory
-            ? "SD International is a premier global exporter and supplier of {$category->name}. View top industrial grades, TDS, and specifications."
-            : "SD International is a premier manufacturer, supplier, and exporter of {$category->name} in Mumbai, India. Browse top grades and technical specifications.";
+            ? "SDInternational is a premier global exporter and supplier of {$category->name}. View top industrial grades, TDS, and specifications."
+            : "SDInternational is a premier manufacturer, supplier, and exporter of {$category->name} in Mumbai, India. Browse top grades and technical specifications.";
 
         $seo = SeoHelper::generateTags($category, [
             'title' => $seoTitle,

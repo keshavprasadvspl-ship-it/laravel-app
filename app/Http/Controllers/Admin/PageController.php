@@ -62,7 +62,7 @@ class PageController extends Controller
         SeoMeta::create([
             'seoable_type' => Page::class,
             'seoable_id' => $page->id,
-            'meta_title' => $validated['meta_title'] ?: ($page->title . ' | SD International'),
+            'meta_title' => $validated['meta_title'] ?: ($page->title . ' | SDInternational'),
             'meta_description' => $validated['meta_description'] ?: substr(strip_tags($page->content), 0, 160),
             'focus_keyword' => $validated['focus_keyword'] ?? '',
             'canonical_url' => $validated['canonical_url'] ?: url('/' . $page->slug),
@@ -101,7 +101,7 @@ class PageController extends Controller
         $page->seo()->updateOrCreate(
             ['seoable_type' => Page::class, 'seoable_id' => $page->id],
             [
-                'meta_title' => $validated['meta_title'] ?: ($page->title . ' | SD International'),
+                'meta_title' => $validated['meta_title'] ?: ($page->title . ' | SDInternational'),
                 'meta_description' => $validated['meta_description'] ?: substr(strip_tags($page->content), 0, 160),
                 'focus_keyword' => $validated['focus_keyword'] ?? '',
                 'canonical_url' => $validated['canonical_url'] ?: url('/' . $page->slug),

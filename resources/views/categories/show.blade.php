@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="/css/live/post-2994.css">
 <style>
     /* ==========================================================================
-       SD International - Product Archive / Category Template (Elementor 2994)
+       SDInternational - Product Archive / Category Template (Elementor 2994)
        Replicated 1:1 from https://sdinternational.com/dyes/
        ========================================================================== */
 
@@ -176,7 +176,7 @@
         color: #1e293b;
     }
 
-    /* Term Description Headings and Properties - Matching SD International 1:1 */
+    /* Term Description Headings and Properties - Matching SDInternational 1:1 */
     .term-description-box h2 {
         font-family: 'Teko', sans-serif !important;
         font-size: 29px !important;
@@ -299,7 +299,7 @@
         margin: 0 0 40px 0 !important;
     }
 
-    /* Subcategory Card (ul.products li.product-category - Overlay Style matching SD International) */
+    /* Subcategory Card (ul.products li.product-category - Overlay Style matching SDInternational) */
     .product-category-card {
         position: relative !important;
         display: block !important;
@@ -547,7 +547,7 @@
         color: #73001B;
     }
 
-    /* 5. Why SD International & Market Area (Elementor Section 9ca7d48) */
+    /* 5. Why SDInternational & Market Area (Elementor Section 9ca7d48) */
     .features-market-section {
         margin-top: 35px;
         padding-top: 20px;
@@ -873,7 +873,7 @@
                         <h1 class="elementor-heading-title elementor-size-default archive-title-heading">{{ $category->name }}</h1>
                     </div>
                     <div class="elementor-element elementor-element-6448fe1 elementor-widget elementor-widget-theme-archive-title elementor-page-title elementor-widget-heading">
-                        <p class="elementor-heading-title elementor-size-default archive-subtitle-italic">Superior purity {{ $category->name }} by S D International</p>
+                        <p class="elementor-heading-title elementor-size-default archive-subtitle-italic">Superior purity {{ $category->name }} by SDInternational</p>
                     </div>
 
                     <div class="term-description-box">
@@ -939,7 +939,7 @@
     <section class="elementor-section elementor-top-section elementor-element elementor-element-65c54ca elementor-section-full_width elementor-section-height-default archive-products-section" data-id="65c54ca">
         <div class="archive-container">
             <div class="elementor-element elementor-element-b37d3d7 elementor-widget elementor-widget-heading">
-                <h2 class="elementor-heading-title elementor-size-default category-section-heading">Browse related {{ $category->name }} chemical products offered by SD International</h2>
+                <h2 class="elementor-heading-title elementor-size-default category-section-heading">Browse related {{ $category->name }} chemical products offered by SDInternational</h2>
             </div>
 
             {{-- 3A. Subcategories Grid (shown when category has children, matching live image26.png 1:1) --}}
@@ -1087,16 +1087,16 @@
         </div>
     </section>
 
-    <!-- 4. Why SD International & Market Area (Elementor Section 9ca7d48) -->
+    <!-- 4. Why SDInternational & Market Area (Elementor Section 9ca7d48) -->
     <section class="elementor-section elementor-top-section elementor-element elementor-element-9ca7d48 elementor-section-full_width elementor-section-height-default features-market-section" data-id="9ca7d48">
         <div class="archive-container">
             <div class="features-market-grid">
-                <!-- Left: Why SD International -->
+                <!-- Left: Why SDInternational -->
                 <div class="features-col elementor-column elementor-top-column elementor-element elementor-element-3a04f53" data-id="3a04f53">
                     <div class="elementor-widget-wrap">
                         <div class="elementor-element elementor-element-0d3d795 elementor-widget elementor-widget-heading">
                             <div class="elementor-widget-container" style="margin: 8px 0px 12px 0px;">
-                                <h4 class="elementor-heading-title elementor-size-default category-section-heading" style="margin: 0;">Why SD International</h4>
+                                <h4 class="elementor-heading-title elementor-size-default category-section-heading" style="margin: 0;">Why SDInternational</h4>
                             </div>
                         </div>
                         <div class="features-box-card elementor-element elementor-element-cee73bf elementor-widget elementor-widget-text-editor">
@@ -1112,27 +1112,27 @@
                                         <li>Chemicals and services we provide achieve consistent standards and exceed your expectations.</li>
                                         <li>Vast knowledge of colour and colouration allows us to tailor our products to your needs.</li>
                                     </ul>
-                                    <p>SD International is committed to customer fulfilment by delivering best quality chemical substances and compounds at competitive market prices. We offer these product categories to companies in the sector of plastics, paints and printing inks, textile, food colouring, pharmaceuticals, wood, leather factories, and paper mills across markets to several destinations including India and Indian Subcontinent, East Asia, South East Asia and the Middle East.</p>
+                                    <p>SDInternational is committed to customer fulfilment by delivering best quality chemical substances and compounds at competitive market prices. We offer these product categories to companies in the sector of plastics, paints and printing inks, textile, food colouring, pharmaceuticals, wood, leather factories, and paper mills across markets to several destinations including India and Indian Subcontinent, East Asia, South East Asia and the Middle East.</p>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Right: Market Area of SD International -->
+                <!-- Right: Market Area of SDInternational -->
                 <div class="market-col elementor-column elementor-top-column elementor-element elementor-element-5aed7d3" data-id="5aed7d3">
                     <div class="elementor-widget-wrap">
                         <div class="elementor-element elementor-element-47d6e5a elementor-widget elementor-widget-heading">
                             <div class="elementor-widget-container" style="margin: 8px 0px 12px 0px;">
-                                <h4 class="elementor-heading-title elementor-size-default category-section-heading" style="margin: 0;">Market Area of SD International</h4>
+                                <h4 class="elementor-heading-title elementor-size-default category-section-heading" style="margin: 0;">Market Area of SDInternational</h4>
                             </div>
                         </div>
                         <div class="market-box-card elementor-element elementor-element-e847fbe elementor-widget elementor-widget-text-editor">
                             <div class="elementor-widget-container">
                                 <div class="elementor-text-editor elementor-clearfix">
-                                    <p>SD International supply and export to listed Countries</p>
+                                    <p>SDInternational supply and export to listed Countries</p>
                                     <p class="market-countries-list"><b>China </b>– <b>Ningbo </b>– <b>Shanghai</b>–<b>Guangzhou</b> | Bangladesh | Brazil | Egypt | Gambia | Germany | Ghana | Guinea | Conakry | Honduras | Indonesia | Israel | Italy | Japan | Mali | Mauritania | Mexico | Myanmar | Netherlands | Poland | Peru | Singapore | South Korea | Taiwan | UAE | Uganda | UK | USA | Vietnam | Argentina | Malaysia | Thailand | Turkey | Iran | Spain | Kenya</p>
-                                    <p style="margin-bottom: 0;">Thank you for visiting SD International ’s website. Do you have any questions or Need any help with Our products and their applications to your requirements? Contact Us at +91 99206 69561 or Enquiry Form.</p>
+                                    <p style="margin-bottom: 0;">Thank you for visiting SDInternational ’s website. Do you have any questions or Need any help with Our products and their applications to your requirements? Contact Us at +91 99206 69561 or Enquiry Form.</p>
                                 </div>
                             </div>
                         </div>
@@ -1147,7 +1147,7 @@
         <div class="archive-container">
             <div class="seo-disclaimer-text elementor-element elementor-element-32a216c elementor-widget elementor-widget-text-editor">
                 <p>Manufacturer, Supplier, Importer, Exporter, Dealer, Distributor &amp; Service Provider of Industrial Chemicals, Pharma Excipients, Pharma Raw material importer, Pharmaceutical, Active Pharmaceutical Ingredients, Bulk Drugs, Industrial Acid &amp; Salts, Agriculture Chemicals, Food chemicals, Phase Transfer Catalyst, Quats, Agriculture Chemicals, Fine Chemicals, Epoxy Coating chemicals, Construction Chemicals, Cosmetic Chemicals, Bulk Drugs, Oil field chemicals, Phase Transfer Catalyst, Water Treatment Chemicals, Swimming Pool Chemicals, Chlorinated Intermediates, Cosmetic Chemicals, Gujarat, India. Top chemicals &amp; pharmaceutical company in India. Industrial Chemicals, Surplus Chemicals, Intermediates in Vadodara, Industrial Acid, Specialty Chemicals, Pharmaceutical Chemicals, Active Pharma Ingredients, By-product/Waste Grade Chemicals Buyer &amp; Seller in India, Best &amp; Contract Manufacturer of Pharmaceuticals &amp; Chemicals, Top Chemical &amp; Pharma companies in India, Pharma Impurities for formulation manufacturer &amp; pharma companies, Chlorine Chemicals, Importer of Industrial &amp; Pharma Chemicals in India, ETP Chemicals, STP Chemicals, Buyer &amp; Seller Used Machinery for Pharma &amp; Chemicals Industries in India, Pharma Raw Materials, Surplus/Non-Moving Chemicals buyer &amp; Seller in India, Solvents (Distilled, Recovered &amp; Pure), Quats &amp; Phase transfer catalyst, Ashland pharma excipients dealer &amp; distributor in India, Detergent Chemicals, Detergent Raw materials, BASF Products, oil &amp; gas chemicals, Biocides &amp; Hygiene chemicals, hand sanitizer, disinfection &amp; sanitation spray (corona-covid virus spray), Pharmaceutical sanitization, lubrication additives.</p>
-                <p><strong>Note :</strong> Please note that the information on this document is for illustration purposes only as information may vary with individual chemical compounds and their purity, concentration and applications subjects and therefore cannot be guaranteed as accurate. &copy; Copyright 2022 &copy; <strong>SD International</strong>. All Rights Reserved (Terms of Use). Recreation of any materials from the site is strictly prohibited without permission. SD International’s products are sold exclusively through SD International’s website. Use Terms | Privacy. Please contact us to discuss precise product specifications and requirements and obtain advice on which products are required to suit your exact application needs <strong>info@sdinternational.com</strong></p>
+                <p><strong>Note :</strong> Please note that the information on this document is for illustration purposes only as information may vary with individual chemical compounds and their purity, concentration and applications subjects and therefore cannot be guaranteed as accurate. &copy; Copyright 2022 &copy; <strong>SDInternational</strong>. All Rights Reserved (Terms of Use). Recreation of any materials from the site is strictly prohibited without permission. SDInternational’s products are sold exclusively through SDInternational’s website. Use Terms | Privacy. Please contact us to discuss precise product specifications and requirements and obtain advice on which products are required to suit your exact application needs <strong>info@sdinternational.com</strong></p>
             </div>
         </div>
     </section>

@@ -3,7 +3,7 @@
 @push('styles')
 <link rel="stylesheet" href="{{ asset('css/live/post-2877.css') }}">
 <style>
-    /* Exact Certifications Styling Matching SD International */
+    /* Exact Certifications Styling Matching SDInternational */
     .elementor-2877 {
         padding: 20px 0 60px 0;
     }
@@ -117,7 +117,7 @@
                                                         <div class="elementor-widget-wrap">
                                                             <div class="elementor-element elementor-element-af2227f elementor-widget elementor-widget-heading" data-id="af2227f" data-element_type="widget" data-widget_type="heading.default">
                                                                 <div class="elementor-widget-container">
-                                                                    <h2 class="elementor-heading-title elementor-size-default">S D International - Export House Certificate and ISO Certificate</h2>
+                                                                    <h2 class="elementor-heading-title elementor-size-default">SDInternational - Export House Certificate and ISO Certificate</h2>
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -141,11 +141,11 @@
                                                                     <div class="elementor-text-editor elementor-clearfix">
                                                                         <p class="cert-title">AEO MSME CERTIFICATE</p>
                                                                         <p class="cert-image-wrap">
-                                                                            <img fetchpriority="high" decoding="async" class="alignnone wp-image-13703 size-full" src="{{ asset('uploads/certifications/AEO-CERTIFICATE-INAATPM4523B1F232-pdf.jpg') }}" alt="AEO MSME Certificate - S D International" width="1058" height="1497" />
+                                                                            <img fetchpriority="high" decoding="async" class="alignnone wp-image-13703 size-full" src="{{ asset('uploads/certifications/AEO-CERTIFICATE-INAATPM4523B1F232-pdf.jpg') }}" alt="AEO MSME Certificate - SDInternational" width="1058" height="1497" />
                                                                         </p>
                                                                         <p class="cert-title">ISO CERTIFICATE</p>
                                                                         <p class="cert-image-wrap">
-                                                                            <img decoding="async" class="alignnone wp-image-13705 size-full" src="{{ asset('uploads/certifications/ISO-CERTICIFATE-S-D-INTERNATIONAL-QMS-1ST-SURVILLANCE-DTD-11042026-pdf.jpg') }}" alt="ISO 9001:2015 Certificate - S D International" width="1059" height="1497" />
+                                                                            <img decoding="async" class="alignnone wp-image-13705 size-full" src="{{ asset('uploads/certifications/ISO-CERTICIFATE-S-D-INTERNATIONAL-QMS-1ST-SURVILLANCE-DTD-11042026-pdf.jpg') }}" alt="ISO 9001:2015 Certificate - SDInternational" width="1059" height="1497" />
                                                                         </p>
                                                                     </div>
                                                                 </div>
@@ -163,7 +163,7 @@
                                                                     <div class="elementor-text-editor elementor-clearfix">
                                                                         <p class="cert-title">TWO STAR EXPORT HOUSE CERTIFICATE</p>
                                                                         <p class="cert-image-wrap">
-                                                                            <img decoding="async" class="alignnone wp-image-13706 size-full" src="{{ asset('uploads/certifications/SD-TWO-STAR-EXPORT-HOUSE-CERTIFICATE-DTD-18072023-pdf.jpg') }}" alt="Two Star Export House Certificate - S D International" width="1088" height="1408" />
+                                                                            <img decoding="async" class="alignnone wp-image-13706 size-full" src="{{ asset('uploads/certifications/SD-TWO-STAR-EXPORT-HOUSE-CERTIFICATE-DTD-18072023-pdf.jpg') }}" alt="Two Star Export House Certificate - SDInternational" width="1088" height="1408" />
                                                                         </p>
                                                                     </div>
                                                                 </div>

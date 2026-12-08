@@ -22,7 +22,7 @@
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 16px;">
                         <div class="form-group">
                             <label class="form-label">Company Legal Name *</label>
-                            <input type="text" name="company_name" value="{{ $settings['company_name'] ?? 'SD International' }}" class="form-input" required>
+                            <input type="text" name="company_name" value="{{ $settings['company_name'] ?? 'SDInternational' }}" class="form-input" required>
                         </div>
 
                         <div class="form-group">

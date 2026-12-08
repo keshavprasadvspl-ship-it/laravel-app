@@ -11,7 +11,7 @@ class EnsureTrailingSlash
 {
     /**
      * Handle an incoming request.
-     * Enforce trailing slashes on all page URLs (matching WordPress/SD International behavior).
+     * Enforce trailing slashes on all page URLs (matching WordPress/SDInternational behavior).
      */
     public function handle(Request $request, Closure $next): Response
     {

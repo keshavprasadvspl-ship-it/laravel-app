@@ -200,7 +200,7 @@ class="post-136 page type-page status-publish ast-article-single" id="post-136" 
 				<div class="elementor-element elementor-element-31661220 elementor-widget elementor-widget-text-editor" data-id="31661220" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="text-editor.default">
 				<div class="elementor-widget-container">
 								<div class="elementor-text-editor elementor-clearfix">
-				<p><strong>S D International</strong> is one of the leading manufacturers and Exporters in the Dyes &amp; chemicals industry with having vast experience serving more than 50 countries around the world. We Satisfy our Customers by offering end to end solutions with our wide range of products.</p><p>We are the <strong>ISO Certified 9001:2015 </strong>Company. Our products mainly go into vast Applications such as textiles, plastics, food, drugs, cosmetics, paper, printing inks, paints, wax, coatings, etc.</p>					</div>
+				<p><strong>SDInternational</strong> is one of the leading manufacturers and Exporters in the Dyes &amp; chemicals industry with having vast experience serving more than 50 countries around the world. We Satisfy our Customers by offering end to end solutions with our wide range of products.</p><p>We are the <strong>ISO Certified 9001:2015 </strong>Company. Our products mainly go into vast Applications such as textiles, plastics, food, drugs, cosmetics, paper, printing inks, paints, wax, coatings, etc.</p>					</div>
 						</div>
 				</div>
 						</div>
@@ -462,7 +462,7 @@ class="post-136 page type-page status-publish ast-article-single" id="post-136" 
 						<div class="pp-testimonial-content-wrap">
 			<div class="pp-testimonial-content">
 						<div class="pp-testimonial-text">
-			We&#8217;ve used s d international&#8217;s products for the last five years. It&#8217;s just amazing. Great job, I will definitely be ordering again! Absolutely wonderful!		</div>
+			We&#8217;ve used SDInternational&#8217;s products for the last five years. It&#8217;s just amazing. Great job, I will definitely be ordering again! Absolutely wonderful!		</div>
 					</div>
 			<div class="pp-testimonial-footer">
 				<div class="pp-testimonial-footer-inner">
@@ -484,7 +484,7 @@ class="post-136 page type-page status-publish ast-article-single" id="post-136" 
 						<div class="pp-testimonial-content-wrap">
 			<div class="pp-testimonial-content">
 						<div class="pp-testimonial-text">
-			Your company is truly upstanding and is behind its product 100%. It&#8217;s just amazing. S d international impressed me on multiple levels. I use s d international products often.		</div>
+			Your company is truly upstanding and is behind its product 100%. It&#8217;s just amazing. SDInternational impressed me on multiple levels. I use SDInternational products often.		</div>
 					</div>
 			<div class="pp-testimonial-footer">
 				<div class="pp-testimonial-footer-inner">
@@ -622,8 +622,8 @@ Mr. Jagdeep Mehta ( Chairman & Managing Director )<br>Mr. Dhruv Mehta &nbsp;&nbs
 					<div class="elementor-custom-embed">
 			<iframe frameborder="0" scrolling="no" marginheight="0" marginwidth="0"
 					src="https://maps.google.com/maps?q=S%20D%20INTERNATIONAL%20701%2C%20Ashok%20heights%2C%20Off%20Old%20Nagardas%20Road%2C%20Near%20Saraswati%20Towers%2C%20Gundavali%20Hill%2C%20Andheri%20East%2C%20Mumbai%2C%20Maharashtra&#038;t=m&#038;z=16&#038;output=embed&#038;iwloc=near"
-					title="S D INTERNATIONAL 701, Ashok heights, Off Old Nagardas Road, Near Saraswati Towers, Gundavali Hill, Andheri East, Mumbai, Maharashtra"
-					aria-label="S D INTERNATIONAL 701, Ashok heights, Off Old Nagardas Road, Near Saraswati Towers, Gundavali Hill, Andheri East, Mumbai, Maharashtra"
+					title="SDInternational 701, Ashok heights, Off Old Nagardas Road, Near Saraswati Towers, Gundavali Hill, Andheri East, Mumbai, Maharashtra"
+					aria-label="SDInternational 701, Ashok heights, Off Old Nagardas Road, Near Saraswati Towers, Gundavali Hill, Andheri East, Mumbai, Maharashtra"
 			></iframe>
 		</div>
 				</div>

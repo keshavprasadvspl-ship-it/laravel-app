@@ -3,7 +3,7 @@
 @push('styles')
 <link rel="stylesheet" href="{{ asset('css/live/post-13570.css') }}">
 <style>
-    /* Exact pixel-perfect single blog post styling matching SD International live site */
+    /* Exact pixel-perfect single blog post styling matching SDInternational live site */
     .elementor-13570 {
         max-width: 1140px;
         margin: 0 auto;

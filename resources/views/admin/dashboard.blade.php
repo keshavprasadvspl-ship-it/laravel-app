@@ -59,7 +59,7 @@
 <div class="page-title-row">
     <div>
         <h1 class="page-heading">Dashboard Overview</h1>
-        <p style="color: var(--text-muted); font-size: 13.5px; margin-top: 4px;">Welcome to SD International Administration System.</p>
+        <p style="color: var(--text-muted); font-size: 13.5px; margin-top: 4px;">Welcome to SDInternational Administration System.</p>
     </div>
 
     <div class="quick-actions">

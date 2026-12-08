@@ -3,7 +3,7 @@
 @push('styles')
 <link rel="stylesheet" href="{{ asset('css/live/post-13522.css') }}">
 <style>
-    /* Exact pixel-perfect blog archive styling matching SD International live site */
+    /* Exact pixel-perfect blog archive styling matching SDInternational live site */
     .elementor-13522 .elementor-element.elementor-element-fc02641 .elementor-posts-container .elementor-post__thumbnail__link {
         position: relative !important;
         display: block !important;

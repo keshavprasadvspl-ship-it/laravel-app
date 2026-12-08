@@ -3,7 +3,7 @@
 @section('content')
 <style>
     /* ==========================================================================
-       SD International - Country Landing Page Template
+       SDInternational - Country Landing Page Template
        Matching sdinternational.com/dyes/dyes-supplier-in-argentina/ 1:1
        ========================================================================== */
 
@@ -577,7 +577,7 @@
                 <div class="country-title-row">
                     <div class="country-title-col">
                         <h1 class="country-page-title">{{ $page->title }}</h1>
-                        <p class="country-page-subtitle">Superior purity {{ $page->title }} by S D International</p>
+                        <p class="country-page-subtitle">Superior purity {{ $page->title }} by SDInternational</p>
                     </div>
                     <div class="country-quote-btn-col">
                         <button type="button" class="btn-get-quote" onclick="openCountryQuoteModal()">Get Best Quote</button>
@@ -604,7 +604,7 @@
         @if(!empty($siblingPages) && count($siblingPages) > 0)
         <div class="country-siblings-block">
             <h3 class="country-siblings-title">Global Export Markets & Destinations</h3>
-            <p style="font-size: 13.5px; color: #64748b; margin-bottom: 14px;">SD International supplies and exports premium industrial dyes, pigments, and colorants to manufacturers and industrial facilities across over 50 countries worldwide:</p>
+            <p style="font-size: 13.5px; color: #64748b; margin-bottom: 14px;">SDInternational supplies and exports premium industrial dyes, pigments, and colorants to manufacturers and industrial facilities across over 50 countries worldwide:</p>
             <div class="country-siblings-grid">
                 @foreach($siblingPages as $sib)
                     <a href="{{ url($sib['url']) }}" class="{{ $sib['is_current'] ? 'active' : '' }}">

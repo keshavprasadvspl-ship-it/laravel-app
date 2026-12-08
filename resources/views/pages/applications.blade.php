@@ -179,7 +179,7 @@
 						<div class="elementor-element elementor-element-3fa096aa elementor-widget elementor-widget-text-editor" data-id="3fa096aa" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="text-editor.default">
 				<div class="elementor-widget-container">
 								<div class="elementor-text-editor elementor-clearfix">
-				<p>S D International is one of the largest integrated dyes and chemicals companies in India.</p>					</div>
+				<p>SDInternational is one of the largest integrated dyes and chemicals companies in India.</p>					</div>
 						</div>
 				</div>
 						</div>
@@ -217,7 +217,7 @@
 				<div class="elementor-element elementor-element-5e288125 elementor-widget elementor-widget-text-editor" data-id="5e288125" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="text-editor.default">
 				<div class="elementor-widget-container">
 								<div class="elementor-text-editor elementor-clearfix">
-				<p>S D International offers Dyes and chemicals products which come with unique physical requirements, a complete selection of colorants necessary for Textile.</p>					</div>
+				<p>SDInternational offers Dyes and chemicals products which come with unique physical requirements, a complete selection of colorants necessary for Textile.</p>					</div>
 						</div>
 				</div>
 				<section class="elementor-section elementor-inner-section elementor-element elementor-element-712336d elementor-section-content-middle elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="712336d" data-element_type="section" data-settings="{&quot;ekit_has_onepagescroll_dot&quot;:&quot;yes&quot;}">
@@ -309,7 +309,7 @@
 				<div class="elementor-element elementor-element-dcfc4cd elementor-widget elementor-widget-text-editor" data-id="dcfc4cd" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="text-editor.default">
 				<div class="elementor-widget-container">
 								<div class="elementor-text-editor elementor-clearfix">
-				<p>S D International offers Dyes and chemicals products which come with unique physical requirements, a complete selection of colorants necessary for Plastic &amp; Polymers</p>					</div>
+				<p>SDInternational offers Dyes and chemicals products which come with unique physical requirements, a complete selection of colorants necessary for Plastic &amp; Polymers</p>					</div>
 						</div>
 				</div>
 				<div class="elementor-element elementor-element-404f889 elementor-align-center elementor-hidden-phone elementor-widget elementor-widget-button" data-id="404f889" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="button.default">
@@ -381,7 +381,7 @@
 				<div class="elementor-element elementor-element-40bedba0 elementor-widget elementor-widget-text-editor" data-id="40bedba0" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="text-editor.default">
 				<div class="elementor-widget-container">
 								<div class="elementor-text-editor elementor-clearfix">
-				<p>S D International offers Dyes and chemicals products which come with unique physical requirements, a complete selection of colorants necessary for Paper &amp; Pulp.</p>					</div>
+				<p>SDInternational offers Dyes and chemicals products which come with unique physical requirements, a complete selection of colorants necessary for Paper &amp; Pulp.</p>					</div>
 						</div>
 				</div>
 				<div class="elementor-element elementor-element-1e7dc805 elementor-align-center elementor-widget elementor-widget-button" data-id="1e7dc805" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="button.default">
@@ -418,7 +418,7 @@
 				<div class="elementor-element elementor-element-77ace9f9 elementor-widget elementor-widget-text-editor" data-id="77ace9f9" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="text-editor.default">
 				<div class="elementor-widget-container">
 								<div class="elementor-text-editor elementor-clearfix">
-				<p>S D International offers Dyes and chemicals products which come with unique physical requirements, a complete selection of colorants necessary for leather.</p>					</div>
+				<p>SDInternational offers Dyes and chemicals products which come with unique physical requirements, a complete selection of colorants necessary for leather.</p>					</div>
 						</div>
 				</div>
 				<div class="elementor-element elementor-element-2609bdb9 elementor-align-center elementor-hidden-tablet elementor-hidden-phone elementor-widget elementor-widget-button" data-id="2609bdb9" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="button.default">
@@ -490,7 +490,7 @@
 				<div class="elementor-element elementor-element-c0cabcd elementor-widget elementor-widget-text-editor" data-id="c0cabcd" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="text-editor.default">
 				<div class="elementor-widget-container">
 								<div class="elementor-text-editor elementor-clearfix">
-				<p>S D International offers Dyes and chemicals products which come with unique physical requirements, a complete selection of colorants necessary for paint.</p>					</div>
+				<p>SDInternational offers Dyes and chemicals products which come with unique physical requirements, a complete selection of colorants necessary for paint.</p>					</div>
 						</div>
 				</div>
 				<div class="elementor-element elementor-element-799c3a95 elementor-align-center elementor-widget elementor-widget-button" data-id="799c3a95" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="button.default">
@@ -527,7 +527,7 @@
 				<div class="elementor-element elementor-element-2b178374 elementor-widget elementor-widget-text-editor" data-id="2b178374" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="text-editor.default">
 				<div class="elementor-widget-container">
 								<div class="elementor-text-editor elementor-clearfix">
-				<p>S D International offers Dyes and chemicals products which come with unique physical requirements, a complete selection of colorants necessary for Printing Inks.</p>					</div>
+				<p>SDInternational offers Dyes and chemicals products which come with unique physical requirements, a complete selection of colorants necessary for Printing Inks.</p>					</div>
 						</div>
 				</div>
 				<div class="elementor-element elementor-element-486fdfe5 elementor-align-center elementor-hidden-tablet elementor-hidden-phone elementor-widget elementor-widget-button" data-id="486fdfe5" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="button.default">
@@ -599,7 +599,7 @@
 				<div class="elementor-element elementor-element-6d0b3f72 elementor-widget elementor-widget-text-editor" data-id="6d0b3f72" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="text-editor.default">
 				<div class="elementor-widget-container">
 								<div class="elementor-text-editor elementor-clearfix">
-				<p>S D International offers Dyes and chemicals products which come with unique physical requirements, a complete selection of colorants necessary for petroleum &amp; Lubricants.</p>					</div>
+				<p>SDInternational offers Dyes and chemicals products which come with unique physical requirements, a complete selection of colorants necessary for petroleum &amp; Lubricants.</p>					</div>
 						</div>
 				</div>
 				<div class="elementor-element elementor-element-29fb627e elementor-align-center elementor-widget elementor-widget-button" data-id="29fb627e" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="button.default">
@@ -636,7 +636,7 @@
 				<div class="elementor-element elementor-element-6d13228c elementor-widget elementor-widget-text-editor" data-id="6d13228c" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="text-editor.default">
 				<div class="elementor-widget-container">
 								<div class="elementor-text-editor elementor-clearfix">
-				<p>S D International offers Dyes and chemicals products which come with unique physical requirements, a complete selection of colorants necessary for Food Drug &amp; Cosmetics</p>					</div>
+				<p>SDInternational offers Dyes and chemicals products which come with unique physical requirements, a complete selection of colorants necessary for Food Drug &amp; Cosmetics</p>					</div>
 						</div>
 				</div>
 				<div class="elementor-element elementor-element-7e75b8cf elementor-align-center elementor-hidden-tablet elementor-hidden-phone elementor-widget elementor-widget-button" data-id="7e75b8cf" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="button.default">
@@ -708,7 +708,7 @@
 				<div class="elementor-element elementor-element-fa3fb42 elementor-widget elementor-widget-text-editor" data-id="fa3fb42" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="text-editor.default">
 				<div class="elementor-widget-container">
 								<div class="elementor-text-editor elementor-clearfix">
-				<p>S D International offers Dyes and chemicals products which come with unique physical requirements, a complete selection of colorants necessary for Wood Stains.</p>					</div>
+				<p>SDInternational offers Dyes and chemicals products which come with unique physical requirements, a complete selection of colorants necessary for Wood Stains.</p>					</div>
 						</div>
 				</div>
 				<div class="elementor-element elementor-element-508958ae elementor-align-center elementor-widget elementor-widget-button" data-id="508958ae" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="button.default">
@@ -745,7 +745,7 @@
 				<div class="elementor-element elementor-element-2f5e60da elementor-widget elementor-widget-text-editor" data-id="2f5e60da" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="text-editor.default">
 				<div class="elementor-widget-container">
 								<div class="elementor-text-editor elementor-clearfix">
-				<p>S D International offers Dyes and chemicals products which come with unique physical requirements, a complete selection of colorants necessary for Coatings.</p>					</div>
+				<p>SDInternational offers Dyes and chemicals products which come with unique physical requirements, a complete selection of colorants necessary for Coatings.</p>					</div>
 						</div>
 				</div>
 				<div class="elementor-element elementor-element-8488ab7 elementor-align-center elementor-hidden-tablet elementor-hidden-phone elementor-widget elementor-widget-button" data-id="8488ab7" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="button.default">
@@ -818,7 +818,7 @@
 				<div class="elementor-element elementor-element-a619857 elementor-widget elementor-widget-text-editor" data-id="a619857" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="text-editor.default">
 				<div class="elementor-widget-container">
 								<div class="elementor-text-editor elementor-clearfix">
-				<p>S D International offers Dyes and chemicals products which come with unique physical requirements, a complete selection of colorants necessary for Smoke Dyes</p>					</div>
+				<p>SDInternational offers Dyes and chemicals products which come with unique physical requirements, a complete selection of colorants necessary for Smoke Dyes</p>					</div>
 						</div>
 				</div>
 				<div class="elementor-element elementor-element-ccbdbcf elementor-align-center elementor-widget elementor-widget-button" data-id="ccbdbcf" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="button.default">
@@ -855,7 +855,7 @@
 				<div class="elementor-element elementor-element-deec33d elementor-widget elementor-widget-text-editor" data-id="deec33d" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="text-editor.default">
 				<div class="elementor-widget-container">
 								<div class="elementor-text-editor elementor-clearfix">
-				<p>S D International offers Dyes and chemicals products which come with unique physical requirements, a complete selection of colorants necessary for Pigment Intermediates .</p>					</div>
+				<p>SDInternational offers Dyes and chemicals products which come with unique physical requirements, a complete selection of colorants necessary for Pigment Intermediates .</p>					</div>
 						</div>
 				</div>
 				<div class="elementor-element elementor-element-8be6aa6 elementor-align-center elementor-hidden-tablet elementor-hidden-phone elementor-widget elementor-widget-button" data-id="8be6aa6" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="button.default">
@@ -927,7 +927,7 @@
 				<div class="elementor-element elementor-element-57e79c4 elementor-widget elementor-widget-text-editor" data-id="57e79c4" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="text-editor.default">
 				<div class="elementor-widget-container">
 								<div class="elementor-text-editor elementor-clearfix">
-				<p>S D International offers Dyes and chemicals products which come with unique physical requirements, a complete selection of colorants necessary for Wax</p>					</div>
+				<p>SDInternational offers Dyes and chemicals products which come with unique physical requirements, a complete selection of colorants necessary for Wax</p>					</div>
 						</div>
 				</div>
 				<div class="elementor-element elementor-element-143a95b elementor-align-center elementor-widget elementor-widget-button" data-id="143a95b" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="button.default">
@@ -964,7 +964,7 @@
 				<div class="elementor-element elementor-element-569687b elementor-widget elementor-widget-text-editor" data-id="569687b" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="text-editor.default">
 				<div class="elementor-widget-container">
 								<div class="elementor-text-editor elementor-clearfix">
-				<p>S D International offers Dyes and chemicals products which come with unique physical requirements, a complete selection of colorants necessary for Rubber.</p>					</div>
+				<p>SDInternational offers Dyes and chemicals products which come with unique physical requirements, a complete selection of colorants necessary for Rubber.</p>					</div>
 						</div>
 				</div>
 				<div class="elementor-element elementor-element-b5d00fe elementor-align-center elementor-hidden-tablet elementor-hidden-phone elementor-widget elementor-widget-button" data-id="b5d00fe" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="button.default">
@@ -1036,7 +1036,7 @@
 				<div class="elementor-element elementor-element-b00143f elementor-widget elementor-widget-text-editor" data-id="b00143f" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="text-editor.default">
 				<div class="elementor-widget-container">
 								<div class="elementor-text-editor elementor-clearfix">
-				<p>S D International offers Dyes and chemicals products which come with unique physical requirements, a complete selection of colorants necessary for Glass </p>					</div>
+				<p>SDInternational offers Dyes and chemicals products which come with unique physical requirements, a complete selection of colorants necessary for Glass </p>					</div>
 						</div>
 				</div>
 				<div class="elementor-element elementor-element-6112d8f elementor-align-center elementor-widget elementor-widget-button" data-id="6112d8f" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="button.default">
@@ -1073,7 +1073,7 @@
 				<div class="elementor-element elementor-element-dfda965 elementor-widget elementor-widget-text-editor" data-id="dfda965" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="text-editor.default">
 				<div class="elementor-widget-container">
 								<div class="elementor-text-editor elementor-clearfix">
-				<p>S D International offers Dyes and chemicals products which come with unique physical requirements, a complete selection of colorants necessary for Pharmaceuticals.</p>					</div>
+				<p>SDInternational offers Dyes and chemicals products which come with unique physical requirements, a complete selection of colorants necessary for Pharmaceuticals.</p>					</div>
 						</div>
 				</div>
 				<div class="elementor-element elementor-element-80421d4 elementor-align-center elementor-hidden-tablet elementor-hidden-phone elementor-widget elementor-widget-button" data-id="80421d4" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="button.default">

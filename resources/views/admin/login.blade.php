@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Login | SD International</title>
+    <title>Admin Login | SDInternational</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -99,7 +99,7 @@
 <body>
     <div class="login-card">
         <div class="login-header">
-            <img src="{{ asset('uploads/2020/07/logo.png') }}" alt="SD International">
+            <img src="{{ asset('uploads/2020/07/logo.png') }}" alt="SDInternational">
             <h2>Admin Control Center</h2>
             <p>Sign in to manage catalog, SEO & leads</p>
         </div>

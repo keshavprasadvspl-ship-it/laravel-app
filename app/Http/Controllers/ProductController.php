@@ -36,9 +36,9 @@ class ProductController extends Controller
         $categories = Category::getSidebarCategories();
 
         $seo = [
-            'site_name' => 'S D International',
-            'title' => 'Products Catalog | Dyes, Pigments, Intermediates | SD International',
-            'description' => 'Explore our complete catalog of industrial Dyes, Pigments, Food Colours, Naphthols, Fast Bases and chemical intermediates manufactured by SD International.',
+            'site_name' => 'SDInternational',
+            'title' => 'Products Catalog | Dyes, Pigments, Intermediates | SDInternational',
+            'description' => 'Explore our complete catalog of industrial Dyes, Pigments, Food Colours, Naphthols, Fast Bases and chemical intermediates manufactured by SDInternational.',
             'canonical' => url('/products/'),
             'og_image' => 'https://sdinternational.com/wp-content/uploads/2020/07/logo.png',
             'og_type' => 'website',
@@ -94,7 +94,7 @@ class ProductController extends Controller
         $cleanProductTitle = html_entity_decode($product->title, ENT_QUOTES, 'UTF-8');
         $seo = SeoHelper::generateTags($product, [
             'title' => "{$cleanProductTitle} | CAS no {$product->cas_number} manufacturer, exporter, supplier in Mumbai- India",
-            'description' => $product->short_description ?: "Buy high purity {$cleanProductTitle} from SD International - leading manufacturer, supplier and exporter in India.",
+            'description' => $product->short_description ?: "Buy high purity {$cleanProductTitle} from SDInternational - leading manufacturer, supplier and exporter in India.",
             'canonical' => url('/' . $product->slug . '/'),
             'og_image' => $product->thumbnail_url,
             'og_type' => 'product',
@@ -237,10 +237,10 @@ class ProductController extends Controller
             . '<img src="' . asset('uploads/2020/09/download.jpg') . '" alt="Download PDF" width="170" height="52" onerror="this.onerror=null;this.src=\'https://sdinternational.com/wp-content/uploads/2020/09/download.jpg\';">'
             . '</a>';
 
-        $whatsappMessage = 'Hello SD International, I would like more detailed information about ' . html_entity_decode($product->title, ENT_QUOTES, 'UTF-8') . '.';
+        $whatsappMessage = 'Hello SDInternational, I would like more detailed information about ' . html_entity_decode($product->title, ENT_QUOTES, 'UTF-8') . '.';
         $whatsappUrl = 'https://wa.me/919920669561?text=' . rawurlencode($whatsappMessage);
         $goldBannerHtml = '<a href="' . e($whatsappUrl) . '" target="_blank" rel="noopener noreferrer" class="product-gold-cta-banner">'
-            . 'For more detailed information about ' . e($product->title) . ' chemical, its chemical composition, physical properties, uses and applications or your exact chemical needs, call us at +91 99206 69561 contact SD International.'
+            . 'For more detailed information about ' . e($product->title) . ' chemical, its chemical composition, physical properties, uses and applications or your exact chemical needs, call us at +91 99206 69561 contact SDInternational.'
             . '</a>';
 
         if ($raw === '') {

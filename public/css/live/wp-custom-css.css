@@ -6,13 +6,13 @@
 .enquire-now-btn{ display:inline-block;}
 .enquire-now-btn a{ padding:10px 35px 10px 45px; color:#fff; background:#4bca5a; display:block; border-radius:3px 3px 0 0; font-size:14px; text-transform:uppercase; position:relative; font-weight:700; transition:0.5s;}
 .enquire-now-btn a:hover{ background:#007dc6;}
-.enquire-now-btn a:after{ background:url(https://netsnscreens.com/wp-content/uploads/2020/06/inquiry_icons-Recovered.png) no-repeat -123px -123px; position:absolute; left:0px; top:50%; width:23px; height:22px; transform:rotate(90deg) translate(-50%,-50%); content:"";}
+.enquire-now-btn a:after{ background:url(/uploads/2020/06/inquiry_icons-Recovered.png) no-repeat -123px -123px; position:absolute; left:0px; top:50%; width:23px; height:22px; transform:rotate(90deg) translate(-50%,-50%); content:"";}
 
 
 .download-brochure-btn{ margin:0px 10px 0 0px; display:inline-block; }
 .download-brochure-btn a{ padding:10px 15px 10px 40px; color:#fff; background:#00b6c3; display:block; border-radius:3px 3px 0 0; font-size:14px; text-transform:uppercase; position:relative; font-weight:700; transition:0.5s;}
 .download-brochure-btn a:hover{ background:#007dc6; }
-.download-brochure-btn a:after{ background:url(https://netsnscreens.com/wp-content/uploads/2020/06/inquiry_icons-Recovered.png) no-repeat -116px -75px; position:absolute; left:-3px; top:50%; width:24px; height:22px; transform:rotate(90deg) translate(-50%,-50%); content:"";}
+.download-brochure-btn a:after{ background:url(/uploads/2020/06/inquiry_icons-Recovered.png) no-repeat -116px -75px; position:absolute; left:-3px; top:50%; width:24px; height:22px; transform:rotate(90deg) translate(-50%,-50%); content:"";}
 
 .floating-btn-sec {
     position: fixed;
