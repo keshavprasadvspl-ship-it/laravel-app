@@ -4,28 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $product->title }} - Technical Data Sheet (TDS) | SDInternational</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Calibri:wght@400;700&family=Montserrat:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * { box-sizing: border-box; }
         body {
-            font-family: 'Poppins', sans-serif;
-            background: #f1f5f9;
+            font-family: 'Poppins', 'Calibri', Arial, sans-serif;
+            background: #eef2f6;
             color: #111827;
             margin: 0;
-            padding: 24px;
-            line-height: 1.6;
-        }
-        .tds-sheet {
-            max-width: 820px;
-            margin: 0 auto;
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 6px;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
-            overflow: hidden;
+            padding: 24px 16px;
+            line-height: 1.5;
         }
         .tds-toolbar {
-            max-width: 820px;
+            max-width: 860px;
             margin: 0 auto 14px;
             display: flex;
             justify-content: space-between;
@@ -46,229 +37,173 @@
             border: none;
         }
         .btn-print {
-            background: linear-gradient(180deg, #951634 0%, #73001B 100%);
+            background: #17365D;
             color: #ffffff;
+        }
+        .btn-print:hover {
+            background: #0f2744;
         }
         .btn-back {
             background: #ffffff;
             color: #1e293b;
             border: 1px solid #cbd5e1;
         }
-        .tds-header {
-            background: linear-gradient(90deg, #73001B 0%, #951634 100%);
-            color: #ffffff;
-            padding: 24px 32px;
+        .tds-sheet {
+            max-width: 860px;
+            margin: 0 auto;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+            overflow: hidden;
+        }
+        .tds-brand-strip {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 20px;
+            padding: 14px 22px;
+            background: #ffffff;
+            border-bottom: 2px solid #17365D;
+            gap: 16px;
         }
-        .tds-header-brand h1 {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 22px;
-            margin: 0 0 4px 0;
-            letter-spacing: 0.5px;
+        .tds-brand-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
         }
-        .tds-header-brand p {
-            margin: 0;
-            font-size: 12px;
-            opacity: 0.9;
+        .tds-brand-left img {
+            height: 40px;
+            width: auto;
+            display: block;
         }
-        .tds-badge {
-            background: rgba(255,255,255,0.16);
-            border: 1px solid rgba(255,255,255,0.35);
-            padding: 6px 14px;
-            border-radius: 4px;
-            font-size: 12px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-            white-space: nowrap;
-        }
-        .tds-body {
-            padding: 28px 32px 32px;
-        }
-        .tds-product-title {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 24px;
-            font-weight: 700;
-            color: #73001B;
-            margin: 0 0 6px 0;
-        }
-        .tds-product-sub {
-            font-size: 13.5px;
+        .tds-brand-meta {
+            font-size: 11.5px;
             color: #475569;
-            margin: 0 0 22px 0;
+            text-align: right;
+            line-height: 1.4;
         }
-        .tds-section-title {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 15px;
-            font-weight: 700;
-            color: #73001B;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
-            border-bottom: 2px solid #D2AC67;
-            padding-bottom: 6px;
-            margin: 24px 0 14px 0;
+        .tds-brand-meta strong {
+            color: #17365D;
+            font-size: 13px;
+            display: block;
         }
-        table.tds-spec-table {
+        .tds-table-wrap {
+            padding: 18px 22px 20px;
+        }
+        table.tds-excel-table {
             width: 100%;
             border-collapse: collapse;
+            table-layout: fixed;
             font-size: 13.5px;
+            border: 1.5px solid #94a3b8;
         }
-        table.tds-spec-table th,
-        table.tds-spec-table td {
+        table.tds-excel-table tr.tds-excel-banner th {
+            background: #17365D;
+            color: #ffffff;
+            font-family: 'Montserrat', 'Poppins', Arial, sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            text-align: left;
+            padding: 12px 14px;
+            border: 1px solid #17365D;
+        }
+        table.tds-excel-table th.tds-label-cell,
+        table.tds-excel-table td.tds-value-cell {
             border: 1px solid #cbd5e1;
             padding: 9px 14px;
             text-align: left;
-            vertical-align: top;
+            vertical-align: middle;
         }
-        table.tds-spec-table th {
-            width: 34%;
-            background: #f8fafc;
+        table.tds-excel-table th.tds-label-cell {
+            width: 30%;
+            background: #F3F6FA;
             color: #0f172a;
+            font-weight: 700;
+        }
+        table.tds-excel-table td.tds-value-cell {
+            width: 70%;
+            background: #ffffff;
+            color: #111827;
+            font-weight: 400;
+            word-wrap: break-word;
+        }
+        table.tds-excel-table tr.tds-row-highlight th.tds-label-cell {
+            background: #FEF3C7;
+            color: #78350F;
+            border-top: 1.5px solid #D97706;
+            border-bottom: 1.5px solid #D97706;
+        }
+        table.tds-excel-table tr.tds-row-highlight td.tds-value-cell {
+            background: #FFFBEB;
+            color: #78350F;
             font-weight: 600;
-        }
-        .tds-rich-block {
-            font-size: 13.5px;
-            color: #334155;
-        }
-        .tds-rich-block h2, .tds-rich-block h3, .tds-rich-block h4 {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 15px;
-            color: #73001B;
-            margin: 16px 0 6px 0;
+            border-top: 1.5px solid #D97706;
+            border-bottom: 1.5px solid #D97706;
         }
         .tds-footer {
-            background: #f8fafc;
-            border-top: 1px solid #e2e8f0;
-            padding: 18px 32px;
-            font-size: 12px;
+            background: #F3F6FA;
+            border-top: 1px solid #cbd5e1;
+            padding: 13px 22px;
+            font-size: 11.5px;
             color: #475569;
             display: flex;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 8px;
         }
-        .tds-disclaimer {
-            margin-top: 22px;
-            padding: 12px 14px;
-            background: #fffbeb;
-            border-left: 3px solid #D2AC67;
-            font-size: 11.5px;
-            color: #57534e;
+        @media (max-width: 640px) {
+            body { padding: 12px 8px; }
+            .tds-brand-strip { flex-direction: column; align-items: flex-start; }
+            .tds-brand-meta { text-align: left; }
+            .tds-table-wrap { padding: 12px; }
+            table.tds-excel-table th.tds-label-cell { width: 38%; }
+            table.tds-excel-table td.tds-value-cell { width: 62%; }
         }
         @media print {
             body { background: #ffffff; padding: 0; }
             .tds-toolbar { display: none !important; }
             .tds-sheet { box-shadow: none; border: none; max-width: 100%; }
-            .tds-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            table.tds-excel-table tr.tds-excel-banner th,
+            table.tds-excel-table th.tds-label-cell,
+            table.tds-excel-table tr.tds-row-highlight th.tds-label-cell,
+            table.tds-excel-table tr.tds-row-highlight td.tds-value-cell {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
         }
     </style>
 </head>
 <body>
     <div class="tds-toolbar">
-        <a href="{{ url('/' . $product->slug) }}" class="btn-tool btn-back">&larr; Back to Product</a>
+        <a href="{{ slash_url('/' . $product->slug) }}" class="btn-tool btn-back">&larr; Back to Product</a>
         <button type="button" class="btn-tool btn-print" onclick="window.print()">Download / Print PDF</button>
     </div>
 
     <div class="tds-sheet">
-        <div class="tds-header">
-            <div class="tds-header-brand">
-                <h1>SDInternational</h1>
-                <p>ISO 9001:2015 Certified | Government of India Recognised Two Star Export House</p>
+        <div class="tds-brand-strip">
+            <div class="tds-brand-left">
+                <img src="{{ asset('uploads/2020/07/logo.png') }}" alt="SDInternational">
             </div>
-            <div class="tds-badge">Technical Data Sheet (TDS)</div>
+            <div class="tds-brand-meta">
+                <strong>SDInternational</strong>
+                ISO 9001:2015 Certified | Government of India Recognised Two Star Export House
+            </div>
         </div>
 
-        <div class="tds-body">
-            <h2 class="tds-product-title">{{ $product->title }}</h2>
-            <p class="tds-product-sub">Manufacturer, Supplier &amp; Global Exporter &mdash; Mumbai, India</p>
-
-            @php
-                $attrs = is_array($product->attributes_json) ? $product->attributes_json : [];
-            @endphp
-
-            <div class="tds-section-title">1. Product Identification &amp; Technical Parameters</div>
-            <table class="tds-spec-table">
+        <div class="tds-table-wrap">
+            <table class="tds-excel-table">
                 <tbody>
-                    <tr>
-                        <th>Product Name</th>
-                        <td><strong>{{ $product->title }}</strong></td>
+                    <tr class="tds-excel-banner">
+                        <th colspan="2">{{ $tds['header_title'] }}</th>
                     </tr>
-                    <tr>
-                        <th>Brand</th>
-                        <td>{{ $product->brand ?: 'SDInternational' }}</td>
+                    @foreach($tds['rows'] as $row)
+                    <tr class="{{ !empty($row['highlight']) ? 'tds-row-highlight' : '' }}">
+                        <th class="tds-label-cell">{{ $row['label'] }}</th>
+                        <td class="tds-value-cell">{{ $row['value'] }}</td>
                     </tr>
-                    <tr>
-                        <th>Category</th>
-                        <td>{{ $primaryCat ? $primaryCat->name : 'Dyes & Chemicals' }}</td>
-                    </tr>
-                    @if($product->cas_number)
-                    <tr>
-                        <th>CAS Registry Number</th>
-                        <td>{{ $product->cas_number }}</td>
-                    </tr>
-                    @endif
-                    @if($product->ci_number)
-                    <tr>
-                        <th>Colour Index (C.I.) Number</th>
-                        <td>{{ $product->ci_number }}</td>
-                    </tr>
-                    @endif
-                    @if(!empty($attrs['commercial-name']['value']) || $product->relative_name)
-                    <tr>
-                        <th>Commercial / Synonym Name</th>
-                        <td>{{ $attrs['commercial-name']['value'] ?? $product->relative_name }}</td>
-                    </tr>
-                    @endif
-                    @if($product->molecular_formula)
-                    <tr>
-                        <th>Molecular Formula</th>
-                        <td>{{ $product->molecular_formula }}</td>
-                    </tr>
-                    @endif
-                    @if($product->molecular_weight)
-                    <tr>
-                        <th>Molecular Weight</th>
-                        <td>{{ $product->molecular_weight }} g/mol</td>
-                    </tr>
-                    @endif
-                    @if($product->physical_appearance || !empty($attrs['physical-appearance']['value']))
-                    <tr>
-                        <th>Physical Appearance</th>
-                        <td>{{ $product->physical_appearance ?: ($attrs['physical-appearance']['value'] ?? '') }}</td>
-                    </tr>
-                    @endif
-                    @foreach($attrs as $key => $attr)
-                        @if(is_array($attr) && !empty($attr['label']) && !empty($attr['value']) && !in_array($key, ['brand', 'category', 'product-name', 'commercial-name', 'c-i-number', 'cas-number', 'molecular-formula', 'molecular-weight', 'physical-appearance']))
-                        <tr>
-                            <th>{{ $attr['label'] }}</th>
-                            <td>{{ $attr['value'] }}</td>
-                        </tr>
-                        @endif
                     @endforeach
-                    <tr>
-                        <th>Standard Packaging</th>
-                        <td>{{ $product->packaging ?: '25 Kg HDPE Bags | Kraft Paper Bags | Fibre Drums | HDPE Drums | Palletized Export Cargo' }}</td>
-                    </tr>
-                    <tr>
-                        <th>Quality Certification</th>
-                        <td>ISO 9001:2015 Certified Manufacturing &amp; Quality Control</td>
-                    </tr>
                 </tbody>
             </table>
-
-            @if($product->content)
-            <div class="tds-section-title">2. Chemical Details, Properties &amp; Applications</div>
-            <div class="tds-rich-block">
-                {!! preg_replace('/<img[^>]+download\.jpg[^>]*>/i', '', $product->content) !!}
-            </div>
-            @endif
-
-            <div class="tds-disclaimer">
-                <strong>Disclaimer:</strong> The technical information provided in this Technical Data Sheet is intended as a general guide based on our current laboratory knowledge. Customised specifications, batch COA, and MSDS are supplied upon formal enquiry. Please contact our technical sales team for exact application requirements.
-            </div>
         </div>
 
         <div class="tds-footer">
