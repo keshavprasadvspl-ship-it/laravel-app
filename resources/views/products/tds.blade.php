@@ -9,7 +9,7 @@
         * { box-sizing: border-box; }
         body {
             font-family: 'Poppins', 'Calibri', Arial, sans-serif;
-            background: #eef2f6;
+            background: #f1f5f9;
             color: #111827;
             margin: 0;
             padding: 24px 16px;
@@ -37,11 +37,11 @@
             border: none;
         }
         .btn-print {
-            background: #17365D;
+            background: linear-gradient(180deg, #951634 0%, #73001B 100%);
             color: #ffffff;
         }
         .btn-print:hover {
-            background: #0f2744;
+            background: linear-gradient(180deg, #73001B 0%, #580014 100%);
         }
         .btn-back {
             background: #ffffff;
@@ -52,17 +52,19 @@
             max-width: 860px;
             margin: 0 auto;
             background: #ffffff;
-            border: 1px solid #cbd5e1;
-            box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
             overflow: hidden;
         }
         .tds-brand-strip {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 14px 22px;
-            background: #ffffff;
-            border-bottom: 2px solid #17365D;
+            padding: 16px 24px;
+            background: linear-gradient(90deg, #73001B 0%, #951634 100%);
+            border-bottom: 3px solid #D2AC67;
+            color: #ffffff;
             gap: 16px;
         }
         .tds-brand-left {
@@ -74,30 +76,34 @@
             height: 40px;
             width: auto;
             display: block;
+            background: #ffffff;
+            padding: 4px 10px;
+            border-radius: 4px;
         }
         .tds-brand-meta {
-            font-size: 11.5px;
-            color: #475569;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.92);
             text-align: right;
             line-height: 1.4;
         }
         .tds-brand-meta strong {
-            color: #17365D;
-            font-size: 13px;
+            color: #ffffff;
+            font-size: 14px;
             display: block;
+            font-family: 'Montserrat', sans-serif;
         }
         .tds-table-wrap {
-            padding: 18px 22px 20px;
+            padding: 20px 24px 22px;
         }
         table.tds-excel-table {
             width: 100%;
             border-collapse: collapse;
             table-layout: fixed;
             font-size: 13.5px;
-            border: 1.5px solid #94a3b8;
+            border: 1px solid #cbd5e1;
         }
         table.tds-excel-table tr.tds-excel-banner th {
-            background: #17365D;
+            background: linear-gradient(90deg, #73001B 0%, #951634 100%);
             color: #ffffff;
             font-family: 'Montserrat', 'Poppins', Arial, sans-serif;
             font-size: 15px;
@@ -105,7 +111,8 @@
             letter-spacing: 0.4px;
             text-align: left;
             padding: 12px 14px;
-            border: 1px solid #17365D;
+            border: 1px solid #73001B;
+            border-bottom: 2px solid #D2AC67;
         }
         table.tds-excel-table th.tds-label-cell,
         table.tds-excel-table td.tds-value-cell {
@@ -116,9 +123,9 @@
         }
         table.tds-excel-table th.tds-label-cell {
             width: 30%;
-            background: #F3F6FA;
+            background: #f8fafc;
             color: #0f172a;
-            font-weight: 700;
+            font-weight: 600;
         }
         table.tds-excel-table td.tds-value-cell {
             width: 70%;
@@ -128,23 +135,24 @@
             word-wrap: break-word;
         }
         table.tds-excel-table tr.tds-row-highlight th.tds-label-cell {
-            background: #FEF3C7;
-            color: #78350F;
-            border-top: 1.5px solid #D97706;
-            border-bottom: 1.5px solid #D97706;
+            background: #fdf2f4;
+            color: #73001B;
+            font-weight: 700;
+            border-top: 1.5px solid #D2AC67;
+            border-bottom: 1.5px solid #D2AC67;
         }
         table.tds-excel-table tr.tds-row-highlight td.tds-value-cell {
-            background: #FFFBEB;
-            color: #78350F;
+            background: #fffbeb;
+            color: #57534e;
             font-weight: 600;
-            border-top: 1.5px solid #D97706;
-            border-bottom: 1.5px solid #D97706;
+            border-top: 1.5px solid #D2AC67;
+            border-bottom: 1.5px solid #D2AC67;
         }
         .tds-footer {
-            background: #F3F6FA;
-            border-top: 1px solid #cbd5e1;
-            padding: 13px 22px;
-            font-size: 11.5px;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            padding: 14px 24px;
+            font-size: 12px;
             color: #475569;
             display: flex;
             justify-content: space-between;
@@ -163,6 +171,7 @@
             body { background: #ffffff; padding: 0; }
             .tds-toolbar { display: none !important; }
             .tds-sheet { box-shadow: none; border: none; max-width: 100%; }
+            .tds-brand-strip,
             table.tds-excel-table tr.tds-excel-banner th,
             table.tds-excel-table th.tds-label-cell,
             table.tds-excel-table tr.tds-row-highlight th.tds-label-cell,
