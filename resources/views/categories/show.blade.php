@@ -224,7 +224,7 @@
     }
 
     .term-description-box ul {
-        margin: 0 0 1.5em 24px;
+        margin: 6px 0 1.5em 24px;
         padding: 0;
         list-style-type: disc !important;
     }
@@ -888,6 +888,7 @@
                             if (!str_contains($desc, '<p>') && (str_contains($desc, "\n") || str_contains($desc, "\r"))) {
                                 $desc = wpautop($desc);
                             }
+                            $desc = \App\Services\ContentFormatter::formatPropertiesAndApplicationsAsLists($desc);
                             $hasColMd5 = str_contains($desc, 'col-md-5');
                         @endphp
 

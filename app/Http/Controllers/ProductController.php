@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Product;
+use App\Services\ContentFormatter;
 use App\Services\ProductMetadataExtractor;
 use App\Services\SeoHelper;
 use Illuminate\Http\Request;
@@ -422,7 +423,7 @@ class ProductController extends Controller
         }
 
         // Convert Properties & Applications prose blocks into bullet lists on all product pages
-        $raw = $this->formatPropertiesAndApplicationsAsLists($raw);
+        $raw = ContentFormatter::formatPropertiesAndApplicationsAsLists($raw);
 
         // Inject Gold Gradient CTA banner right before the "Latest Price" heading (matching live Elementor 11806)
         if (preg_match('/<h[2-4][^>]*>[^<]*Latest Price[^<]*<\/h[2-4]>/i', $raw)) {
@@ -464,85 +465,5 @@ class ProductController extends Controller
         }, $raw);
 
         return [$raw, $tocItems];
-    }
-
-    /**
-     * Format Properties and Applications sections as HTML unordered bullet lists (<ul><li>...</li></ul>)
-     * across all product pages while preserving existing lists, tables, and abbreviations.
-     */
-    private function formatPropertiesAndApplicationsAsLists(string $html): string
-    {
-        return preg_replace_callback(
-            '/(<(h[2-6])[^>]*>([\s\S]*?)<\/\2>)([\s\S]*?)(?=<h[2-6]\b|$)/i',
-            function ($m) {
-                $headingHtml = $m[1];
-                $headingText = trim(preg_replace('/\s+/', ' ', strip_tags(html_entity_decode($m[3], ENT_QUOTES, 'UTF-8'))));
-                $body = $m[4];
-
-                if (!preg_match('/\b(?:properties|applications?)\b/i', $headingText)) {
-                    return $m[0];
-                }
-
-                // Preserve sections that already contain structured lists, tables, or empty bodies
-                if (trim($body) === '' || preg_match('/<(?:ul|ol|table)\b/i', $body)) {
-                    return $m[0];
-                }
-
-                $items = $this->splitSectionIntoBulletItems($body);
-                if (empty($items)) {
-                    return $m[0];
-                }
-
-                $listHtml = "\n<ul>\n";
-                foreach ($items as $item) {
-                    $listHtml .= '<li>' . $item . "</li>\n";
-                }
-                $listHtml .= "</ul>\n";
-
-                return $headingHtml . $listHtml;
-            },
-            $html
-        );
-    }
-
-    /**
-     * Split prose paragraphs / <br>-separated lines into clean bullet list items.
-     * Handles both newline-separated lines and inline multi-sentence prose without breaking abbreviations.
-     */
-    private function splitSectionIntoBulletItems(string $body): array
-    {
-        $chunks = preg_split('/(?:<\/?p[^>]*>|<br\s*\/?>|\r?\n)+/i', $body);
-        $items = [];
-
-        $abbrPattern = '/\b(C\.I|e\.g|i\.e|approx|conc|deg|min|max|wt|vol|sp|gr|No|Dr|St|Ltd|Inc|U\.S|U\.K|vs)\./i';
-
-        foreach ($chunks as $chunk) {
-            $chunk = trim(preg_replace('/\s+/u', ' ', $chunk));
-            $plainCheck = trim(str_replace("\xc2\xa0", '', strip_tags(html_entity_decode($chunk, ENT_QUOTES, 'UTF-8'))));
-            if ($plainCheck === '') {
-                continue;
-            }
-
-            // Temporarily mask dots in common abbreviations and decimal numbers
-            $masked = preg_replace_callback($abbrPattern, fn ($am) => str_replace('.', '__DOT__', $am[0]), $chunk);
-            $masked = preg_replace('/(?<=\d)\.(?=\d)/', '__DOT__', $masked);
-
-            // Normalize missing spaces after sentence-ending periods (e.g. "1.for" or "5-7.For") while preserving "."
-            $masked = preg_replace('/(?<=\d)\.\s*for\b/', '. For', $masked);
-            $masked = preg_replace('/(?<=[a-z0-9\)])\.(?=[A-Z][a-z])/', '. ', $masked);
-
-            // Split on sentence boundaries before capital letters
-            $sentences = preg_split('/(?<=[.!?])\s+(?=[A-Z])/', $masked);
-
-            foreach ($sentences as $sentence) {
-                $sentence = str_replace('__DOT__', '.', trim($sentence));
-                $sentencePlain = trim(str_replace("\xc2\xa0", '', strip_tags(html_entity_decode($sentence, ENT_QUOTES, 'UTF-8'))));
-                if ($sentencePlain !== '') {
-                    $items[] = $sentence;
-                }
-            }
-        }
-
-        return $items;
     }
 }
