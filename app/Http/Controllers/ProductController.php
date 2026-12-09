@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Product;
+use App\Services\ProductMetadataExtractor;
 use App\Services\SeoHelper;
 use Illuminate\Http\Request;
 
@@ -231,36 +232,37 @@ class ProductController extends Controller
     private function buildTdsData(Product $product, $primaryCat): array
     {
         $attrs = is_array($product->attributes_json) ? $product->attributes_json : [];
-        $attrVal = function (string $key) use ($attrs): string {
-            $v = $attrs[$key]['value'] ?? '';
-            return is_string($v) ? trim(html_entity_decode(strip_tags($v), ENT_QUOTES, 'UTF-8')) : '';
-        };
+        $meta = ProductMetadataExtractor::extract($product);
 
         $cleanTitle = trim(preg_replace('/\s*\|.*$/', '', html_entity_decode($product->title, ENT_QUOTES, 'UTF-8')));
-        $attrName = $attrVal('product-name');
+        $attrName = ProductMetadataExtractor::attrValue($attrs, 'product-name');
         $displayName = $attrName ?: $cleanTitle;
 
-        $synonymsRaw = $attrVal('commercial-name') ?: trim((string) ($product->relative_name ?? ''));
-        $synonymsList = array_values(array_filter(array_map('trim', preg_split('/\s*[|;\/]\s*/', $synonymsRaw))));
+        $synonymsRaw = $meta['relative_name'];
+        $synonymsList = array_values(array_filter(array_map('trim', preg_split('/\s*[,|;\/]\s*/', $synonymsRaw)), fn ($s) => !ProductMetadataExtractor::isMissing($s, false)));
         $tradeNameParts = array_unique(array_merge([$displayName], $synonymsList));
         $productTradeName = implode(' / ', $tradeNameParts);
 
         $headerTitle = 'TECHNICAL DATA SHEET – ' . mb_strtoupper($displayName . (!empty($synonymsList[0]) ? ' (' . $synonymsList[0] . ')' : ''), 'UTF-8');
 
         // Colour Index formatting (e.g. "C.I. Vat Blue 1; C.I. 73000")
-        $ciRaw = trim((string) ($product->ci_number ?: $attrVal('c-i-number')));
+        $ciRaw = $meta['ci_number'];
         $shortCiName = preg_replace('/\s+(?:Dyes|Pigments|Colours|Colors|Fast Colour Bases|Fast Colour Salts|Intermediates)$/i', '', $cleanTitle);
         if ($ciRaw !== '') {
-            $ciNumberFormatted = str_contains(strtoupper($ciRaw), 'C.I.') ? $ciRaw : 'C.I. ' . $ciRaw;
-            $colourIndex = "C.I. {$shortCiName}; {$ciNumberFormatted}";
+            if (stripos($ciRaw, $shortCiName) !== false || stripos($shortCiName, $ciRaw) !== false) {
+                $colourIndex = str_contains(strtoupper($ciRaw), 'C.I.') ? $ciRaw : 'C.I. ' . $ciRaw;
+            } else {
+                $ciNumberFormatted = str_contains(strtoupper($ciRaw), 'C.I.') ? $ciRaw : 'C.I. ' . $ciRaw;
+                $colourIndex = "C.I. {$shortCiName}; {$ciNumberFormatted}";
+            }
         } else {
             $colourIndex = "C.I. {$shortCiName}";
         }
 
-        $casNumber = trim((string) ($product->cas_number ?: $attrVal('cas-registry-number') ?: $attrVal('cas-number'))) ?: 'N/A';
-        $molecularFormula = trim((string) ($product->molecular_formula ?: $attrVal('molecular-formula'))) ?: 'N/A';
+        $casNumber = $meta['cas_number'] ?: 'N/A';
+        $molecularFormula = $meta['molecular_formula'] ?: 'N/A';
 
-        $mwRaw = trim((string) ($product->molecular_weight ?: $attrVal('molecular-weight')));
+        $mwRaw = $meta['molecular_weight'];
         if ($mwRaw !== '' && !preg_match('/g\/mol/i', $mwRaw)) {
             $molecularWeight = $mwRaw . ' g/mol';
         } else {
@@ -270,8 +272,8 @@ class ProductController extends Controller
         $plainContent = html_entity_decode(strip_tags(preg_replace('/<table[\s\S]*?<\/table>/i', ' ', $product->content ?? '')), ENT_QUOTES, 'UTF-8');
         $plainShort = html_entity_decode(strip_tags($product->short_description ?? ''), ENT_QUOTES, 'UTF-8');
 
-        // Extract pH value from attributes or content
-        $phValue = $attrVal('ph-value');
+        // Extract pH value from metadata or content
+        $phValue = $meta['ph_value'];
         if ($phValue === '' && preg_match('/\bpH(?:\s+value)?\s*(?:is|of|:)?\s*([0-9]+(?:\.[0-9]+)?(?:\s*[-–to]+\s*[0-9]+(?:\.[0-9]+)?)?)/i', $plainContent, $phm)) {
             $phValue = trim($phm[1]);
         }
@@ -279,7 +281,7 @@ class ProductController extends Controller
             $phValue = '6.0–8.0 (grade / solution dependent)';
         }
 
-        $chemicalClass = $attrVal('chemical-name') ?: $attrVal('sub-category') ?: ($primaryCat ? $primaryCat->name : 'Industrial Dye / Colorant');
+        $chemicalClass = $meta['chemical_class'] ?: ($primaryCat ? $primaryCat->name : 'Industrial Dye / Colorant');
 
         // Extract Properties & Applications blocks from content (excluding embedded HTML tables)
         $propText = '';
@@ -299,14 +301,16 @@ class ProductController extends Controller
             }
         }
 
-        $appearance = trim((string) ($product->physical_appearance ?: $attrVal('physical-appearance') ?: $attrVal('appearance')));
+        $appearance = $meta['physical_appearance'];
         if ($appearance === '' && preg_match('/appearance\s+is\s+([^.;\n]+?)(?=\s+\b(?:it is|soluble|insoluble|easily|add|with)\b|[.;\n]|$)/i', $propText . ' ' . $plainShort, $apm)) {
-            $appExtracted = ucfirst(trim($apm[1]));
-            $appearance = preg_match('/\b(?:powder|granules|liquid|paste|flake|crystal|solid)\b/i', $appExtracted)
-                ? $appExtracted
-                : ($appExtracted . ' powder or granules');
+            $appearance = trim($apm[1]);
         }
-        if ($appearance === '') {
+        if ($appearance !== '') {
+            $appearance = ucfirst($appearance);
+            if (!preg_match('/\b(?:powder|granules|liquid|paste|flake|crystal|solid|solution)\b/i', $appearance)) {
+                $appearance .= ' powder or granules';
+            }
+        } else {
             $appearance = 'Powder or granules (grade dependent)';
         }
 
@@ -317,7 +321,12 @@ class ProductController extends Controller
             $shade = $shortCiName . ' standard shade; compare with agreed standard';
         }
 
-        $solubility = $attrVal('solubility') ?: $attrVal('water-solubility');
+        $solubility = $meta['solubility'];
+        if ($solubility !== '' && strcasecmp($solubility, 'insoluble') === 0) {
+            $solubility = 'Insoluble in water (soluble in organic solvents)';
+        } elseif ($solubility !== '') {
+            $solubility = ucfirst($solubility);
+        }
         if ($solubility === '' && $propText !== '') {
             $solSentences = [];
             foreach (preg_split('/(?<=[.!?])\s+/', $propText) as $sent) {
@@ -333,7 +342,7 @@ class ProductController extends Controller
             $solubility = 'Grade dependent (refer batch specifications / COA)';
         }
 
-        $mainApp = $appItems[0] ?? ($attrVal('end-use') ?: ($primaryCat ? $primaryCat->name . ' industrial coloration and dyeing applications' : 'Industrial coloration applications'));
+        $mainApp = $appItems[0] ?? (ProductMetadataExtractor::attrValue($attrs, 'end-use') ?: ($primaryCat ? $primaryCat->name . ' industrial coloration and dyeing applications' : 'Industrial coloration applications'));
         $otherApps = count($appItems) > 1
             ? implode(' ', array_slice($appItems, 1))
             : 'Other applications may be suitable subject to process and shade trials';
