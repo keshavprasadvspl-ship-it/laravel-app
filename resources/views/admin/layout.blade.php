@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Admin Dashboard') | SDInternational Admin</title>
+    <title>@yield('title', 'Admin Dashboard') | SD International Admin</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -302,7 +302,7 @@
     <!-- Sidebar -->
     <aside class="admin-sidebar">
         <div class="sidebar-brand">
-            <img src="{{ asset('uploads/2020/07/logo.png') }}" alt="SDInternational">
+            <img src="{{ asset('uploads/2020/07/logo.png') }}" alt="SD International">
             <span class="sidebar-brand-text">Admin Panel</span>
         </div>
 
@@ -389,7 +389,7 @@
     <div class="admin-main">
         <header class="admin-topbar">
             <div>
-                <span style="font-weight: 600; color: #475569;">SDInternational Management System</span>
+                <span style="font-weight: 600; color: #475569;">SD International Management System</span>
             </div>
             <div class="topbar-right">
                 <a href="{{ route('admin.deploy.index') }}" class="btn-live-site" style="background: #fdf2f3; color: #64141f; border-color: #fecdd3; font-weight: 600;">

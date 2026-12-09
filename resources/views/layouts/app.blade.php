@@ -9,19 +9,19 @@
 	<style>img:is([sizes="auto" i], [sizes^="auto," i]) { contain-intrinsic-size: 3000px 1500px }</style>
 	
 <!-- Search Engine Optimization by Rank Math - https://s.rankmath.com/home -->
-<title>{{ $seo['title'] ?? 'SDInternational - Vat dyes manufacturer in india, solvent dyes manufacturer in india, Disperse dyes, food colours, organic pigments, Naphthols, fast bases & salts manufacturer in india' }}</title>
+<title>{{ $seo['title'] ?? 'SD International - Vat dyes manufacturer in india, solvent dyes manufacturer in india, Disperse dyes, food colours, organic pigments, Naphthols, fast bases & salts manufacturer in india' }}</title>
 <meta name="description" content="{{ $seo['description'] ?? 'Vat dyes manufacturer in india, solvent dyes manufacturer in india, Disperse dyes, food colours, organic pigments, Naphthols, fast bases & salts manufacturer in india' }}"/>
 <meta name="robots" content="{{ $seo['robots'] ?? 'follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large' }}"/>
 <link rel="canonical" href="{{ $seo['canonical'] ?? url()->current() }}" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:type" content="{{ $seo['og_type'] ?? 'website' }}" />
-<meta property="og:title" content="{{ $seo['title'] ?? 'SDInternational - Vat dyes manufacturer in india, solvent dyes manufacturer in india, Disperse dyes, food colours, organic pigments, Naphthols, fast bases & salts manufacturer in india' }}" />
+<meta property="og:title" content="{{ $seo['title'] ?? 'SD International - Vat dyes manufacturer in india, solvent dyes manufacturer in india, Disperse dyes, food colours, organic pigments, Naphthols, fast bases & salts manufacturer in india' }}" />
 <meta property="og:description" content="{{ $seo['description'] ?? 'Vat dyes manufacturer in india, solvent dyes manufacturer in india, Disperse dyes, food colours, organic pigments, Naphthols, fast bases & salts manufacturer in india' }}" />
 <meta property="og:url" content="{{ $seo['canonical'] ?? url()->current() }}" />
-<meta property="og:site_name" content="SDInternational" />
+<meta property="og:site_name" content="SD International" />
 <meta property="og:updated_time" content="2025-11-06T18:51:11+05:30" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="SDInternational - Vat dyes manufacturer in india, solvent dyes manufacturer in india, Disperse dyes, food colours, organic pigments, Naphthols, fast bases &amp; salts manufacturer in india" />
+<meta name="twitter:title" content="SD International - Vat dyes manufacturer in india, solvent dyes manufacturer in india, Disperse dyes, food colours, organic pigments, Naphthols, fast bases &amp; salts manufacturer in india" />
 <meta name="twitter:description" content="Vat dyes manufacturer in india, solvent dyes manufacturer in india, Disperse dyes, food colours, organic pigments, Naphthols, fast bases &amp; salts manufacturer in india" />
 <meta name="twitter:label1" content="Written by" />
 <meta name="twitter:data1" content="admin" />
@@ -821,7 +821,7 @@ ul.elementor-nav-menu > li::after {
         display: none !important;
     }
 
-    /* Desktop Navigation Dropdown Menus - Astra & SDInternational Exact Replica */
+    /* Desktop Navigation Dropdown Menus - Astra & SD International Exact Replica */
     .elementor-nav-menu--main li {
         position: relative !important;
     }
@@ -2801,7 +2801,7 @@ function googleTranslateElementInit() {
 						<div class="elementor-element elementor-element-5c7e02c elementor-widget elementor-widget-text-editor" data-id="5c7e02c" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="text-editor.default">
 				<div class="elementor-widget-container">
 								<div class="elementor-text-editor elementor-clearfix">
-				<p class="copyLine">© 2020 SDInternational. all right reserved | Designed &amp; Marketed by <a href="https://newnessmarketing.com/"><b>Newness Marketing Technology</b></a></p>					</div>
+				<p class="copyLine">© 2020 SD International. all right reserved | Designed &amp; Marketed by <a href="https://newnessmarketing.com/"><b>Newness Marketing Technology</b></a></p>					</div>
 						</div>
 				</div>
 						</div>
@@ -2891,7 +2891,7 @@ function googleTranslateElementInit() {
         </svg></div>
 								</div>
 							</div>
-							<span class="ht_ctc_chat_data" data-settings="{&quot;number&quot;:&quot;919920669561&quot;,&quot;pre_filled&quot;:&quot;Hello SDInternational!\r\nName:\r\nLike to know more information about - &#039;Home&#039; - https:\/\/sdinternational.com\/&quot;,&quot;dis_m&quot;:&quot;show&quot;,&quot;dis_d&quot;:&quot;show&quot;,&quot;css&quot;:&quot;cursor: pointer; z-index: 99999999;&quot;,&quot;pos_d&quot;:&quot;position: fixed; bottom: 15px; right: 15px;&quot;,&quot;pos_m&quot;:&quot;position: fixed; bottom: 15px; right: 15px;&quot;,&quot;side_d&quot;:&quot;right&quot;,&quot;side_m&quot;:&quot;right&quot;,&quot;schedule&quot;:&quot;no&quot;,&quot;se&quot;:150,&quot;ani&quot;:&quot;no-animation&quot;,&quot;page_id&quot;:136,&quot;url_target_d&quot;:&quot;_blank&quot;,&quot;ga&quot;:&quot;yes&quot;,&quot;gtm&quot;:&quot;1&quot;,&quot;fb&quot;:&quot;yes&quot;,&quot;webhook_format&quot;:&quot;json&quot;,&quot;g_init&quot;:&quot;default&quot;,&quot;g_an_event_name&quot;:&quot;chat: {number}&quot;,&quot;gtm_event_name&quot;:&quot;Click to Chat&quot;,&quot;pixel_event_name&quot;:&quot;Click to Chat by HoliThemes&quot;}" data-rest="fe85ff23d4"></span>
+							<span class="ht_ctc_chat_data" data-settings="{&quot;number&quot;:&quot;919920669561&quot;,&quot;pre_filled&quot;:&quot;Hello SD International!\r\nName:\r\nLike to know more information about - &#039;Home&#039; - https:\/\/sdinternational.com\/&quot;,&quot;dis_m&quot;:&quot;show&quot;,&quot;dis_d&quot;:&quot;show&quot;,&quot;css&quot;:&quot;cursor: pointer; z-index: 99999999;&quot;,&quot;pos_d&quot;:&quot;position: fixed; bottom: 15px; right: 15px;&quot;,&quot;pos_m&quot;:&quot;position: fixed; bottom: 15px; right: 15px;&quot;,&quot;side_d&quot;:&quot;right&quot;,&quot;side_m&quot;:&quot;right&quot;,&quot;schedule&quot;:&quot;no&quot;,&quot;se&quot;:150,&quot;ani&quot;:&quot;no-animation&quot;,&quot;page_id&quot;:136,&quot;url_target_d&quot;:&quot;_blank&quot;,&quot;ga&quot;:&quot;yes&quot;,&quot;gtm&quot;:&quot;1&quot;,&quot;fb&quot;:&quot;yes&quot;,&quot;webhook_format&quot;:&quot;json&quot;,&quot;g_init&quot;:&quot;default&quot;,&quot;g_an_event_name&quot;:&quot;chat: {number}&quot;,&quot;gtm_event_name&quot;:&quot;Click to Chat&quot;,&quot;pixel_event_name&quot;:&quot;Click to Chat by HoliThemes&quot;}" data-rest="fe85ff23d4"></span>
 						
 
 <div id="elementor-popup-modal-11717" role="dialog" aria-modal="true">
@@ -2987,7 +2987,7 @@ var astra = {"break_point":"921","isRtl":"","edit_post_url":"https:\/\/sdinterna
 </script>
 <script src="/js/live/style.min.js" id="astra-theme-js-js"></script>
 <script id="ht_ctc_app_js-js-extra">
-var ht_ctc_chat_var = {"number":"919920669561","pre_filled":"Hello SDInternational!\r\nName:\r\nLike to know more information about - 'Home' - https:\/\/sdinternational.com\/","dis_m":"show","dis_d":"show","css":"cursor: pointer; z-index: 99999999;","pos_d":"position: fixed; bottom: 15px; right: 15px;","pos_m":"position: fixed; bottom: 15px; right: 15px;","side_d":"right","side_m":"right","schedule":"no","se":"150","ani":"no-animation","page_id":"136","url_target_d":"_blank","ga":"yes","gtm":"1","fb":"yes","webhook_format":"json","g_init":"default","g_an_event_name":"chat: {number}","gtm_event_name":"Click to Chat","pixel_event_name":"Click to Chat by HoliThemes"};
+var ht_ctc_chat_var = {"number":"919920669561","pre_filled":"Hello SD International!\r\nName:\r\nLike to know more information about - 'Home' - https:\/\/sdinternational.com\/","dis_m":"show","dis_d":"show","css":"cursor: pointer; z-index: 99999999;","pos_d":"position: fixed; bottom: 15px; right: 15px;","pos_m":"position: fixed; bottom: 15px; right: 15px;","side_d":"right","side_m":"right","schedule":"no","se":"150","ani":"no-animation","page_id":"136","url_target_d":"_blank","ga":"yes","gtm":"1","fb":"yes","webhook_format":"json","g_init":"default","g_an_event_name":"chat: {number}","gtm_event_name":"Click to Chat","pixel_event_name":"Click to Chat by HoliThemes"};
 var ht_ctc_variables = {"g_an_event_name":"chat: {number}","gtm_event_name":"Click to Chat","pixel_event_type":"trackCustom","pixel_event_name":"Click to Chat by HoliThemes","g_an_params_v4":[{"key":"event_category","value":"Click to Chat for WhatsApp"},{"key":"event_label","value":"{title}, {url}"}],"g_an_params":["g_an_param_1","g_an_param_2"],"g_an_param_1":{"key":"event_category","value":"Click to Chat for WhatsApp"},"g_an_param_2":{"key":"event_label","value":"{title}, {url}"},"pixel_params_v4":[{"key":"Category","value":"Click to Chat for WhatsApp"},{"key":"ID","value":"{number}"},{"key":"Title","value":"{title}"},{"key":"URL","value":"{url}"}],"pixel_params":["pixel_param_1","pixel_param_2","pixel_param_3","pixel_param_4"],"pixel_param_1":{"key":"Category","value":"Click to Chat for WhatsApp"},"pixel_param_2":{"key":"ID","value":"{number}"},"pixel_param_3":{"key":"Title","value":"{title}"},"pixel_param_4":{"key":"URL","value":"{url}"},"gtm_params_v4":[{"key":"type","value":"chat"},{"key":"number","value":"{number}"},{"key":"title","value":"{title}"},{"key":"url","value":"{url}"},{"key":"ref","value":"dataLayer push"}],"gtm_params":["gtm_param_1","gtm_param_2","gtm_param_3","gtm_param_4","gtm_param_5"],"gtm_param_1":{"key":"type","value":"chat"},"gtm_param_2":{"key":"number","value":"{number}"},"gtm_param_3":{"key":"title","value":"{title}"},"gtm_param_4":{"key":"url","value":"{url}"},"gtm_param_5":{"key":"ref","value":"dataLayer push"}};
 </script>
 <script src="/js/live/app.js" id="ht_ctc_app_js-js" defer data-wp-strategy="defer"></script>

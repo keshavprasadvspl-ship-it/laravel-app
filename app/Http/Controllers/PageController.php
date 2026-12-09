@@ -58,8 +58,8 @@ class PageController extends Controller
         }
 
         $seo = SeoHelper::generateTags($page, [
-            'title' => "{$page->title} | SDInternational",
-            'description' => "Learn more about {$page->title} at SDInternational - premier manufacturer and global exporter of industrial dyes and chemicals.",
+            'title' => "{$page->title} | SD International",
+            'description' => "Learn more about {$page->title} at SD International - premier manufacturer and global exporter of industrial dyes and chemicals.",
             'canonical' => url('/' . $page->slug . '/'),
         ]);
 
@@ -77,7 +77,7 @@ class PageController extends Controller
         $page = Page::where('slug', 'applications')->first();
 
         $seo = SeoHelper::generateTags($page, [
-            'title' => 'Industrial Colorant Applications | Textiles, Plastics, Inks, Paints | SDInternational',
+            'title' => 'Industrial Colorant Applications | Textiles, Plastics, Inks, Paints | SD International',
             'description' => 'Discover tailored color chemistry and industrial applications for Vat Dyes, Solvent Dyes, Pigments and Food Colours across Textiles, Plastics, Inks, Paints, Paper, and Food industries.',
             'canonical' => url('/applications/'),
         ]);
@@ -178,8 +178,8 @@ class PageController extends Controller
         $content = preg_replace('/<ul>/i', '<ul class="products columns-6 products-grid-columns-6">', $content, 1);
 
         $seo = SeoHelper::generateTags($page, [
-            'title' => "{$page->title} - SDInternational",
-            'description' => "Explore {$page->title} industrial colorant applications at SDInternational.",
+            'title' => "{$page->title} - SD International",
+            'description' => "Explore {$page->title} industrial colorant applications at SD International.",
             'canonical' => url('/applications/' . $cleanSlug . '/'),
         ]);
 
@@ -198,8 +198,8 @@ class PageController extends Controller
         $page = Page::where('slug', 'sustainability')->first();
 
         $seo = SeoHelper::generateTags($page, [
-            'title' => 'Sustainability | Social & Environmental Responsibility | SDInternational',
-            'description' => 'SDInternational is committed to sustainable chemical manufacturing, environmental responsibility, and maintaining healthy communities with eco-friendly dyes and pigments.',
+            'title' => 'Sustainability | Social & Environmental Responsibility | SD International',
+            'description' => 'SD International is committed to sustainable chemical manufacturing, environmental responsibility, and maintaining healthy communities with eco-friendly dyes and pigments.',
             'canonical' => url('/sustainability/'),
         ]);
 
@@ -217,8 +217,8 @@ class PageController extends Controller
         $page = Page::where('slug', 'certifications')->first();
 
         $seo = SeoHelper::generateTags($page, [
-            'title' => 'Certifications | ISO 9001:2015 & Export House | SDInternational',
-            'description' => 'SDInternational is an ISO 9001:2015 Certified company, recognized Two Star Export House, and AEO-T1 Certified exporter by the Ministry of Finance & Commerce, India.',
+            'title' => 'Certifications | ISO 9001:2015 & Export House | SD International',
+            'description' => 'SD International is an ISO 9001:2015 Certified company, recognized Two Star Export House, and AEO-T1 Certified exporter by the Ministry of Finance & Commerce, India.',
             'canonical' => url('/certifications/'),
         ]);
 
@@ -236,8 +236,8 @@ class PageController extends Controller
         $page = Page::whereIn('slug', ['about-us', 'about'])->first();
 
         $seo = SeoHelper::generateTags($page, [
-            'title' => 'About Us | SDInternational - Leading Dyes & Chemicals Manufacturer',
-            'description' => 'SDInternational is an ISO 9001: 2015-Certified premier dyes & chemicals manufacturer and supplier offering a vast portfolio of Colorants to customers across 50+ countries.',
+            'title' => 'About Us | SD International - Leading Dyes & Chemicals Manufacturer',
+            'description' => 'SD International is an ISO 9001: 2015-Certified premier dyes & chemicals manufacturer and supplier offering a vast portfolio of Colorants to customers across 50+ countries.',
             'canonical' => url('/about-us/'),
         ]);
 
@@ -255,7 +255,7 @@ class PageController extends Controller
         $page = Page::whereIn('slug', ['contact', 'contact-us'])->first();
 
         $seo = SeoHelper::generateTags($page, [
-            'title' => 'Contact - SDInternational',
+            'title' => 'Contact - SD International',
             'description' => 'Fill out the form and we’ll be in touch as soon as possible.',
             'canonical' => url('/contact/'),
         ]);
@@ -280,8 +280,8 @@ class PageController extends Controller
         }
 
         $seo = [
-            'site_name' => 'SDInternational',
-            'title' => 'Request Commercial Quotation & Free Lab Sample | SDInternational Mumbai',
+            'site_name' => 'SD International',
+            'title' => 'Request Commercial Quotation & Free Lab Sample | SD International Mumbai',
             'description' => 'Submit your technical specifications for bulk FOB/CIF pricing, laboratory test samples (50g-500g), Technical Data Sheets (TDS), and Material Safety Data Sheets (MSDS).',
             'canonical' => url('/request-quote/'),
             'og_image' => 'https://sdinternational.com/wp-content/uploads/2020/07/logo.png',
@@ -375,8 +375,8 @@ class PageController extends Controller
 
         $canonicalUrl = url('/' . $prefix . '/' . $page->slug . '/');
         $seo = SeoHelper::generateTags($page, [
-            'title' => "{$page->title} | SDInternational",
-            'description' => "SDInternational is a premier manufacturer, supplier, and exporter of {$page->title}. Browse high-grade products, technical specifications, and request quotes.",
+            'title' => "{$page->title} | SD International",
+            'description' => "SD International is a premier manufacturer, supplier, and exporter of {$page->title}. Browse high-grade products, technical specifications, and request quotes.",
             'canonical' => $canonicalUrl,
         ]);
 
@@ -570,11 +570,11 @@ class PageController extends Controller
             $destRow = '<div class="country-destinations-row">' .
                        '  <div class="country-destinations-col">' .
                        '    <h3 class="country-destinations-heading">Exporter of best quality Dyes, Pigments and Chemical Auxiliaries’ products:</h3>' .
-                       '    <p class="country-destinations-sub">SDInternational offers product categories to companies in the sector of plastics, paints, printing inks, textiles, wood, and paper mills across markets to several destinations worldwide:</p>' .
+                       '    <p class="country-destinations-sub">SD International offers product categories to companies in the sector of plastics, paints, printing inks, textiles, wood, and paper mills across markets to several destinations worldwide:</p>' .
                        '    <div class="country-destinations-links">' . $linksHtml . '</div>' .
                        '  </div>' .
                        '  <div class="country-destinations-map">' .
-                       '    <img src="' . (file_exists(public_path('uploads/2020/07/world_map.png')) ? '/uploads/2020/07/world_map.png' : 'https://sdinternational.com/wp-content/uploads/2020/07/world_map.png') . '" onerror="this.onerror=null;this.src=\'https://sdinternational.com/wp-content/uploads/2020/07/world_map.png\';" alt="SDInternational Global Export Presence">' .
+                       '    <img src="' . (file_exists(public_path('uploads/2020/07/world_map.png')) ? '/uploads/2020/07/world_map.png' : 'https://sdinternational.com/wp-content/uploads/2020/07/world_map.png') . '" onerror="this.onerror=null;this.src=\'https://sdinternational.com/wp-content/uploads/2020/07/world_map.png\';" alt="SD International Global Export Presence">' .
                        '  </div>' .
                        '</div>';
 

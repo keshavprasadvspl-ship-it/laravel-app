@@ -6,11 +6,11 @@ class SeoHelper
 {
     public static function generateTags($model = null, array $defaults = []): array
     {
-        $siteName = 'SDInternational';
+        $siteName = 'SD International';
         $currentUrl = url()->current();
 
-        $metaTitle = $defaults['title'] ?? 'SDInternational - Vat dyes, solvent dyes, disperse dyes, food colours, organic pigments manufacturer in India';
-        $metaDescription = $defaults['description'] ?? 'SDInternational is a leading manufacturer, supplier, and exporter of Vat dyes, solvent dyes, disperse dyes, food colours, organic pigments, Naphthols, and fast bases in India.';
+        $metaTitle = $defaults['title'] ?? 'SD International - Vat dyes, solvent dyes, disperse dyes, food colours, organic pigments manufacturer in India';
+        $metaDescription = $defaults['description'] ?? 'SD International is a leading manufacturer, supplier, and exporter of Vat dyes, solvent dyes, disperse dyes, food colours, organic pigments, Naphthols, and fast bases in India.';
         $keywords = $defaults['keywords'] ?? 'vat dyes, solvent dyes, disperse dyes, organic pigments, chemical manufacturer india';
         $canonical = $defaults['canonical'] ?? $currentUrl;
         $ogImage = $defaults['og_image'] ?? 'https://sdinternational.com/wp-content/uploads/2020/07/logo.png';
@@ -57,7 +57,7 @@ class SeoHelper
         $metaDescription = preg_replace('/%[a-zA-Z0-9_-]+%/', '', $metaDescription);
         $metaDescription = html_entity_decode(trim(preg_replace('/\s+/', ' ', $metaDescription)), ENT_QUOTES, 'UTF-8');
 
-        // Ensure canonical and URL have trailing slash matching WordPress / SDInternational
+        // Ensure canonical and URL have trailing slash matching WordPress / SD International
         if ($canonical && !str_ends_with($canonical, '/') && !preg_match('/\.[a-zA-Z0-9]{2,5}$/', parse_url($canonical, PHP_URL_PATH) ?? '')) {
             $canonical = rtrim($canonical, '/') . '/';
         }
@@ -116,7 +116,7 @@ class SeoHelper
             'mpn' => $product->ci_number ?: 'CI-' . $product->id,
             'brand' => [
                 '@type' => 'Brand',
-                'name' => $product->brand ?: 'SDInternational',
+                'name' => $product->brand ?: 'SD International',
             ],
             'offers' => [
                 '@type' => 'Offer',
@@ -137,7 +137,7 @@ class SeoHelper
         return json_encode([
             '@context' => 'https://schema.org',
             '@type' => 'Organization',
-            'name' => 'SDInternational',
+            'name' => 'SD International',
             'url' => url('/'),
             'logo' => 'https://sdinternational.com/wp-content/uploads/2020/07/logo.png',
             'contactPoint' => [

@@ -217,7 +217,7 @@
                                                             <div class="elementor-element elementor-element-7ad9d027 elementor-widget elementor-widget-text-editor" data-id="7ad9d027" data-element_type="widget" data-widget_type="text-editor.default">
                                                                 <div class="elementor-widget-container">
                                                                     <div class="elementor-text-editor elementor-clearfix">
-                                                                        <p>SDInternational is a leading dyes &amp; chemicals manufacturer and Supplier with ISO 9001: 2015-Certified who offers a vast portfolio of Colorants to our customers across the globe. More than a decade in product development and innovation for the textile industry, our products mainly go into the multiple sectors including the Wood, Paper, Printing Inks, Paints, Coatings, Plastics, Rubber, Food Industry and packaging industries. We supply and export our products in more than 50 countries across the globe.</p>
+                                                                        <p>SD International is a leading dyes &amp; chemicals manufacturer and Supplier with ISO 9001: 2015-Certified who offers a vast portfolio of Colorants to our customers across the globe. More than a decade in product development and innovation for the textile industry, our products mainly go into the multiple sectors including the Wood, Paper, Printing Inks, Paints, Coatings, Plastics, Rubber, Food Industry and packaging industries. We supply and export our products in more than 50 countries across the globe.</p>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -240,7 +240,7 @@
                                                                     <div class="elementor-text-editor elementor-clearfix">
                                                                         <div class="x-text">
                                                                             <p>Our key service divisions assist brands and their industry partners from their first inspiration throughout the entire supply chain to ensure that they meet utmost quality and ecological specifications which lead to reduced cost and shorten lead times. We offer state of the art colour communication through CSI; textile and ecology testing through Testex; ecology and environmental advice, supply chain auditing and consulting for RSL compliant sustainable processes.</p>
-                                                                            <p>SDInternational gives assurance to all our customers that the Products supplied by us are with legal requirements. We also provide expertise so that selected products are compliant with voluntary Restricted Substances Lists (RSLs), including those of brands and Industry Partners. We always support long term partnerships along the supply chain to all our customers.</p>
+                                                                            <p>SD International gives assurance to all our customers that the Products supplied by us are with legal requirements. We also provide expertise so that selected products are compliant with voluntary Restricted Substances Lists (RSLs), including those of brands and Industry Partners. We always support long term partnerships along the supply chain to all our customers.</p>
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -267,11 +267,11 @@
                                                             <div class="elementor-element elementor-element-677e2fb1 elementor-widget elementor-widget-text-editor" data-id="677e2fb1" data-element_type="widget" data-widget_type="text-editor.default">
                                                                 <div class="elementor-widget-container">
                                                                     <div class="elementor-text-editor elementor-clearfix">
-                                                                        <p>At SDInternational Quality Research &amp; Development is a nonstop process towards best quality products offering a wider product range.</p>
+                                                                        <p>At SD International Quality Research &amp; Development is a nonstop process towards best quality products offering a wider product range.</p>
                                                                         <p>We have a research and development lab technicians and quality department to check procured raw materials to meet purity and technical specifications for our products keeping in mind the application of products in purchaser industries and chemicals are regularly tested to maintain industry standards.</p>
-                                                                        <p>In-house latest technology and sound manufacturing which allows SDInternational to deliver consistent high-grade quality, technical knowledge to meet client's specific needs and requirements.</p>
+                                                                        <p>In-house latest technology and sound manufacturing which allows SD International to deliver consistent high-grade quality, technical knowledge to meet client's specific needs and requirements.</p>
                                                                         <p>We have a team of well-qualified QC professionals to keep track of our quality processes in the production department. Our research and development team continuously ensures new technological advancements and innovations and applies them in our manufacturing processes.</p>
-                                                                        <p>At SDInternational, each and every consignment is closely monitored and status on product sampling, development and shipment is regularly conveyed to buyers.</p>
+                                                                        <p>At SD International, each and every consignment is closely monitored and status on product sampling, development and shipment is regularly conveyed to buyers.</p>
                                                                         <p>Quality is monitored in all the stages such as:</p>
                                                                         <ul>
                                                                             <li>Resource Planning</li>
@@ -306,7 +306,7 @@
                                                             <div class="elementor-element elementor-element-14bd848 elementor-widget elementor-widget-text-editor" data-id="14bd848" data-element_type="widget" data-widget_type="text-editor.default">
                                                                 <div class="elementor-widget-container">
                                                                     <div class="elementor-text-editor elementor-clearfix">
-                                                                        <p>At SDInternational we believe no entity can perform and grow well without people driving it and without having sound and well-established business processes.</p>
+                                                                        <p>At SD International we believe no entity can perform and grow well without people driving it and without having sound and well-established business processes.</p>
                                                                         <p>We have dedicated and highly qualified and industry-wide experienced lab technicians, chemists and trained professionals staff with a vision to deliver customer satisfaction by having a client-centric approach and to provide optimum grade dyes, pigments, and chemical auxiliaries products in time-bound schedules.</p>
                                                                         <p>Our single mind approach to set benchmark standards for our products through rigorous quality controls in our production to deliver high-grade quality products and delivery contract schedules helps us to maintain customer satisfaction and continuous sales.</p>
                                                                         <p>We are renowned for effective logistics and professional operational service by having enough stocks of products for in time deliveries which earned us high customer's reviews and referrals which ultimately leads to more clients taking our products and services increasing our customer base.</p>
@@ -320,7 +320,7 @@
                                         </div>
                                     </section>
 
-                                    <!-- SECTION 5: Closing SDInternational Info -->
+                                    <!-- SECTION 5: Closing SD International Info -->
                                     <section class="elementor-section elementor-top-section elementor-element elementor-element-41864eb2 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="41864eb2" data-element_type="section">
                                         <div class="elementor-container elementor-column-gap-default">
                                             <div class="elementor-row">
@@ -329,7 +329,7 @@
                                                         <div class="elementor-widget-wrap">
                                                             <div class="elementor-element elementor-element-504cd57 elementor-widget elementor-widget-heading" data-id="504cd57" data-element_type="widget" data-widget_type="heading.default">
                                                                 <div class="elementor-widget-container">
-                                                                    <h2 class="elementor-heading-title elementor-size-large">SDInternational</h2>
+                                                                    <h2 class="elementor-heading-title elementor-size-large">SD International</h2>
                                                                 </div>
                                                             </div>
                                                             <div class="elementor-element elementor-element-44125c3a elementor-widget elementor-widget-heading" data-id="44125c3a" data-element_type="widget" data-widget_type="heading.default">

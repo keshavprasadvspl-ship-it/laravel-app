@@ -18,11 +18,11 @@ class BlogController extends Controller
             : url('/blogs/');
 
         $seo = [
-            'site_name' => 'SDInternational',
+            'site_name' => 'SD International',
             'title' => $posts->currentPage() > 1 
-                ? 'Blogs & Industry Insights - Page ' . $posts->currentPage() . ' | SDInternational'
-                : 'Blogs & Industry Insights | SDInternational',
-            'description' => 'Read latest technical guides, industrial applications, and news on Vat Dyes, Solvent Dyes, Pigments and Chemical Intermediates by SDInternational.',
+                ? 'Blogs & Industry Insights - Page ' . $posts->currentPage() . ' | SD International'
+                : 'Blogs & Industry Insights | SD International',
+            'description' => 'Read latest technical guides, industrial applications, and news on Vat Dyes, Solvent Dyes, Pigments and Chemical Intermediates by SD International.',
             'canonical' => $canonical,
             'og_image' => 'https://sdinternational.com/wp-content/uploads/2020/07/logo.png',
             'og_type' => 'website',
@@ -78,7 +78,7 @@ class BlogController extends Controller
         $post->content = wpautop($post->content ?? '');
 
         $seo = SeoHelper::generateTags($post, [
-            'title' => "{$post->title} | SDInternational",
+            'title' => "{$post->title} | SD International",
             'description' => $post->excerpt ?: substr(strip_tags($post->content), 0, 160),
             'canonical' => url('/blogs/' . $post->slug . '/'),
             'og_image' => $post->image_url ?: 'https://sdinternational.com/wp-content/uploads/2020/07/logo.png',

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $product->title }} - Technical Data Sheet (TDS) | SDInternational</title>
+    <title>{{ $product->title }} - Technical Data Sheet (TDS) | SD International</title>
     <link href="https://fonts.googleapis.com/css2?family=Calibri:wght@400;700&family=Montserrat:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * { box-sizing: border-box; }
@@ -191,10 +191,10 @@
     <div class="tds-sheet">
         <div class="tds-brand-strip">
             <div class="tds-brand-left">
-                <img src="{{ asset('uploads/2020/07/logo.png') }}" alt="SDInternational">
+                <img src="{{ asset('uploads/2020/07/logo.png') }}" alt="SD International">
             </div>
             <div class="tds-brand-meta">
-                <strong>SDInternational</strong>
+                <strong>SD International</strong>
                 ISO 9001:2015 Certified | Government of India Recognised Two Star Export House
             </div>
         </div>
@@ -216,7 +216,7 @@
         </div>
 
         <div class="tds-footer">
-            <div><strong>SDInternational</strong> &mdash; 701, Ashok Heights, Gundavali Hill, Andheri East, Mumbai - 400069, Maharashtra, India</div>
+            <div><strong>SD International</strong> &mdash; 701, Ashok Heights, Gundavali Hill, Andheri East, Mumbai - 400069, Maharashtra, India</div>
             <div><strong>Phone:</strong> +91 99206 69561 &nbsp;|&nbsp; <strong>Email:</strong> info@sdinternational.com</div>
         </div>
     </div>

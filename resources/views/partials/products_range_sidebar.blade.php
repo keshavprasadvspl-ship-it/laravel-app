@@ -22,7 +22,7 @@
 
 <style>
     /* ==========================================================================
-       SDInternational - PRODUCTS RANGE Bellows Accordion Menu
+       SD International - PRODUCTS RANGE Bellows Accordion Menu
        Matching sdinternational.com 1:1 with nested subcategory products
        ========================================================================== */
     .bellows-products-range-sidebar {

@@ -184,7 +184,7 @@
 <script>
     function viewInquiry(inq) {
         document.getElementById('modalTitle').innerText = 'Inquiry #' + inq.id + ' — ' + inq.name;
-        document.getElementById('modalEmailBtn').href = 'mailto:' + inq.email + '?subject=' + encodeURIComponent('SDInternational: Quotation Inquiry regarding ' + (inq.product_name || 'Chemicals'));
+        document.getElementById('modalEmailBtn').href = 'mailto:' + inq.email + '?subject=' + encodeURIComponent('SD International: Quotation Inquiry regarding ' + (inq.product_name || 'Chemicals'));
 
         let html = `
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; font-size: 13.5px;">

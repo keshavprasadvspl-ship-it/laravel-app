@@ -36,7 +36,7 @@
                         </div>
                         <div>
                             <label class="form-label" for="brand">Brand</label>
-                            <input type="text" name="brand" id="brand" value="{{ old('brand', 'SDInternational') }}" class="form-input">
+                            <input type="text" name="brand" id="brand" value="{{ old('brand', 'SD International') }}" class="form-input">
                         </div>
                     </div>
 

@@ -3,7 +3,7 @@
 @push('styles')
 <link rel="stylesheet" href="{{ asset('css/live/post-2843.css') }}">
 <style>
-    /* Exact Sustainability Styling Matching SDInternational */
+    /* Exact Sustainability Styling Matching SD International */
     .elementor-2843 .elementor-element-668d7e47 {
         background: #ffffff !important;
         padding: 55px 0 45px 0 !important;
@@ -295,7 +295,7 @@
                                                                                     <div class="elementor-element elementor-element-39c0ab08 elementor-widget elementor-widget-image" data-id="39c0ab08" data-element_type="widget" data-widget_type="image.default">
                                                                                         <div class="elementor-widget-container">
                                                                                             <div class="elementor-image">
-                                                                                                <img fetchpriority="high" decoding="async" width="1000" height="707" src="{{ asset('uploads/sustainability/shutterstock_323393219.jpg') }}" class="attachment-large size-large" alt="Environmental Sustainability - SDInternational" />
+                                                                                                <img fetchpriority="high" decoding="async" width="1000" height="707" src="{{ asset('uploads/sustainability/shutterstock_323393219.jpg') }}" class="attachment-large size-large" alt="Environmental Sustainability - SD International" />
                                                                                             </div>
                                                                                         </div>
                                                                                     </div>

@@ -46,7 +46,7 @@ class PostController extends Controller
         SeoMeta::create([
             'seoable_type' => Post::class,
             'seoable_id' => $post->id,
-            'meta_title' => $post->title . ' | SDInternational Blogs',
+            'meta_title' => $post->title . ' | SD International Blogs',
             'meta_description' => $post->excerpt,
             'canonical_url' => url('/blogs/' . $post->slug),
             'robots' => 'index,follow',

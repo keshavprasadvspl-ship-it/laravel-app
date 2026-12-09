@@ -85,7 +85,7 @@ class ProductController extends Controller
         $product = Product::create([
             'title' => $validated['title'],
             'slug' => $slug,
-            'brand' => $validated['brand'] ?: 'SDInternational',
+            'brand' => $validated['brand'] ?: 'SD International',
             'cas_number' => $validated['cas_number'],
             'ci_number' => $validated['ci_number'],
             'relative_name' => $validated['relative_name'],
@@ -107,7 +107,7 @@ class ProductController extends Controller
         SeoMeta::create([
             'seoable_type' => Product::class,
             'seoable_id' => $product->id,
-            'meta_title' => $validated['meta_title'] ?: ($product->title . ' | SDInternational'),
+            'meta_title' => $validated['meta_title'] ?: ($product->title . ' | SD International'),
             'meta_description' => $validated['meta_description'] ?: $product->short_description,
             'focus_keyword' => $validated['focus_keyword'] ?? '',
             'canonical_url' => $validated['canonical_url'] ?: url('/' . $product->slug),
@@ -161,7 +161,7 @@ class ProductController extends Controller
         $product->update([
             'title' => $validated['title'],
             'slug' => $validated['slug'],
-            'brand' => $validated['brand'] ?: 'SDInternational',
+            'brand' => $validated['brand'] ?: 'SD International',
             'cas_number' => $validated['cas_number'],
             'ci_number' => $validated['ci_number'],
             'relative_name' => $validated['relative_name'],
@@ -183,7 +183,7 @@ class ProductController extends Controller
         $product->seo()->updateOrCreate(
             ['seoable_type' => Product::class, 'seoable_id' => $product->id],
             [
-                'meta_title' => $validated['meta_title'] ?: ($product->title . ' | SDInternational'),
+                'meta_title' => $validated['meta_title'] ?: ($product->title . ' | SD International'),
                 'meta_description' => $validated['meta_description'] ?: $product->short_description,
                 'focus_keyword' => $validated['focus_keyword'] ?? '',
                 'canonical_url' => $validated['canonical_url'] ?: url('/' . $product->slug),
