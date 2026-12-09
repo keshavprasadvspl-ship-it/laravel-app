@@ -38,6 +38,10 @@ yarn-error.log
 /public/uploads/2025/*
 !/public/uploads/2025/11
 !/public/uploads/2025/11/**
+!/public/uploads/2026
+/public/uploads/2026/*
+!/public/uploads/2026/12
+!/public/uploads/2026/12/**
 !/public/uploads/woocommerce-placeholder-120x120.png
 
 # Storage (logs, cache, sessions)
