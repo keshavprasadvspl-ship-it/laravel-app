@@ -1,5 +1,19 @@
 @extends("layouts.app")
 
+@push("styles")
+<style>
+    /* Remove top gap between site header and hero slider */
+    #content.site-content #primary.content-area {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+    }
+    .elementor-136 .elementor-element.elementor-element-6dada31 {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+    }
+</style>
+@endpush
+
 @section("content")
 <div id="content" class="site-content">
 		<div class="ast-container">
