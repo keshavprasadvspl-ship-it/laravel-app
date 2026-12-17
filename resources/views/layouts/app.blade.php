@@ -2296,7 +2296,7 @@ function googleTranslateElementInit() {
 	<ul class="sub-menu elementor-nav-menu--dropdown">
 		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-8503"><a href="/basic-dyes/" class="elementor-sub-item menu-link">Basic Dyes</a></li>
 		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-8506"><a href="/disperse-dyes/" class="elementor-sub-item menu-link">Disperse Dyes</a></li>
-		<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-13834"><a href="#" class="elementor-sub-item elementor-item-anchor menu-link">Solvent Dyes</a>
+		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-has-children menu-item-13834"><a href="/solvent-dyes/" class="elementor-sub-item menu-link">Solvent Dyes</a>
 		<ul class="sub-menu elementor-nav-menu--dropdown">
 			<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-8509"><a href="/powder-solvent-dyes/" class="elementor-sub-item menu-link">Powder Solvent Dyes</a></li>
 			<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-13800"><a href="/liquid-solvent-dyes/" class="elementor-sub-item menu-link">Liquid Solvent Dyes</a></li>
@@ -2349,7 +2349,7 @@ function googleTranslateElementInit() {
 	<ul class="sub-menu elementor-nav-menu--dropdown">
 		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-8503"><a href="/basic-dyes/" class="elementor-sub-item menu-link">Basic Dyes</a></li>
 		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-8506"><a href="/disperse-dyes/" class="elementor-sub-item menu-link">Disperse Dyes</a></li>
-		<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-13834"><a href="#" class="elementor-sub-item elementor-item-anchor menu-link">Solvent Dyes</a>
+		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-has-children menu-item-13834"><a href="/solvent-dyes/" class="elementor-sub-item menu-link">Solvent Dyes</a>
 		<ul class="sub-menu elementor-nav-menu--dropdown">
 			<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-8509"><a href="/powder-solvent-dyes/" class="elementor-sub-item menu-link">Powder Solvent Dyes</a></li>
 			<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-13800"><a href="/liquid-solvent-dyes/" class="elementor-sub-item menu-link">Liquid Solvent Dyes</a></li>
