@@ -150,9 +150,42 @@ class PageController extends Controller
         // Strip staging and live hostnames from internal links
         $content = preg_replace('#https?://(?:www\.)?(?:sdinternational\.com|moccasin-worm-620280\.hostingersite\.com)(?!/wp-content/uploads/)#i', '', $content);
 
-        // 2. Ensure all image tags resolve locally (including unsuffixed full file for -WxH thumbs) with live fallback
-        $content = preg_replace_callback('/<img([^>]+?)src=["\']([^"\']+)["\']([^>]*)>/i', function ($m) {
-            $src = $m[2];
+        // 2. Sync product card thumbnails from DB when missing/download icons appear in static partials
+        if (preg_match_all('/href=["\']\/([a-z0-9-]+)\/["\']/i', $content, $slugMatches)) {
+            $slugs = array_values(array_unique($slugMatches[1]));
+            $dbProducts = Product::whereIn('slug', $slugs)->get(['id', 'slug', 'image_url'])->keyBy('slug');
+            if ($dbProducts->isNotEmpty()) {
+                $content = preg_replace_callback('/(<a[^>]+href=["\']\/([a-z0-9-]+)\/["\'][^>]*>\s*<img\b[^>]*>)(\s*<\/a>)/i', function ($m) use ($dbProducts) {
+                    $p = $dbProducts->get($m[2]);
+                    if (!$p || empty($p->image_url)) {
+                        return $m[0];
+                    }
+                    $imgTag = $m[1];
+                    $needsDbSync = str_contains($p->image_url, '/uploads/missing/')
+                        || str_contains($imgTag, 'download-120x71')
+                        || str_contains($imgTag, 'download.jpg');
+                    if (!$needsDbSync) {
+                        return $m[0];
+                    }
+                    $cleanTag = preg_replace('/\b(?:onerror|srcset|sizes)=["\'][^"\']*["\']/i', '', $imgTag);
+                    $cleanTag = preg_replace('/\bsrc=["\'][^"\']*["\']/i', 'src="' . e($p->thumbnail_url) . '"', $cleanTag);
+                    return $cleanTag . $m[3];
+                }, $content);
+            }
+        }
+
+        // 3. Ensure all image tags resolve locally (including unsuffixed full file for -WxH thumbs) with live fallback
+        $content = preg_replace_callback('/<img\b([^>]*)>/i', function ($m) {
+            $rawAttrs = preg_replace('/\s*\/\s*$/', '', $m[1]);
+            $cleanAttrs = preg_replace('/\s+\b(?:onerror|srcset|sizes)=["\'][^"\']*["\']/i', '', $rawAttrs);
+
+            if (!preg_match('/\bsrc=["\']([^"\']+)["\']/i', $cleanAttrs, $sm)) {
+                return '<img ' . trim($cleanAttrs) . '>';
+            }
+
+            $src = $sm[1];
+            $cleanAttrs = trim(preg_replace('/\s*\bsrc=["\'][^"\']*["\']/i', '', $cleanAttrs));
+
             if (preg_match('#(?:wp-content/)?uploads/(.+?)(?:\?.*)?$#i', $src, $um)) {
                 $relPath = ltrim($um[1], '/');
                 $liveUrl = 'https://sdinternational.com/wp-content/uploads/' . $relPath;
@@ -169,9 +202,10 @@ class PageController extends Controller
                 $liveUrl = preg_match('#^https?://#i', $src) ? $src : ('https://sdinternational.com/' . ltrim($src, '/'));
             }
 
-            $attrs = $m[1] . ' ' . $m[3];
-            $attrs = preg_replace('/\b(?:onerror|srcset|sizes)=["\'][^"\']*["\']/i', '', $attrs);
-            return '<img ' . trim($attrs) . ' src="' . $finalSrc . '" onerror="this.onerror=null; this.src=\'' . $liveUrl . '\';">';
+            $placeholderFallback = asset('uploads/woocommerce-placeholder-120x120.png');
+            $fallback = ($finalSrc === $liveUrl || str_contains($finalSrc, '/uploads/missing/')) ? $placeholderFallback : $liveUrl;
+
+            return '<img ' . $cleanAttrs . ' src="' . $finalSrc . '" onerror="this.onerror=null; this.src=\'' . $fallback . '\';">';
         }, $content);
 
         // 3. Ensure ul has WooCommerce / product-grid classes
