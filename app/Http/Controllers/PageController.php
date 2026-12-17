@@ -167,8 +167,8 @@ class PageController extends Controller
                     if (!$needsDbSync) {
                         return $m[0];
                     }
-                    $cleanTag = preg_replace('/\b(?:onerror|srcset|sizes)=["\'][^"\']*["\']/i', '', $imgTag);
-                    $cleanTag = preg_replace('/\bsrc=["\'][^"\']*["\']/i', 'src="' . e($p->thumbnail_url) . '"', $cleanTag);
+                    $cleanTag = preg_replace('/\s*\b(?:onerror|srcset|sizes)\s*=\s*(?:"[^"]*"|\'[^\']*\')/i', '', $imgTag);
+                    $cleanTag = preg_replace('/\bsrc\s*=\s*(?:"[^"]*"|\'[^\']*\')/i', 'src="' . e($p->thumbnail_url) . '"', $cleanTag);
                     return $cleanTag . $m[3];
                 }, $content);
             }
@@ -177,14 +177,14 @@ class PageController extends Controller
         // 3. Ensure all image tags resolve locally (including unsuffixed full file for -WxH thumbs) with live fallback
         $content = preg_replace_callback('/<img\b([^>]*)>/i', function ($m) {
             $rawAttrs = preg_replace('/\s*\/\s*$/', '', $m[1]);
-            $cleanAttrs = preg_replace('/\s+\b(?:onerror|srcset|sizes)=["\'][^"\']*["\']/i', '', $rawAttrs);
+            $cleanAttrs = preg_replace('/\s*\b(?:onerror|srcset|sizes)\s*=\s*(?:"[^"]*"|\'[^\']*\')/i', '', $rawAttrs);
 
-            if (!preg_match('/\bsrc=["\']([^"\']+)["\']/i', $cleanAttrs, $sm)) {
+            if (!preg_match('/\bsrc\s*=\s*(?:"([^"]*)"|\'([^\']*)\')/i', $cleanAttrs, $sm)) {
                 return '<img ' . trim($cleanAttrs) . '>';
             }
 
-            $src = $sm[1];
-            $cleanAttrs = trim(preg_replace('/\s*\bsrc=["\'][^"\']*["\']/i', '', $cleanAttrs));
+            $src = $sm[1] !== '' ? $sm[1] : ($sm[2] ?? '');
+            $cleanAttrs = trim(preg_replace('/\s*\bsrc\s*=\s*(?:"[^"]*"|\'[^\']*\')/i', '', $cleanAttrs));
 
             if (preg_match('#(?:wp-content/)?uploads/(.+?)(?:\?.*)?$#i', $src, $um)) {
                 $relPath = ltrim($um[1], '/');
