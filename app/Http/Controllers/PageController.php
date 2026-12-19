@@ -175,38 +175,7 @@ class PageController extends Controller
         }
 
         // 3. Ensure all image tags resolve locally (including unsuffixed full file for -WxH thumbs) with live fallback
-        $content = preg_replace_callback('/<img\b([^>]*)>/i', function ($m) {
-            $rawAttrs = preg_replace('/\s*\/\s*$/', '', $m[1]);
-            $cleanAttrs = preg_replace('/\s*\b(?:onerror|srcset|sizes)\s*=\s*(?:"[^"]*"|\'[^\']*\')/i', '', $rawAttrs);
-
-            if (!preg_match('/\bsrc\s*=\s*(?:"([^"]*)"|\'([^\']*)\')/i', $cleanAttrs, $sm)) {
-                return '<img ' . trim($cleanAttrs) . '>';
-            }
-
-            $src = $sm[1] !== '' ? $sm[1] : ($sm[2] ?? '');
-            $cleanAttrs = trim(preg_replace('/\s*\bsrc\s*=\s*(?:"[^"]*"|\'[^\']*\')/i', '', $cleanAttrs));
-
-            if (preg_match('#(?:wp-content/)?uploads/(.+?)(?:\?.*)?$#i', $src, $um)) {
-                $relPath = ltrim($um[1], '/');
-                $liveUrl = 'https://sdinternational.com/wp-content/uploads/' . $relPath;
-                $unsuffixedRel = preg_replace('/-\d+x\d+(?=\.[a-z]+$)/i', '', $relPath);
-                if (file_exists(public_path('uploads/' . $relPath))) {
-                    $finalSrc = asset('uploads/' . $relPath);
-                } elseif ($unsuffixedRel !== $relPath && file_exists(public_path('uploads/' . $unsuffixedRel))) {
-                    $finalSrc = asset('uploads/' . $unsuffixedRel);
-                } else {
-                    $finalSrc = $liveUrl;
-                }
-            } else {
-                $finalSrc = $src;
-                $liveUrl = preg_match('#^https?://#i', $src) ? $src : ('https://sdinternational.com/' . ltrim($src, '/'));
-            }
-
-            $placeholderFallback = asset('uploads/woocommerce-placeholder-120x120.png');
-            $fallback = ($finalSrc === $liveUrl || str_contains($finalSrc, '/uploads/missing/')) ? $placeholderFallback : $liveUrl;
-
-            return '<img ' . $cleanAttrs . ' src="' . $finalSrc . '" onerror="this.onerror=null; this.src=\'' . $fallback . '\';">';
-        }, $content);
+        $content = $this->rewriteContentImages($content);
 
         // 3. Ensure ul has WooCommerce / product-grid classes
         $content = preg_replace('/<ul>/i', '<ul class="products columns-6 products-grid-columns-6">', $content, 1);
@@ -435,23 +404,26 @@ class PageController extends Controller
             ->orderBy('title')
             ->get(['slug', 'title']);
 
+        $countryName = ucwords(str_replace('-', ' ', str_replace($familyPrefix, '', $page->slug)));
+
         $siblingPages = [];
         foreach ($siblings as $sib) {
-            $countryName = ucwords(str_replace('-', ' ', str_replace($familyPrefix, '', $sib->slug)));
+            $sibCountryName = ucwords(str_replace('-', ' ', str_replace($familyPrefix, '', $sib->slug)));
             $siblingPages[] = [
                 'slug' => $sib->slug,
                 'title' => $sib->title,
-                'country_name' => $countryName,
+                'country_name' => $sibCountryName,
                 'url' => '/' . $prefix . '/' . $sib->slug . '/',
                 'is_current' => $sib->slug === $page->slug,
             ];
         }
 
         // Transform content for seamless viewing
-        $content = $page->content;
+        $content = (string) $page->content;
 
-        // 1. Strip staging and live external hostnames
+        // 1. Strip staging/live external hostnames & fix legacy contact emails
         $content = preg_replace('#https?://(?:moccasin-worm-620280\.hostingersite\.com|sdinternational\.com)#i', '', $content);
+        $content = str_replace('info@sdinternational.net', 'info@sdinternational.com', $content);
 
         // 1b. Extract top intro content and active category sidebar for 2-column layout
         $introHtml = '';
@@ -484,123 +456,146 @@ class PageController extends Controller
             ];
         }
 
+        // Remove leading hidden Elementor popup section before the intro prose (handle with or without comment marker)
+        $cleanTop = $content;
         if (preg_match('/<!-- \.pp-modal-popup -->/i', $content, $m, PREG_OFFSET_CAPTURE)) {
-            $afterPopupOffset = $m[0][1] + strlen($m[0][0]);
-            $cleanTop = substr($content, $afterPopupOffset);
+            $cleanTop = substr($content, $m[0][1] + strlen($m[0][0]));
+        } elseif (preg_match('/<\/section>\s*(?:<!--[\s\S]*?-->)?\s*(?=(?:<p>\s*)?(?:Buy|Get|SD International))/i', $content, $m, PREG_OFFSET_CAPTURE)) {
+            $cleanTop = substr($content, $m[0][1] + strlen($m[0][0]));
+        }
 
-            $posRange = stripos($cleanTop, '<h5>Products Range</h5>');
-            if ($posRange !== false) {
-                $introHtml = trim(substr($cleanTop, 0, $posRange));
-
-                if (preg_match('/<h5>Products Range<\/h5>\s*<h5><a[^>]*href="([^"]*)"[^>]*>(.*?)<\/a><\/h5>\s*<ul>(.*?)<\/ul>/is', $cleanTop, $catMatch)) {
-                    $catUrl = trim($catMatch[1]);
-                    $catTitle = trim(strip_tags($catMatch[2]));
-                    preg_match_all('/<a[^>]*href="([^"]+)"[^>]*>(.*?)<\/a>/is', $catMatch[3], $rawItems, PREG_SET_ORDER);
-                    if (!empty($rawItems)) {
-                        $parsedItems = [];
-                        foreach ($rawItems as $ri) {
-                            $rLink = trim($ri[1]);
-                            $rTitle = trim(strip_tags($ri[2]));
-                            $parts = explode('/', trim($rLink, '/'));
-                            $cleanLink = '/' . array_pop($parts);
-                            $parsedItems[] = [
-                                'title' => $rTitle,
-                                'url' => $cleanLink,
-                            ];
-                        }
-                        $sidebarData = [
-                            'category' => $catTitle,
-                            'category_url' => $catUrl ?: '/' . strtolower($catTitle),
-                            'items' => $parsedItems,
-                        ];
-                    }
-                }
-            }
-
-            if (preg_match('/<ul[^>]*>(?=\s*<li[^>]*>\s*<a[^>]*>\s*<img)/is', $cleanTop, $swMatch, PREG_OFFSET_CAPTURE)) {
-                $content = substr($cleanTop, $swMatch[0][1]);
+        $posRange = stripos($cleanTop, '<h5>Products Range</h5>');
+        if ($posRange !== false) {
+            $rawIntro = trim(substr($cleanTop, 0, $posRange));
+            // Clean malformed nested bold/heading tags and ensure clean paragraphs
+            $rawIntro = preg_replace('/<(?:strong|b)>\s*<(?:b|strong)>\s*Features\s*<\/(?:b|strong)>\s*\??\s*<\/(?:strong|b)>/i', '<h5><strong>Features</strong></h5>', $rawIntro);
+            $rawIntro = preg_replace('/<a[^>]*role=["\']button["\'][^>]*>\s*Click here\s*<\/a>/i', '', $rawIntro);
+            if ($rawIntro !== '' && !preg_match('/<(?:p|ul|ol|div)\b/i', substr($rawIntro, 0, 120))) {
+                $introHtml = wpautop($rawIntro);
+            } else {
+                $introHtml = $rawIntro;
             }
         }
 
+        if (preg_match('/<ul[^>]*>(?=\s*<li[^>]*>\s*<a[^>]*>\s*<img)/is', $cleanTop, $swMatch, PREG_OFFSET_CAPTURE)) {
+            $content = substr($cleanTop, $swMatch[0][1]);
+        } else {
+            // Outlier fallback (e.g. dyes-supplier-in-turkey without image swatch list): strip duplicate sidebar Products Range menu
+            $content = $posRange !== false ? substr($cleanTop, $posRange) : $cleanTop;
+            $content = preg_replace('/<h5>Products Range<\/h5>[\s\S]*?(?=<a\b[^>]*\/applications\/|<p>SD International is manufacturing|<h2>)/i', '', $content, 1);
+        }
+
+        // Preload product lookup table once per request
+        static $productsBySlug = null;
+        if ($productsBySlug === null) {
+            $productsBySlug = Product::where('status', 'publish')->get(['id', 'slug', 'title'])->keyBy('slug');
+        }
+        $resolveProd = function (string $path) use ($productsBySlug): ?Product {
+            $parts = explode('/', trim($path, '/'));
+            $clean = trim(end($parts));
+            return $productsBySlug->get($clean)
+                ?? $productsBySlug->get($clean . '-dyes')
+                ?? $productsBySlug->get(str_replace('-dyes', '', $clean));
+        };
+
         // 2. Convert /product/... links and enrich product card titles with CAS numbers
-        $content = preg_replace_callback('/<a[^>]*href="\/product\/([^"]+)"[^>]*><h2>(.*?)<\/h2><\/a>/i', function ($m) {
+        $content = preg_replace_callback('/<a\b[^>]*href=["\']\/product\/([^"\']+)["\'][^>]*>\s*<h2>([\s\S]*?)<\/h2>\s*<\/a>/i', function ($m) use ($resolveProd) {
+            $prod = $resolveProd($m[1]);
             $parts = explode('/', trim($m[1], '/'));
-            $slug = array_pop($parts);
-            $clean = trim($slug);
-            $prod = Product::where('slug', $clean)
-                ->orWhere('slug', $clean . '-dyes')
-                ->orWhere('slug', str_replace('-dyes', '', $clean))
-                ->first();
-            $targetSlug = $prod ? $prod->slug : $clean;
-            $targetTitle = ($prod && !empty($prod->title)) ? $prod->title : $m[2];
-            return '<a href="/' . $targetSlug . '"><h2>' . e($targetTitle) . '</h2></a>';
+            $targetSlug = $prod ? $prod->slug : trim(end($parts));
+            $rawTitle = ($prod && !empty($prod->title)) ? $prod->title : trim(strip_tags($m[2]));
+            $targetTitle = html_entity_decode($rawTitle, ENT_QUOTES, 'UTF-8');
+            return '<a href="/' . $targetSlug . '/"><h2>' . e($targetTitle) . '</h2></a>';
         }, $content);
 
-        // Also convert any remaining /product/... links (such as image wrapper anchors)
-        $content = preg_replace_callback('/href="\/product\/([^"]+)"/i', function ($m) {
+        // Also convert remaining /product/... links (e.g. image wrapper anchors)
+        $content = preg_replace_callback('/href=["\']\/product\/([^"\']+)["\']/i', function ($m) use ($resolveProd) {
+            $prod = $resolveProd($m[1]);
             $parts = explode('/', trim($m[1], '/'));
-            $slug = array_pop($parts);
-            $clean = trim($slug);
-            $prod = Product::where('slug', $clean)
-                ->orWhere('slug', $clean . '-dyes')
-                ->orWhere('slug', str_replace('-dyes', '', $clean))
-                ->first();
-            return 'href="/' . ($prod ? $prod->slug : $clean) . '"';
+            $targetSlug = $prod ? $prod->slug : trim(end($parts));
+            return 'href="/' . $targetSlug . '/"';
         }, $content);
 
-        // 3. Convert /product-category/... links to direct /{slug}
-        $content = preg_replace_callback('/href="\/product-category\/([^"]+)"/i', function ($m) {
+        // 2b. On pigments/naphthols/intermediates cards where <h2> has no <a> wrapper, wrap <h2> using sibling card href & clean trailing &nbsp;
+        $content = preg_replace_callback('/<li\b[^>]*>\s*(<a\b[^>]*href=["\']([^"\']+)["\'][^>]*>[\s\S]*?<\/a>)\s*([\s\S]*?)<\/li>/i', function ($m) use ($resolveProd) {
+            $imgAnchor = $m[1];
+            $href = trim($m[2]);
+            $rest = preg_replace('/(&nbsp;|\x{00a0}|\s)+$/u', '', $m[3]);
+            // If <h2> is not yet wrapped inside <a>, wrap it and enrich title from DB if available
+            if (preg_match('/^([^<]*?)\s*<h2>([\s\S]*?)<\/h2>\s*$/i', trim($rest), $hm)) {
+                $catLabel = html_entity_decode(trim($hm[1]), ENT_QUOTES, 'UTF-8');
+                $prod = $resolveProd($href);
+                $rawTitle = ($prod && !empty($prod->title)) ? $prod->title : trim(strip_tags($hm[2]));
+                $titleText = html_entity_decode($rawTitle, ENT_QUOTES, 'UTF-8');
+                $wrappedTitle = '<a href="' . e($href) . '"><h2>' . e($titleText) . '</h2></a>';
+                $rest = ($catLabel !== '' ? '<span class="country-prod-cat">' . e($catLabel) . '</span>' : '') . $wrappedTitle;
+            } else {
+                $rest = preg_replace('/^\s*([A-Za-z0-9\s&;,-]+?)\s*(?=<a\b[^>]*><h2>)/i', '<span class="country-prod-cat">$1</span>', trim($rest));
+            }
+            return '<li>' . $imgAnchor . $rest . '</li>';
+        }, $content);
+
+        // 3. Convert /product-category/... links to direct /{slug}/
+        $content = preg_replace_callback('/href=["\']\/product-category\/([^"\']+)["\']/i', function ($m) {
             $parts = explode('/', trim($m[1], '/'));
-            $catSlug = array_pop($parts);
-            return 'href="/' . trim($catSlug) . '"';
+            $catSlug = trim(end($parts));
+            return 'href="/' . $catSlug . '/"';
         }, $content);
 
         // 4. Mark the products <ul> with class country-products-grid
         $content = preg_replace('/<ul>(?=\s*<li[^>]*>\s*<a[^>]*>\s*<img)/i', '<ul class="country-products-grid">', $content);
 
-        // 5. Wrap category text inside <li> in a badge
-        $content = preg_replace('/(<\/a>)\s*([A-Za-z\s&;,]+?)\s*(<a[^>]*><h2>)/i', '$1<span class="country-prod-cat">$2</span>$3', $content);
+        // 5. Fallback category badge wrap (if any <li> wasn't caught above)
+        $content = preg_replace('/(<\/a>)\s*([A-Za-z0-9\s&;,-]+?)\s*(<a[^>]*><h2>)/i', '$1<span class="country-prod-cat">$2</span>$3', $content);
 
-        // 6. Format Industries / Applications section into 5-column responsive grid
-        $appPattern = '/<a[^>]*href="\/applications\/([^"\/]+)\/?"[^>]*>\s*<img[^>]*src="([^"]+)"[^>]*>\s*<\/a>\s*<a[^>]*href="\/applications\/\1\/?"[^>]*role="button"[^>]*>\s*(.*?)\s*<\/a>/is';
-        if (preg_match_all($appPattern, $content, $appMatches, PREG_SET_ORDER)) {
-            $gridHtml = '<div class="country-industries-grid">';
+        // 6. Format Industries / Applications section into 5-column responsive grid (attribute-order independent)
+        $appPattern = '/<a\b[^>]*href=["\']\/applications\/([^"\/]+)\/?["\'][^>]*>\s*<img\b[^>]*src=["\']([^"\']+)["\'][^>]*>\s*<\/a>\s*<a\b(?=[^>]*\brole=["\']button["\'])[^>]*href=["\']\/applications\/\1\/?["\'][^>]*>\s*([\s\S]*?)\s*<\/a>/is';
+        if (preg_match_all($appPattern, $content, $appMatches, PREG_SET_ORDER | PREG_OFFSET_CAPTURE)) {
+            $gridHtml = '<h2 class="country-section-title">Industries We Serve</h2>'
+                . '<p class="country-section-sub">SD International is manufacturing and exporting world-class dyes and pigments in the leading industry sectors.</p>'
+                . '<div class="country-industries-grid">';
             foreach ($appMatches as $am) {
-                $appSlug = trim($am[1]);
-                $appImg = trim($am[2]);
-                $appTitle = trim(strip_tags($am[3]));
+                $appSlug = trim($am[1][0]);
+                $appImg = trim($am[2][0]);
+                $appTitle = html_entity_decode(trim(strip_tags($am[3][0])), ENT_QUOTES, 'UTF-8');
                 $relAppImg = preg_replace('#^(?:https?://[^/]+)?/(?:wp-content/)?uploads/#i', '', $appImg);
                 $relAppImg = ltrim($relAppImg, '/');
                 $fallback = 'https://sdinternational.com/wp-content/uploads/' . $relAppImg;
-                $cleanImg = file_exists(public_path('uploads/' . $relAppImg)) ? ('/uploads/' . $relAppImg) : $fallback;
+                $cleanImg = file_exists(public_path('uploads/' . $relAppImg)) ? asset('uploads/' . $relAppImg) : $fallback;
 
                 $gridHtml .= '<div class="country-industry-card">';
-                $gridHtml .= '  <a href="/applications/' . $appSlug . '">';
-                $gridHtml .= '    <div class="country-industry-img">';
-                $gridHtml .= '      <img src="' . $cleanImg . '" onerror="this.onerror=null;this.src=\'' . $fallback . '\';" alt="' . e($appTitle) . '">';
-                $gridHtml .= '    </div>';
-                $gridHtml .= '    <div class="country-industry-btn">' . e($appTitle) . '</div>';
-                $gridHtml .= '  </a>';
-                $gridHtml .= '</div>';
+                $gridHtml .= '<a href="/applications/' . e($appSlug) . '/">';
+                $gridHtml .= '<div class="country-industry-img"><img src="' . e($cleanImg) . '" onerror="this.onerror=null;this.src=\'' . e($fallback) . '\';" alt="' . e($appTitle) . '"></div>';
+                $gridHtml .= '<div class="country-industry-btn">' . e($appTitle) . '</div>';
+                $gridHtml .= '</a></div>';
             }
             $gridHtml .= '</div>';
 
-            $firstApp = $appMatches[0][0];
-            $lastApp = end($appMatches)[0];
-            $firstPos = strpos($content, $firstApp);
-            $lastPos = strpos($content, $lastApp) + strlen($lastApp);
-            if ($firstPos !== false && $lastPos !== false && $lastPos > $firstPos) {
-                $content = substr($content, 0, $firstPos) . $gridHtml . substr($content, $lastPos);
-            }
+            $firstPos = $appMatches[0][0][1];
+            $lastMatch = end($appMatches);
+            $lastPos = $lastMatch[0][1] + strlen($lastMatch[0][0]);
+
+            // Remove stray unstyled "SD International is manufacturing..." subtitle right before the grid
+            $beforeGrid = substr($content, 0, $firstPos);
+            $beforeGrid = preg_replace('/(?:<p>)?\s*SD International is manufacturing and exporting world-class dyes and pigments in the leading industry sectors\s*(?:<\/p>)?\s*$/i', '', $beforeGrid);
+            $content = $beforeGrid . $gridHtml . substr($content, $lastPos);
         }
 
-        // 7. Format World Map and Export Destinations side-by-side section
-        if (str_contains($content, 'world_map.png') && preg_match('/<p>[^<]*?destinations including India[^<]*?<\/p>(.*?)(<img[^>]*?world_map\.png[^>]*?>)/is', $content, $mapMatch)) {
+        // 7. Format World Map and Export Destinations side-by-side section (handles <p>-wrapped and unwrapped variants)
+        $mapPattern = '/(?:<h2[^>]*>Exporter of best quality[^<]*<\/h2>\s*)?(?:<p>)?[^<]*?destinations including India[^<\r\n]*?(?:<\/p>)?([\s\S]*?)(<img[^>]*?world_map\.png[^>]*?>)/is';
+        if (str_contains($content, 'world_map.png') && preg_match($mapPattern, $content, $mapMatch)) {
             $linksHtml = trim($mapMatch[1]);
-            
-            // Clean country links
-            $linksHtml = preg_replace('/href="(?:\/dyes\/)?dyes-supplier-in-([^"\/]+)\/?"/i', 'href="/dyes/dyes-supplier-in-$1"', $linksHtml);
-            
+            // Fix spaces/typos in destination URLs (e.g. "south korea/", "vietnam /", "conakry /")
+            $linksHtml = preg_replace_callback('/href=["\']([^"\']+)["\']/i', function ($lm) {
+                $href = str_replace(' ', '-', trim(str_replace(' /', '/', $lm[1])));
+                return 'href="' . e($href) . '"';
+            }, $linksHtml);
+            $linksHtml = preg_replace('/href="\/(?:dyes\/)?dyes-supplier-in-([^"\/]+)\/?"/i', 'href="/dyes/dyes-supplier-in-$1/"', $linksHtml);
+
+            $mapSrc = file_exists(public_path('uploads/2020/07/world_map.png'))
+                ? asset('uploads/2020/07/world_map.png')
+                : 'https://sdinternational.com/wp-content/uploads/2020/07/world_map.png';
+
             $destRow = '<div class="country-destinations-row">' .
                        '  <div class="country-destinations-col">' .
                        '    <h3 class="country-destinations-heading">Exporter of best quality Dyes, Pigments and Chemical Auxiliaries’ products:</h3>' .
@@ -608,51 +603,79 @@ class PageController extends Controller
                        '    <div class="country-destinations-links">' . $linksHtml . '</div>' .
                        '  </div>' .
                        '  <div class="country-destinations-map">' .
-                       '    <img src="' . (file_exists(public_path('uploads/2020/07/world_map.png')) ? '/uploads/2020/07/world_map.png' : 'https://sdinternational.com/wp-content/uploads/2020/07/world_map.png') . '" onerror="this.onerror=null;this.src=\'https://sdinternational.com/wp-content/uploads/2020/07/world_map.png\';" alt="SD International Global Export Presence">' .
+                       '    <img src="' . e($mapSrc) . '" onerror="this.onerror=null;this.src=\'https://sdinternational.com/wp-content/uploads/2020/07/world_map.png\';" alt="SD International Global Export Presence">' .
                        '  </div>' .
                        '</div>';
 
             $content = str_replace($mapMatch[0], $destRow, $content);
         }
 
-        // 8. Ensure image src uses fast static /uploads/ when on disk (including unsuffixed full file for -WxH thumbs), or direct CDN URL
-        $content = preg_replace_callback('/<img([^>]+)src="([^"]+)"([^>]*)>/i', function($m) {
-            $src = $m[2];
-            if (preg_match('#(?:wp-content/)?uploads/(.+)$#i', $src, $um)) {
-                $relPath = ltrim($um[1], '/');
-                $liveFallback = 'https://sdinternational.com/wp-content/uploads/' . $relPath;
-                $unsuffixedRel = preg_replace('/-\d+x\d+(?=\.[a-z]+$)/i', '', $relPath);
-                if (file_exists(public_path('uploads/' . $relPath))) {
-                    $finalSrc = '/uploads/' . $relPath;
-                } elseif ($unsuffixedRel !== $relPath && file_exists(public_path('uploads/' . $unsuffixedRel))) {
-                    $finalSrc = '/uploads/' . $unsuffixedRel;
-                } else {
-                    $finalSrc = $liveFallback;
-                }
-            } else {
-                $cleanPath = preg_replace('#^https?://[^/]+#', '', $src);
-                if (!str_starts_with($cleanPath, '/')) $cleanPath = '/' . $cleanPath;
-                $finalSrc = $cleanPath;
-                $liveFallback = 'https://sdinternational.com' . $cleanPath;
-            }
-            $attrs = $m[1] . ' ' . $m[3];
-            $attrs = preg_replace('/\b(?:onerror|srcset|sizes)="[^"]*"/i', '', $attrs);
-            return '<img' . $attrs . ' src="' . $finalSrc . '" onerror="this.onerror=null;this.src=\'' . $liveFallback . '\';">';
-        }, $content);
-
-        // 9. Hook up Contact Form 7 to /inquiries endpoint
-        $csrfToken = csrf_token();
-        $inquiriesUrl = route('inquiries.store');
+        // 7b. Strip middle hidden Elementor modal popup (<section>...<!-- .pp-modal-popup -->), inline <style>, and format CTA row cleanly
+        $content = preg_replace('/<style>\s*\.elementor-589\d+[\s\S]*?<\/style>/i', '', $content);
+        $content = preg_replace('/<section\b[^>]*>[\s\S]*?<!-- \.pp-modal-popup -->/i', '', $content);
         $content = preg_replace(
-            '/<form action="[^"]*admin-ajax\.php[^"]*" method="post"[^>]*>/i',
-            '<form action="' . $inquiriesUrl . '" method="post"><input type="hidden" name="_token" value="' . $csrfToken . '"><input type="hidden" name="inquiry_type" value="quote">',
+            '/\bGet\s+(?:Latest\s+Price|Best\s+Quote)\s*(?=<a\b[^>]*href=["\']tel:)/i',
+            '<button type="button" class="btn-get-quote country-inline-quote-btn" onclick="openCountryQuoteModal()">Get Latest Price</button> ',
             $content
         );
+        $content = preg_replace(
+            '/(<button[^>]*country-inline-quote-btn[\s\S]*?<\/button>\s*<a[^>]*href=["\']tel:[^>]*>[\s\S]*?<\/a>\s*<a[^>]*href=["\']https?:\/\/wa\.link[^>]*>[\s\S]*?<\/a>)/i',
+            '<div class="country-cta-bar">$1</div>',
+            $content
+        );
+
+        // 7c. Wrap Additional Information table & Note section cleanly
+        $content = preg_replace(
+            '/(<h2>\s*SD International Additional Information:\s*<\/h2>\s*)(<table>[\s\S]*?<\/table>)/i',
+            '$1<div class="country-info-table-wrap">$2</div>',
+            $content
+        );
+        $content = preg_replace(
+            '/(<h2>\s*Note:\s*<\/h2>)([\s\S]*?)(?=<img[^>]*shutterstock|<h4[^>]*>We’d love|<h4[^>]*>We\'d love|<form|$)/i',
+            '<div class="country-note-box">$1<div class="country-note-body">$2</div></div>',
+            $content
+        );
+
+        // Trim truncated incomplete trailing HTML tags (e.g. pigments-supplier-in-bangladesh WP SQL truncation)
+        $content = preg_replace('/<a\b[^>]*href=["\']\/applications\/[^"\']*["\'][^>]*>\s*<img\b[^>]*$/i', '', $content);
+
+        // 7d. Replace bottom unstyled CF7 form & raw image with styled 2-column enquiry card
+        $csrfField = '<input type="hidden" name="_token" value="' . csrf_token() . '">';
+        $bottomContactPattern = '/(<img\b[^>]*shutterstock[^>]*>)\s*<h4[^>]*>We(?:’|\'|&#8217;)d love to hear from you<\/h4>\s*(?:<p>)?\s*Fill out the form[^<]*(?:<\/p>)?(?:\s*<form\b[\s\S]*?<\/form>)?/i';
+        $bottomContactReplacement = '<div class="country-bottom-contact-grid">'
+            . '<div class="country-bottom-contact-img">$1</div>'
+            . '<div class="country-bottom-contact-card">'
+            . '<h4>We’d love to hear from you</h4>'
+            . '<p class="country-bottom-contact-sub">Fill out the form and we’ll be in touch as soon as possible.</p>'
+            . '<form action="' . e(route('inquiries.store')) . '" method="POST" class="country-inline-inquiry-form">'
+            . $csrfField
+            . '<input type="hidden" name="inquiry_type" value="quote">'
+            . '<input type="hidden" name="source" value="' . e($page->title) . '">'
+            . '<div class="country-form-row">'
+            . '<input type="text" name="name" class="form-control" placeholder="Name" required>'
+            . '<input type="email" name="email" class="form-control" placeholder="Email" required>'
+            . '</div>'
+            . '<div class="country-form-row">'
+            . '<input type="tel" name="phone" class="form-control" placeholder="Phone No">'
+            . '<input type="text" name="country" class="form-control" placeholder="Country" value="' . e($countryName) . '">'
+            . '</div>'
+            . '<div class="country-form-row">'
+            . '<input type="text" name="city" class="form-control" placeholder="City">'
+            . '<input type="text" name="company" class="form-control" placeholder="Company Name">'
+            . '</div>'
+            . '<div class="mb-3"><textarea name="message" class="form-control" rows="3" placeholder="Whether you have a question about Color, Pricing, Custom color, or anything else, our team is ready to answer all your questions"></textarea></div>'
+            . '<button type="submit" class="btn-get-quote">Send Inquiry</button>'
+            . '</form></div></div>';
+        $content = preg_replace($bottomContactPattern, $bottomContactReplacement, $content);
+
+        // 8. Ensure all <img> tags resolve locally with clean attributes and fallback
+        $content = $this->rewriteContentImages($content);
 
         $renderedContent = $content;
 
         return view('pages.country_landing', compact(
             'page',
+            'countryName',
             'renderedContent',
             'introHtml',
             'sidebarData',
@@ -662,5 +685,45 @@ class PageController extends Controller
             'breadcrumbs',
             'breadcrumbSchema'
         ));
+    }
+
+    /**
+     * Rewrite embedded <img> tags to use verified local /uploads/ assets when present with clean fallback attributes.
+     */
+    private function rewriteContentImages(string $html): string
+    {
+        $placeholderFallback = asset('uploads/woocommerce-placeholder-120x120.png');
+
+        return preg_replace_callback('/<img\b([^>]*)>/i', function ($m) use ($placeholderFallback) {
+            $rawAttrs = preg_replace('/\s*\/\s*$/', '', $m[1]);
+            $cleanAttrs = preg_replace('/\s*\b(?:onerror|srcset|sizes)\s*=\s*(?:"[^"]*"|\'[^\']*\')/i', '', $rawAttrs);
+
+            if (!preg_match('/\bsrc\s*=\s*(?:"([^"]*)"|\'([^\']*)\')/i', $cleanAttrs, $sm)) {
+                return '<img ' . trim($cleanAttrs) . '>';
+            }
+
+            $src = $sm[1] !== '' ? $sm[1] : ($sm[2] ?? '');
+            $cleanAttrs = trim(preg_replace('/\s*\bsrc\s*=\s*(?:"[^"]*"|\'[^\']*\')/i', '', $cleanAttrs));
+
+            if (preg_match('#(?:wp-content/)?uploads/(.+?)(?:\?.*)?$#i', $src, $um)) {
+                $relPath = ltrim($um[1], '/');
+                $liveUrl = 'https://sdinternational.com/wp-content/uploads/' . $relPath;
+                $unsuffixedRel = preg_replace('/-\d+x\d+(?=\.[a-z]+$)/i', '', $relPath);
+                if (file_exists(public_path('uploads/' . $relPath))) {
+                    $finalSrc = asset('uploads/' . $relPath);
+                } elseif ($unsuffixedRel !== $relPath && file_exists(public_path('uploads/' . $unsuffixedRel))) {
+                    $finalSrc = asset('uploads/' . $unsuffixedRel);
+                } else {
+                    $finalSrc = $liveUrl;
+                }
+            } else {
+                $finalSrc = $src;
+                $liveUrl = preg_match('#^https?://#i', $src) ? $src : ('https://sdinternational.com/' . ltrim($src, '/'));
+            }
+
+            $fallback = ($finalSrc === $liveUrl || str_contains($finalSrc, '/uploads/missing/')) ? $placeholderFallback : $liveUrl;
+
+            return '<img ' . $cleanAttrs . ' src="' . $finalSrc . '" onerror="this.onerror=null; this.src=\'' . $fallback . '\';">';
+        }, $html);
     }
 }

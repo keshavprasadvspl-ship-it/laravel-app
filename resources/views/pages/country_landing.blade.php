@@ -515,6 +515,151 @@
         background-color: #8b1c2b;
     }
 
+    .country-section-sub {
+        font-size: 14.5px;
+        color: #475569;
+        margin: -6px 0 18px 0;
+    }
+
+    .country-cta-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        margin: 28px 0 36px;
+        padding: 18px 20px;
+        background: #fdfbf7;
+        border: 1px solid #ebdccb;
+        border-radius: 8px;
+    }
+
+    .country-info-table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        margin: 12px 0 28px;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        background: #ffffff;
+    }
+
+    .country-info-table-wrap table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        margin: 0 !important;
+    }
+
+    .country-info-table-wrap td,
+    .country-info-table-wrap th {
+        padding: 11px 16px !important;
+        border-bottom: 1px solid #e2e8f0 !important;
+        vertical-align: top !important;
+        font-size: 14px !important;
+    }
+
+    .country-info-table-wrap tr:last-child td {
+        border-bottom: none !important;
+    }
+
+    .country-info-table-wrap tr:first-child td {
+        background: #73001B !important;
+        color: #ffffff !important;
+        font-weight: 600 !important;
+    }
+
+    .country-info-table-wrap tr:not(:first-child) td:first-child {
+        width: 220px;
+        background: #f8fafc;
+        color: #1e293b;
+        font-weight: 600;
+    }
+
+    .country-info-table-wrap ul {
+        margin: 0 0 0 18px !important;
+        padding: 0 !important;
+    }
+
+    .country-note-box {
+        background: #f8fafc;
+        border-left: 4px solid #73001B;
+        border-radius: 0 6px 6px 0;
+        padding: 16px 20px;
+        margin: 24px 0 32px;
+        font-size: 13px;
+        line-height: 1.65;
+        color: #475569;
+    }
+
+    .country-note-box h2 {
+        margin: 0 0 8px 0 !important;
+        font-size: 22px !important;
+        border-bottom: none !important;
+        padding-bottom: 0 !important;
+    }
+
+    .country-note-body p,
+    .country-note-body em {
+        display: block;
+        margin-bottom: 6px;
+    }
+
+    .country-bottom-contact-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 42%) minmax(0, 58%);
+        gap: 28px;
+        align-items: center;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 26px;
+        margin: 30px 0 40px;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .country-bottom-contact-img img {
+        width: 100% !important;
+        height: auto !important;
+        border-radius: 6px !important;
+        display: block !important;
+        object-fit: cover !important;
+    }
+
+    .country-bottom-contact-card h4 {
+        font-family: 'Teko', 'Montserrat', sans-serif !important;
+        font-size: 28px !important;
+        color: #73001B !important;
+        margin: 0 0 4px 0 !important;
+    }
+
+    .country-bottom-contact-sub {
+        font-size: 13.5px;
+        color: #64748b;
+        margin: 0 0 16px 0;
+    }
+
+    .country-form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    .country-inline-inquiry-form .form-control {
+        width: 100%;
+        padding: 9px 12px;
+        font-size: 13.5px;
+        border: 1px solid #cbd5e1;
+        border-radius: 4px;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .country-inline-inquiry-form .form-control:focus {
+        outline: none;
+        border-color: #73001B;
+        box-shadow: 0 0 0 2px rgba(115, 0, 27, 0.12);
+    }
+
     /* Responsive */
     @media (max-width: 1200px) {
         .country-products-grid {
@@ -531,7 +676,8 @@
         .country-sidebar-card {
             margin-top: 10px;
         }
-        .country-destinations-row {
+        .country-destinations-row,
+        .country-bottom-contact-grid {
             grid-template-columns: 1fr !important;
         }
         .country-industries-grid {
@@ -553,6 +699,9 @@
         }
         .country-industries-grid {
             grid-template-columns: repeat(2, 1fr) !important;
+        }
+        .country-form-row {
+            grid-template-columns: 1fr;
         }
     }
 </style>
@@ -639,7 +788,7 @@
                 <input type="tel" name="phone" class="form-control" placeholder="Phone No">
             </div>
             <div class="mb-3">
-                <input type="text" name="country" class="form-control" placeholder="Country" value="Argentina">
+                <input type="text" name="country" class="form-control" placeholder="Country" value="{{ $countryName ?? '' }}">
             </div>
             <div class="mb-3">
                 <input type="text" name="city" class="form-control" placeholder="City">
