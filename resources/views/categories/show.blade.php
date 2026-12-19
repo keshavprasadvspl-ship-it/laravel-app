@@ -879,8 +879,16 @@
                     <div class="term-description-box">
                         @php
                             $rawDesc = $category->description ?? '';
+                            // Clean Google Sheets paste span spacing and empty bold/span tags
+                            $desc = preg_replace('/<span\s+data-sheets-root="1"[^>]*>(.*?)<\/span>/is', '$1', $rawDesc);
+                            $desc = preg_replace('/\s+,/', ',', $desc);
+                            $desc = preg_replace('/<span[^>]*>\s*<\/span>/i', '', $desc);
+                            // Fix country category rows missing <div class="col-md-5"></div> beside <div class="col-md-7">
+                            if (str_contains($desc, '<div class="row">') && !str_contains($desc, 'col-md-5')) {
+                                $desc = preg_replace('/(<div class="row">\s*)(?=<div class="col-md-7">)/i', '$1<div class="col-md-5"></div>', $desc, 1);
+                            }
                             // Handle inline Properties of ... preceded by <br> (e.g. Organic Pigments) cleanly on its own line
-                            $desc = preg_replace('/(<\/span>)?\s*(?:<span[^>]*>\s*<br\s*\/?>\s*<\/span>|<br\s*\/?>)\s*(<b>|<strong>)\s*(?:<br\s*\/?>\s*)*(Properties of [^<]+)(<\/b>|<\/strong>)\s*<\/p>/i', '$1</p><div class="category-properties-title">$3</div>', $rawDesc);
+                            $desc = preg_replace('/(<\/span>)?\s*(?:<span[^>]*>\s*<br\s*\/?>\s*<\/span>|<br\s*\/?>)\s*(<b>|<strong>)\s*(?:<br\s*\/?>\s*)*(Properties of [^<]+)(<\/b>|<\/strong>)\s*<\/p>/i', '$1</p><div class="category-properties-title">$3</div>', $desc);
                             // Ensure list intro ending with : before <ul>/<ol> is cleanly styled without duplicate nested paragraphs
                             $desc = preg_replace('/(?:<p>\s*)?(<b>|<strong>)([^<]+:)(<\/b>|<\/strong>)(?:\s*<\/p>)?\s*(<ul>|<ol>)/i', '<p class="category-properties-title"><strong>$2</strong></p>$4', $desc);
                             // Wrap unwrapped text after h2 in p
@@ -890,6 +898,13 @@
                             }
                             $desc = \App\Services\ContentFormatter::formatPropertiesAndApplicationsAsLists($desc);
                             $hasColMd5 = str_contains($desc, 'col-md-5');
+                            $imgFallbackUrl = $category->slug === 'liquid-solvent-dyes'
+                                ? 'https://sdinternational.com/wp-content/uploads/2026/04/solvent-dyes-e1775805465464.jpg'
+                                : ($category->slug === 'other-products'
+                                    ? 'https://sdinternational.com/wp-content/uploads/2022/05/other-product.jpg'
+                                    : (str_contains($category->slug, '-in-')
+                                        ? asset('uploads/2022/04/dyes.jpg')
+                                        : 'https://sdinternational.com/wp-content/uploads/2022/04/' . ($category->slug === 'powder-solvent-dyes' ? 'solvent-dyes' : $category->slug) . '.jpg'));
                         @endphp
 
                         @if($hasColMd5)
@@ -897,7 +912,7 @@
                             @php
                                 $bannerReplacement = '<div class="col-md-5">
                                     <div class="category-featured-card">
-                                        <img src="' . $category->featured_image_url . '" alt="' . e($category->name) . ' manufacturer, exporter, supplier in Mumbai- India" class="category-featured-img" onerror="this.onerror=null; this.src=\'' . ($category->slug === 'liquid-solvent-dyes' ? 'https://sdinternational.com/wp-content/uploads/2026/04/solvent-dyes-e1775805465464.jpg' : ($category->slug === 'other-products' ? 'https://sdinternational.com/wp-content/uploads/2022/05/other-product.jpg' : 'https://sdinternational.com/wp-content/uploads/2022/04/' . ($category->slug === 'powder-solvent-dyes' ? 'solvent-dyes' : $category->slug) . '.jpg')) . '\';">
+                                        <img src="' . $category->featured_image_url . '" alt="' . e($category->name) . ' manufacturer, exporter, supplier in Mumbai- India" class="category-featured-img" onerror="this.onerror=null; this.src=\'' . $imgFallbackUrl . '\';">
                                         <button type="button" class="btn-category-enquiry" onclick="openCategoryQuoteModal(\'' . addslashes($category->name) . '\', \'' . $category->slug . '\')">
                                             Enquiry Now
                                         </button>
@@ -910,7 +925,7 @@
                             {{-- Standard fallback layout with banner on top left and text on right --}}
                             <div class="category-inner-banner-row">
                                 <div class="category-featured-card">
-                                    <img src="{{ $category->featured_image_url }}" alt="{{ $category->name }} manufacturer, exporter, supplier in Mumbai- India" class="category-featured-img" onerror="this.onerror=null; this.src='{{ $category->slug === 'liquid-solvent-dyes' ? 'https://sdinternational.com/wp-content/uploads/2026/04/solvent-dyes-e1775805465464.jpg' : ($category->slug === 'other-products' ? 'https://sdinternational.com/wp-content/uploads/2022/05/other-product.jpg' : 'https://sdinternational.com/wp-content/uploads/2022/04/' . $category->slug . '.jpg') }}';">
+                                    <img src="{{ $category->featured_image_url }}" alt="{{ $category->name }} manufacturer, exporter, supplier in Mumbai- India" class="category-featured-img" onerror="this.onerror=null; this.src='{{ $imgFallbackUrl }}';">
                                     <button type="button" class="btn-category-enquiry" onclick="openCategoryQuoteModal('{{ addslashes($category->name) }}', '{{ $category->slug }}')">
                                         Enquiry Now
                                     </button>

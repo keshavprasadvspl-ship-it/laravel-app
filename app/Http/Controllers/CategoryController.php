@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Product;
+use App\Services\CountryCategoryHelper;
 use App\Services\SeoHelper;
 use Illuminate\Http\Request;
 
@@ -117,11 +118,15 @@ class CategoryController extends Controller
             $products = $productsQuery->orderBy('title')->get();
         }
 
-        // Inheritance for country-targeted and alias categories with 0 products
-        $baseCategory = null;
-        if ($products->isEmpty()) {
-            $baseCategory = $this->resolveBaseCategory($category);
-            if ($baseCategory) {
+        $isCountryCategory = str_contains($category->name, ' in ') || str_contains($category->slug, '-in-');
+
+        // Inheritance for country-targeted and alias categories
+        $baseCategory = ($products->isEmpty() || $isCountryCategory || empty($category->image_url) || trim((string) $category->description) === '')
+            ? $this->resolveBaseCategory($category)
+            : null;
+
+        if ($baseCategory) {
+            if ($products->isEmpty()) {
                 $baseQuery = $baseCategory->products()->where('status', 'publish');
                 if ($baseQuery->count() > 0) {
                     $products = $baseQuery->orderBy('title')->get();
@@ -137,14 +142,17 @@ class CategoryController extends Controller
                         })->where('status', 'publish')->orderBy('title')->get();
                     }
                 }
+            }
 
-                if (empty($category->image_url) && !empty($baseCategory->image_url)) {
-                    $category->image_url = $baseCategory->image_url;
-                }
+            if (empty($category->image_url)) {
+                $category->setAttribute('image_url', $baseCategory->featured_image_url);
+            }
+
+            if (trim((string) $category->description) === '') {
+                $countryName = CountryCategoryHelper::extractCountryName($category->slug);
+                $category->setAttribute('description', CountryCategoryHelper::buildDescription($category->name, $countryName, $baseCategory));
             }
         }
-
-        $isCountryCategory = str_contains($category->name, ' in ') || str_contains($category->slug, '-in-');
         $seoTitle = $isCountryCategory
             ? "{$category->name} | SD International"
             : "{$category->name} Manufacturer, Exporter, Supplier in India | SD International";
