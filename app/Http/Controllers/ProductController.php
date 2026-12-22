@@ -387,17 +387,26 @@ class ProductController extends Controller
     {
         $raw = trim($product->content ?? '');
         $cleanName = trim(preg_replace('/\s*\|.*$/', '', $product->title));
-        $tdsUrl = route('products.tds', $product->slug);
+        $tdsUrl = !empty($product->tds_pdf_url) ? asset(ltrim($product->tds_pdf_url, '/')) : route('products.tds', $product->slug);
+        $showTdsBtn = setting('show_product_tds_button', '1') === '1';
 
-        $pdfButtonHtml = '<a href="' . e($tdsUrl) . '" target="_blank" rel="noopener" class="sd-download-pdf-btn" title="Download Technical Data Sheet (PDF)">'
-            . '<img src="' . asset('uploads/2020/09/download.jpg') . '" alt="Download PDF" width="170" height="52" onerror="this.onerror=null;this.src=\'https://sdinternational.com/wp-content/uploads/2020/09/download.jpg\';">'
-            . '</a>';
+        $pdfButtonHtml = $showTdsBtn
+            ? '<a href="' . e($tdsUrl) . '" target="_blank" rel="noopener" class="sd-download-pdf-btn" title="Download Technical Data Sheet (PDF)">'
+                . '<img src="' . asset('uploads/2020/09/download.jpg') . '" alt="Download PDF" width="170" height="52" onerror="this.onerror=null;this.src=\'https://sdinternational.com/wp-content/uploads/2020/09/download.jpg\';">'
+                . '</a>'
+            : '';
+
+        $cmsPhone = setting('phone', '+91 99206 69561');
+        $cmsWaNum = preg_replace('/[^0-9]/', '', (string) setting('whatsapp', '919920669561')) ?: '919920669561';
+        $showWaCta = setting('show_product_whatsapp_cta', '1') === '1' && ($product->show_whatsapp_cta ?? true);
 
         $whatsappMessage = 'Hello SD International, I would like more detailed information about ' . html_entity_decode($product->title, ENT_QUOTES, 'UTF-8') . '.';
-        $whatsappUrl = 'https://wa.me/919920669561?text=' . rawurlencode($whatsappMessage);
-        $goldBannerHtml = '<a href="' . e($whatsappUrl) . '" target="_blank" rel="noopener noreferrer" class="product-gold-cta-banner">'
-            . 'For more detailed information about ' . e($product->title) . ' chemical, its chemical composition, physical properties, uses and applications or your exact chemical needs, call us at +91 99206 69561 contact SD International.'
-            . '</a>';
+        $whatsappUrl = 'https://wa.me/' . $cmsWaNum . '?text=' . rawurlencode($whatsappMessage);
+        $goldBannerHtml = $showWaCta
+            ? '<a href="' . e($whatsappUrl) . '" target="_blank" rel="noopener noreferrer" class="product-gold-cta-banner">'
+                . 'For more detailed information about ' . e($product->title) . ' chemical, its chemical composition, physical properties, uses and applications or your exact chemical needs, call us at ' . e($cmsPhone) . ' contact ' . e(setting('company_name', 'SD International')) . '.'
+                . '</a>'
+            : '';
 
         if ($raw === '') {
             $attrs = is_array($product->attributes_json) ? $product->attributes_json : [];
@@ -430,16 +439,18 @@ class ProductController extends Controller
         $raw = ContentFormatter::formatPropertiesAndApplicationsAsLists($raw);
 
         // Inject Gold Gradient CTA banner right before the "Latest Price" heading (matching live Elementor 11806)
-        if (preg_match('/<h[2-4][^>]*>[^<]*Latest Price[^<]*<\/h[2-4]>/i', $raw)) {
-            $raw = preg_replace(
-                '/(<h[2-4][^>]*>[^<]*Latest Price[^<]*<\/h[2-4]>)/i',
-                $goldBannerHtml . "\n$1",
-                $raw,
-                1
-            );
-        } else {
-            // Otherwise inject after first paragraph
-            $raw = preg_replace('/(<\/p>)/i', "$1\n" . $goldBannerHtml, $raw, 1);
+        if ($goldBannerHtml !== '') {
+            if (preg_match('/<h[2-4][^>]*>[^<]*Latest Price[^<]*<\/h[2-4]>/i', $raw)) {
+                $raw = preg_replace(
+                    '/(<h[2-4][^>]*>[^<]*Latest Price[^<]*<\/h[2-4]>)/i',
+                    $goldBannerHtml . "\n$1",
+                    $raw,
+                    1
+                );
+            } else {
+                // Otherwise inject after first paragraph
+                $raw = preg_replace('/(<\/p>)/i', "$1\n" . $goldBannerHtml, $raw, 1);
+            }
         }
 
         // Make "Enquiry Form" and "Enquire now page" clickable modal triggers

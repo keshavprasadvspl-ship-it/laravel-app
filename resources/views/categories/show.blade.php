@@ -959,8 +959,9 @@
             </div>
 
             {{-- 3A. Subcategories Grid (shown when category has children, matching live image26.png 1:1) --}}
+            @php $catGridCols = (int) setting('products_grid_columns', 6); @endphp
             @if($childCategories->isNotEmpty())
-                <ul class="products-grid-columns-6">
+                <ul class="products-grid-columns-6" @if($catGridCols !== 6) style="grid-template-columns: repeat({{ $catGridCols }}, 1fr) !important;" @endif>
                     @foreach($childCategories as $child)
                         <li class="product-category-card">
                             <a href="{{ url('/' . $child->slug . '/') }}">
@@ -979,7 +980,7 @@
 
             {{-- 3B. Products Grid (shown when subcategories are empty or on product loop) --}}
             @if($products->isNotEmpty() && $childCategories->isEmpty())
-                <ul class="products-grid-columns-6">
+                <ul class="products-grid-columns-6" @if($catGridCols !== 6) style="grid-template-columns: repeat({{ $catGridCols }}, 1fr) !important;" @endif>
                     @foreach($products as $product)
                         <li class="product-item-card">
                             <div class="product-thumb-wrap">
