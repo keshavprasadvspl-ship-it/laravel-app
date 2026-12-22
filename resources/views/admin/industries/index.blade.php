@@ -62,35 +62,28 @@
                         </thead>
                         <tbody>
                             @foreach($industries as $ind)
+                            @php $ifid = 'upd-ind-' . $ind->id; @endphp
                             <tr>
-                                <form action="{{ route('admin.industries.update', $ind->id) }}" method="POST" enctype="multipart/form-data">
-                                    @csrf
-                                    @method('PUT')
-                                    <td style="width: 90px;">
-                                        <img src="{{ asset($ind->image_url) }}" alt="" style="width: 72px; height: 50px; object-fit: cover; border-radius: 4px; border: 1px solid var(--border); margin-bottom: 4px;">
-                                        <input type="file" name="image" style="font-size: 10.5px; width: 80px;" accept="image/*">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="name" value="{{ $ind->name }}" class="form-input" style="margin-bottom: 6px; padding: 5px 8px; font-size: 13px;" required>
-                                        <input type="text" name="url" value="{{ $ind->url }}" class="form-input" style="margin-bottom: 6px; padding: 4px 8px; font-size: 12px;" required>
-                                        <input type="text" name="image_url" value="{{ $ind->image_url }}" class="form-input" style="padding: 4px 8px; font-size: 11.5px;">
-                                    </td>
-                                    <td style="width: 75px;">
-                                        <input type="number" name="sort_order" value="{{ $ind->sort_order }}" class="form-input" style="padding: 5px 8px;">
-                                    </td>
-                                    <td style="text-align: center;">
-                                        <input type="checkbox" name="is_active" value="1" {{ $ind->is_active ? 'checked' : '' }}>
-                                    </td>
-                                    <td style="white-space: nowrap;">
-                                        <button type="submit" class="btn btn-primary btn-sm">Save</button>
-                                        <button type="button" class="btn btn-danger btn-sm" onclick="if(confirm('Delete {{ addslashes($ind->name) }}?')) document.getElementById('del-ind-{{ $ind->id }}').submit();">Delete</button>
-                                    </td>
-                                </form>
+                                <td style="width: 90px;">
+                                    <img src="{{ asset($ind->image_url) }}" alt="" style="width: 72px; height: 50px; object-fit: cover; border-radius: 4px; border: 1px solid var(--border); margin-bottom: 4px;">
+                                    <input form="{{ $ifid }}" type="file" name="image" style="font-size: 10.5px; width: 80px;" accept="image/*">
+                                </td>
+                                <td>
+                                    <input form="{{ $ifid }}" type="text" name="name" value="{{ $ind->name }}" class="form-input" style="margin-bottom: 6px; padding: 5px 8px; font-size: 13px;" required>
+                                    <input form="{{ $ifid }}" type="text" name="url" value="{{ $ind->url }}" class="form-input" style="margin-bottom: 6px; padding: 4px 8px; font-size: 12px;" required>
+                                    <input form="{{ $ifid }}" type="text" name="image_url" value="{{ $ind->image_url }}" class="form-input" style="padding: 4px 8px; font-size: 11.5px;">
+                                </td>
+                                <td style="width: 75px;">
+                                    <input form="{{ $ifid }}" type="number" name="sort_order" value="{{ $ind->sort_order }}" class="form-input" style="padding: 5px 8px;">
+                                </td>
+                                <td style="text-align: center;">
+                                    <input form="{{ $ifid }}" type="checkbox" name="is_active" value="1" {{ $ind->is_active ? 'checked' : '' }}>
+                                </td>
+                                <td style="white-space: nowrap;">
+                                    <button form="{{ $ifid }}" type="submit" class="btn btn-primary btn-sm">Save</button>
+                                    <button type="button" class="btn btn-danger btn-sm" onclick="if(confirm('Delete {{ addslashes($ind->name) }}?')) document.getElementById('del-ind-{{ $ind->id }}').submit();">Delete</button>
+                                </td>
                             </tr>
-                            <form id="del-ind-{{ $ind->id }}" action="{{ route('admin.industries.destroy', $ind->id) }}" method="POST" style="display:none;">
-                                @csrf
-                                @method('DELETE')
-                            </form>
                             @endforeach
                         </tbody>
                     </table>
@@ -99,4 +92,15 @@
         </div>
     </div>
 </div>
+
+@foreach($industries as $ind)
+    <form id="upd-ind-{{ $ind->id }}" action="{{ route('admin.industries.update', $ind->id) }}" method="POST" enctype="multipart/form-data" style="display:none;">
+        @csrf
+        @method('PUT')
+    </form>
+    <form id="del-ind-{{ $ind->id }}" action="{{ route('admin.industries.destroy', $ind->id) }}" method="POST" style="display:none;">
+        @csrf
+        @method('DELETE')
+    </form>
+@endforeach
 @endsection

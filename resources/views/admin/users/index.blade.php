@@ -48,27 +48,20 @@
                     </thead>
                     <tbody>
                         @foreach($users as $u)
+                        @php $ufid = 'upd-user-' . $u->id; @endphp
                         <tr>
-                            <form action="{{ route('admin.users.update', $u->id) }}" method="POST">
-                                @csrf
-                                @method('PUT')
-                                <td><input type="text" name="name" value="{{ $u->name }}" class="form-input" style="padding: 6px 8px;" required></td>
-                                <td><input type="email" name="email" value="{{ $u->email }}" class="form-input" style="padding: 6px 8px;" required></td>
-                                <td><input type="password" name="password" class="form-input" style="padding: 6px 8px;" placeholder="Leave blank to keep"></td>
-                                <td style="white-space: nowrap;">
-                                    <button type="submit" class="btn btn-primary btn-sm">Update</button>
-                                    @if(auth()->id() !== $u->id)
-                                        <button type="button" class="btn btn-danger btn-sm" onclick="if(confirm('Delete admin user?')) document.getElementById('del-user-{{ $u->id }}').submit();">Delete</button>
-                                    @else
-                                        <span class="badge badge-info">You</span>
-                                    @endif
-                                </td>
-                            </form>
+                            <td><input form="{{ $ufid }}" type="text" name="name" value="{{ $u->name }}" class="form-input" style="padding: 6px 8px;" required></td>
+                            <td><input form="{{ $ufid }}" type="email" name="email" value="{{ $u->email }}" class="form-input" style="padding: 6px 8px;" required></td>
+                            <td><input form="{{ $ufid }}" type="password" name="password" class="form-input" style="padding: 6px 8px;" placeholder="Leave blank to keep"></td>
+                            <td style="white-space: nowrap;">
+                                <button form="{{ $ufid }}" type="submit" class="btn btn-primary btn-sm">Update</button>
+                                @if(auth()->id() !== $u->id)
+                                    <button type="button" class="btn btn-danger btn-sm" onclick="if(confirm('Delete admin user?')) document.getElementById('del-user-{{ $u->id }}').submit();">Delete</button>
+                                @else
+                                    <span class="badge badge-info">You</span>
+                                @endif
+                            </td>
                         </tr>
-                        <form id="del-user-{{ $u->id }}" action="{{ route('admin.users.destroy', $u->id) }}" method="POST" style="display:none;">
-                            @csrf
-                            @method('DELETE')
-                        </form>
                         @endforeach
                     </tbody>
                 </table>
@@ -76,4 +69,15 @@
         </div>
     </div>
 </div>
+
+@foreach($users as $u)
+    <form id="upd-user-{{ $u->id }}" action="{{ route('admin.users.update', $u->id) }}" method="POST" style="display:none;">
+        @csrf
+        @method('PUT')
+    </form>
+    <form id="del-user-{{ $u->id }}" action="{{ route('admin.users.destroy', $u->id) }}" method="POST" style="display:none;">
+        @csrf
+        @method('DELETE')
+    </form>
+@endforeach
 @endsection

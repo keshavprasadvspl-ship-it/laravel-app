@@ -54,7 +54,7 @@ class PageController extends Controller
             'robots' => 'nullable|string|max:100',
         ]);
 
-        $slug = $validated['slug'] ?: Str::slug($validated['title']);
+        $slug = !empty($validated['slug']) ? $validated['slug'] : Str::slug($validated['title']);
         $originalSlug = $slug;
         $counter = 1;
         while (Page::where('slug', $slug)->exists()) {
@@ -72,11 +72,11 @@ class PageController extends Controller
         SeoMeta::create([
             'seoable_type' => Page::class,
             'seoable_id' => $page->id,
-            'meta_title' => $validated['meta_title'] ?: ($page->title . ' | SD International'),
-            'meta_description' => $validated['meta_description'] ?: substr(strip_tags($page->content), 0, 160),
+            'meta_title' => !empty($validated['meta_title']) ? $validated['meta_title'] : ($page->title . ' | SD International'),
+            'meta_description' => !empty($validated['meta_description']) ? $validated['meta_description'] : substr(strip_tags($page->content), 0, 160),
             'focus_keyword' => $validated['focus_keyword'] ?? '',
-            'canonical_url' => $validated['canonical_url'] ?: url('/' . $page->slug . '/'),
-            'robots' => $validated['robots'] ?: 'index,follow',
+            'canonical_url' => !empty($validated['canonical_url']) ? $validated['canonical_url'] : url('/' . $page->slug . '/'),
+            'robots' => !empty($validated['robots']) ? $validated['robots'] : 'index,follow',
         ]);
 
         return redirect()->route('admin.pages.index')->with('success', 'Page created successfully!');
@@ -130,11 +130,11 @@ class PageController extends Controller
         $page->seo()->updateOrCreate(
             ['seoable_type' => Page::class, 'seoable_id' => $page->id],
             [
-                'meta_title' => $validated['meta_title'] ?: ($page->title . ' | SD International'),
-                'meta_description' => $validated['meta_description'] ?: substr(strip_tags($page->content), 0, 160),
+                'meta_title' => !empty($validated['meta_title']) ? $validated['meta_title'] : ($page->title . ' | SD International'),
+                'meta_description' => !empty($validated['meta_description']) ? $validated['meta_description'] : substr(strip_tags($page->content), 0, 160),
                 'focus_keyword' => $validated['focus_keyword'] ?? '',
-                'canonical_url' => $validated['canonical_url'] ?: url('/' . $page->slug . '/'),
-                'robots' => $validated['robots'] ?: 'index,follow',
+                'canonical_url' => !empty($validated['canonical_url']) ? $validated['canonical_url'] : url('/' . $page->slug . '/'),
+                'robots' => !empty($validated['robots']) ? $validated['robots'] : 'index,follow',
             ]
         );
 

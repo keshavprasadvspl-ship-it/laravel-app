@@ -61,35 +61,28 @@
                     </thead>
                     <tbody>
                         @foreach($slides as $slide)
+                        @php $sfid = 'upd-slide-' . $slide->id; @endphp
                         <tr>
-                            <form action="{{ route('admin.homepage.slides.update', $slide->id) }}" method="POST" enctype="multipart/form-data">
-                                @csrf
-                                @method('PUT')
-                                <td style="width: 120px;">
-                                    <img src="{{ asset($slide->image_url) }}" alt="" style="width: 110px; height: 50px; object-fit: cover; border-radius: 4px; border: 1px solid var(--border); margin-bottom: 4px;">
-                                    <input type="file" name="image" style="font-size: 11px; width: 110px;" accept="image/*">
-                                </td>
-                                <td>
-                                    <input type="text" name="title" value="{{ $slide->title }}" class="form-input" style="margin-bottom: 6px; padding: 6px 8px; font-size: 13px;" required>
-                                    <input type="text" name="link_url" value="{{ $slide->link_url }}" class="form-input" style="margin-bottom: 6px; padding: 5px 8px; font-size: 12px;" placeholder="Link URL">
-                                    <input type="text" name="image_url" value="{{ $slide->image_url }}" class="form-input" style="padding: 5px 8px; font-size: 11.5px;" placeholder="Image Path">
-                                </td>
-                                <td style="width: 100px;">
-                                    <input type="number" name="sort_order" value="{{ $slide->sort_order }}" class="form-input" style="padding: 5px 8px; margin-bottom: 8px;">
-                                    <label style="display:flex; align-items:center; gap:6px; font-size:12.5px;">
-                                        <input type="checkbox" name="is_active" value="1" {{ $slide->is_active ? 'checked' : '' }}> Show
-                                    </label>
-                                </td>
-                                <td style="white-space: nowrap;">
-                                    <button type="submit" class="btn btn-primary btn-sm">Save</button>
-                                    <button type="button" class="btn btn-danger btn-sm" onclick="if(confirm('Delete slide?')) document.getElementById('del-slide-{{ $slide->id }}').submit();">Delete</button>
-                                </td>
-                            </form>
+                            <td style="width: 120px;">
+                                <img src="{{ asset($slide->image_url) }}" alt="" style="width: 110px; height: 50px; object-fit: cover; border-radius: 4px; border: 1px solid var(--border); margin-bottom: 4px;">
+                                <input form="{{ $sfid }}" type="file" name="image" style="font-size: 11px; width: 110px;" accept="image/*">
+                            </td>
+                            <td>
+                                <input form="{{ $sfid }}" type="text" name="title" value="{{ $slide->title }}" class="form-input" style="margin-bottom: 6px; padding: 6px 8px; font-size: 13px;" required>
+                                <input form="{{ $sfid }}" type="text" name="link_url" value="{{ $slide->link_url }}" class="form-input" style="margin-bottom: 6px; padding: 5px 8px; font-size: 12px;" placeholder="Link URL">
+                                <input form="{{ $sfid }}" type="text" name="image_url" value="{{ $slide->image_url }}" class="form-input" style="padding: 5px 8px; font-size: 11.5px;" placeholder="Image Path">
+                            </td>
+                            <td style="width: 100px;">
+                                <input form="{{ $sfid }}" type="number" name="sort_order" value="{{ $slide->sort_order }}" class="form-input" style="padding: 5px 8px; margin-bottom: 8px;">
+                                <label style="display:flex; align-items:center; gap:6px; font-size:12.5px;">
+                                    <input form="{{ $sfid }}" type="checkbox" name="is_active" value="1" {{ $slide->is_active ? 'checked' : '' }}> Show
+                                </label>
+                            </td>
+                            <td style="white-space: nowrap;">
+                                <button form="{{ $sfid }}" type="submit" class="btn btn-primary btn-sm">Save</button>
+                                <button type="button" class="btn btn-danger btn-sm" onclick="if(confirm('Delete slide?')) document.getElementById('del-slide-{{ $slide->id }}').submit();">Delete</button>
+                            </td>
                         </tr>
-                        <form id="del-slide-{{ $slide->id }}" action="{{ route('admin.homepage.slides.destroy', $slide->id) }}" method="POST" style="display:none;">
-                            @csrf
-                            @method('DELETE')
-                        </form>
                         @endforeach
                     </tbody>
                 </table>
@@ -97,6 +90,17 @@
         </div>
     </div>
 </div>
+
+@foreach($slides as $slide)
+    <form id="upd-slide-{{ $slide->id }}" action="{{ route('admin.homepage.slides.update', $slide->id) }}" method="POST" enctype="multipart/form-data" style="display:none;">
+        @csrf
+        @method('PUT')
+    </form>
+    <form id="del-slide-{{ $slide->id }}" action="{{ route('admin.homepage.slides.destroy', $slide->id) }}" method="POST" style="display:none;">
+        @csrf
+        @method('DELETE')
+    </form>
+@endforeach
 
 <!-- 2. HOMEPAGE SECTIONS -->
 <h2 style="font-size: 18px; font-weight: 700; margin: 25px 0 14px;">2. Homepage Sections (Visibility, Order &amp; Content)</h2>

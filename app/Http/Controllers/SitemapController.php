@@ -25,21 +25,27 @@ class SitemapController extends Controller
 
     public function categories()
     {
-        $categories = Category::select('slug', 'updated_at')->get();
+        $categories = Category::where(function ($q) {
+            $q->where('is_active', true)->orWhereNull('is_active');
+        })->select('slug', 'updated_at')->get();
         $content = view('sitemaps.categories', compact('categories'))->render();
         return response($content, 200)->header('Content-Type', 'text/xml');
     }
 
     public function pages()
     {
-        $pages = Page::select('slug', 'updated_at')->get();
+        $pages = Page::where(function ($q) {
+            $q->where('status', 'publish')->orWhereNull('status');
+        })->select('slug', 'updated_at')->get();
         $content = view('sitemaps.pages', compact('pages'))->render();
         return response($content, 200)->header('Content-Type', 'text/xml');
     }
 
     public function posts()
     {
-        $posts = Post::select('slug', 'updated_at')->get();
+        $posts = Post::where(function ($q) {
+            $q->where('status', 'publish')->orWhereNull('status');
+        })->select('slug', 'updated_at')->get();
         $content = view('sitemaps.posts', compact('posts'))->render();
         return response($content, 200)->header('Content-Type', 'text/xml');
     }

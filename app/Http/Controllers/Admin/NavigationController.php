@@ -58,7 +58,7 @@ class NavigationController extends Controller
 
         NavigationItem::create([
             'location' => $validated['location'],
-            'parent_id' => $validated['parent_id'] ?: null,
+            'parent_id' => !empty($validated['parent_id']) ? (int) $validated['parent_id'] : null,
             'label' => $validated['label'],
             'url' => $validated['url'],
             'target' => $validated['target'] ?? '_self',

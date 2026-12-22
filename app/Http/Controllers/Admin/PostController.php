@@ -54,7 +54,7 @@ class PostController extends Controller
             'robots' => 'nullable|string|max:100',
         ]);
 
-        $slug = $validated['slug'] ?: Str::slug($validated['title']);
+        $slug = !empty($validated['slug']) ? $validated['slug'] : Str::slug($validated['title']);
         $originalSlug = $slug;
         $counter = 1;
         while (Post::where('slug', $slug)->exists()) {
@@ -62,7 +62,9 @@ class PostController extends Controller
         }
 
         $imageUrl = $this->handleImageUpload($request, $validated['image_url'] ?? null, $slug);
-        $excerpt = $validated['excerpt'] ?: Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags($validated['content']))), 175);
+        $excerpt = !empty($validated['excerpt'])
+            ? $validated['excerpt']
+            : Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags($validated['content']))), 175);
 
         $post = new Post();
         $post->title = $validated['title'];
@@ -81,11 +83,11 @@ class PostController extends Controller
         SeoMeta::create([
             'seoable_type' => Post::class,
             'seoable_id' => $post->id,
-            'meta_title' => $validated['meta_title'] ?: ($post->title . ' | SD International'),
-            'meta_description' => $validated['meta_description'] ?: $excerpt,
+            'meta_title' => !empty($validated['meta_title']) ? $validated['meta_title'] : ($post->title . ' | SD International'),
+            'meta_description' => !empty($validated['meta_description']) ? $validated['meta_description'] : $excerpt,
             'focus_keyword' => $validated['focus_keyword'] ?? '',
-            'canonical_url' => $validated['canonical_url'] ?: url('/blogs/' . $post->slug . '/'),
-            'robots' => $validated['robots'] ?: 'index,follow',
+            'canonical_url' => !empty($validated['canonical_url']) ? $validated['canonical_url'] : url('/blogs/' . $post->slug . '/'),
+            'robots' => !empty($validated['robots']) ? $validated['robots'] : 'index,follow',
             'og_image' => $post->image_url,
         ]);
 
@@ -117,7 +119,9 @@ class PostController extends Controller
         ]);
 
         $imageUrl = $this->handleImageUpload($request, $validated['image_url'] ?? $post->image_url, $validated['slug']);
-        $excerpt = $validated['excerpt'] ?: Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags($validated['content']))), 175);
+        $excerpt = !empty($validated['excerpt'])
+            ? $validated['excerpt']
+            : Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags($validated['content']))), 175);
 
         $post->title = $validated['title'];
         $post->slug = $validated['slug'];
@@ -135,11 +139,11 @@ class PostController extends Controller
         $post->seo()->updateOrCreate(
             ['seoable_type' => Post::class, 'seoable_id' => $post->id],
             [
-                'meta_title' => $validated['meta_title'] ?: ($post->title . ' | SD International'),
-                'meta_description' => $validated['meta_description'] ?: $excerpt,
+                'meta_title' => !empty($validated['meta_title']) ? $validated['meta_title'] : ($post->title . ' | SD International'),
+                'meta_description' => !empty($validated['meta_description']) ? $validated['meta_description'] : $excerpt,
                 'focus_keyword' => $validated['focus_keyword'] ?? '',
-                'canonical_url' => $validated['canonical_url'] ?: url('/blogs/' . $post->slug . '/'),
-                'robots' => $validated['robots'] ?: 'index,follow',
+                'canonical_url' => !empty($validated['canonical_url']) ? $validated['canonical_url'] : url('/blogs/' . $post->slug . '/'),
+                'robots' => !empty($validated['robots']) ? $validated['robots'] : 'index,follow',
                 'og_image' => $post->image_url,
             ]
         );

@@ -47,7 +47,7 @@ class CategoryController extends Controller
             'sort_order' => 'nullable|integer',
         ]);
 
-        $slug = $validated['slug'] ?: Str::slug($validated['name']);
+        $slug = !empty($validated['slug']) ? $validated['slug'] : Str::slug($validated['name']);
         $originalSlug = $slug;
         $counter = 1;
         while (Category::where('slug', $slug)->exists()) {
@@ -129,11 +129,11 @@ class CategoryController extends Controller
         $category->seo()->updateOrCreate(
             ['seoable_type' => Category::class, 'seoable_id' => $category->id],
             [
-                'meta_title' => $validated['meta_title'] ?: ($category->name . ' | SD International'),
-                'meta_description' => $validated['meta_description'] ?: Str::limit(strip_tags((string) $category->description), 160),
+                'meta_title' => !empty($validated['meta_title']) ? $validated['meta_title'] : ($category->name . ' | SD International'),
+                'meta_description' => !empty($validated['meta_description']) ? $validated['meta_description'] : Str::limit(strip_tags((string) $category->description), 160),
                 'focus_keyword' => $validated['focus_keyword'] ?? '',
-                'canonical_url' => $validated['canonical_url'] ?: url('/' . $category->slug . '/'),
-                'robots' => $validated['robots'] ?: 'index,follow',
+                'canonical_url' => !empty($validated['canonical_url']) ? $validated['canonical_url'] : url('/' . $category->slug . '/'),
+                'robots' => !empty($validated['robots']) ? $validated['robots'] : 'index,follow',
                 'og_image' => $category->image_url,
             ]
         );

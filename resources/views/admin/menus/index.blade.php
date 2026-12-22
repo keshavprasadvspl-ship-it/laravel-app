@@ -117,6 +117,17 @@
                 </div>
             </div>
         </div>
+
+        @foreach($items as $item)
+            <form id="upd-nav-{{ $item->id }}" action="{{ route('admin.menus.update', $item->id) }}" method="POST" style="display:none;">
+                @csrf
+                @method('PUT')
+            </form>
+            <form id="del-nav-{{ $item->id }}" action="{{ route('admin.menus.destroy', $item->id) }}" method="POST" style="display:none;">
+                @csrf
+                @method('DELETE')
+            </form>
+        @endforeach
     </div>
 </div>
 @endsection
