@@ -314,40 +314,67 @@
                 </a>
             </li>
 
-            <li class="nav-heading">Catalog & Products</li>
+            @php
+                $navCounts = [
+                    'products' => \App\Models\Product::count(),
+                    'categories' => \App\Models\Category::count(),
+                    'unreadInq' => \App\Models\Inquiry::where('status', 'new')->count(),
+                    'pages' => \App\Models\Page::count(),
+                    'posts' => \App\Models\Post::count(),
+                ];
+            @endphp
+
+            <li class="nav-heading">Catalog &amp; Products</li>
             <li class="sidebar-item">
                 <a href="{{ route('admin.products.index') }}" class="sidebar-link {{ request()->routeIs('admin.products.*') ? 'active' : '' }}">
-                    <span>📦 Products (628)</span>
+                    <span>📦 Products ({{ number_format($navCounts['products']) }})</span>
                 </a>
             </li>
             <li class="sidebar-item">
                 <a href="{{ route('admin.categories.index') }}" class="sidebar-link {{ request()->routeIs('admin.categories.*') ? 'active' : '' }}">
-                    <span>🏷️ Categories (1,002)</span>
+                    <span>🏷️ Categories ({{ number_format($navCounts['categories']) }})</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="{{ route('admin.industries.index') }}" class="sidebar-link {{ request()->routeIs('admin.industries.*') ? 'active' : '' }}">
+                    <span>🏭 Industries We Serve</span>
                 </a>
             </li>
 
-            <li class="nav-heading">Leads & Inquiries</li>
+            <li class="nav-heading">Leads &amp; Inquiries</li>
             <li class="sidebar-item">
                 <a href="{{ route('admin.inquiries.index') }}" class="sidebar-link {{ request()->routeIs('admin.inquiries.*') ? 'active' : '' }}">
                     <span>💬 Quote Inquiries</span>
-                    @php
-                        $unreadInq = \App\Models\Inquiry::where('status', 'new')->count();
-                    @endphp
-                    @if($unreadInq > 0)
-                        <span style="margin-left: auto; background: #ef4444; color: white; font-size: 11px; padding: 2px 7px; border-radius: 10px; font-weight: 700;">{{ $unreadInq }}</span>
+                    @if($navCounts['unreadInq'] > 0)
+                        <span style="margin-left: auto; background: #ef4444; color: white; font-size: 11px; padding: 2px 7px; border-radius: 10px; font-weight: 700;">{{ $navCounts['unreadInq'] }}</span>
                     @endif
                 </a>
             </li>
 
-            <li class="nav-heading">Content & SEO</li>
+            <li class="nav-heading">Frontend Builder &amp; Content</li>
+            <li class="sidebar-item">
+                <a href="{{ route('admin.homepage.index') }}" class="sidebar-link {{ request()->routeIs('admin.homepage.*') ? 'active' : '' }}">
+                    <span>🏠 Homepage &amp; Slider</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="{{ route('admin.menus.index') }}" class="sidebar-link {{ request()->routeIs('admin.menus.*') ? 'active' : '' }}">
+                    <span>🧭 Menus &amp; Footer</span>
+                </a>
+            </li>
             <li class="sidebar-item">
                 <a href="{{ route('admin.pages.index') }}" class="sidebar-link {{ request()->routeIs('admin.pages.*') ? 'active' : '' }}">
-                    <span>📄 CMS Pages (242)</span>
+                    <span>📄 CMS Pages ({{ number_format($navCounts['pages']) }})</span>
                 </a>
             </li>
             <li class="sidebar-item">
                 <a href="{{ route('admin.posts.index') }}" class="sidebar-link {{ request()->routeIs('admin.posts.*') ? 'active' : '' }}">
-                    <span>📝 Blog Articles (66)</span>
+                    <span>📝 Blog Articles ({{ number_format($navCounts['posts']) }})</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="{{ route('admin.media.index') }}" class="sidebar-link {{ request()->routeIs('admin.media.*') ? 'active' : '' }}">
+                    <span>🖼️ Media Library</span>
                 </a>
             </li>
             <li class="sidebar-item">
@@ -361,10 +388,15 @@
                 </a>
             </li>
 
-            <li class="nav-heading">System & Server</li>
+            <li class="nav-heading">Appearance &amp; System</li>
             <li class="sidebar-item">
                 <a href="{{ route('admin.settings.index') }}" class="sidebar-link {{ request()->routeIs('admin.settings.*') ? 'active' : '' }}">
-                    <span>⚙️ Site Settings</span>
+                    <span>⚙️ Site &amp; Layout Settings</span>
+                </a>
+            </li>
+            <li class="sidebar-item">
+                <a href="{{ route('admin.users.index') }}" class="sidebar-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
+                    <span>👤 Admin Users</span>
                 </a>
             </li>
             <li class="sidebar-item">

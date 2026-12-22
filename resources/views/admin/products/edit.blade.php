@@ -6,11 +6,11 @@
 <div class="page-title-row">
     <div>
         <h1 class="page-heading">Edit Product: {{ $product->title }}</h1>
-        <p style="color: var(--text-muted); font-size: 13.5px; margin-top: 4px;">Update chemical specifications, packaging details, and SEO rankings.</p>
+        <p style="color: var(--text-muted); font-size: 13.5px; margin-top: 4px;">Update chemical specifications, visibility settings, custom TDS rows, and SEO.</p>
     </div>
 
     <div style="display: flex; gap: 10px;">
-        <a href="{{ url('/' . $product->slug) }}" target="_blank" class="btn btn-outline">View on Website ↗</a>
+        <a href="{{ url('/' . $product->slug . '/') }}" target="_blank" class="btn btn-outline">View on Website ↗</a>
         <a href="{{ route('admin.products.index') }}" class="btn btn-outline">← Back to Catalog</a>
     </div>
 </div>
@@ -20,9 +20,8 @@
     @method('PUT')
 
     <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 25px;">
-        <!-- Left Column: Product Details & Specs -->
         <div>
-            <!-- Basic Information Card -->
+            <!-- 1. Basic Information -->
             <div class="card">
                 <div class="card-header">1. Basic Information</div>
                 <div class="card-body">
@@ -44,17 +43,17 @@
 
                     <div class="form-group" style="margin-bottom: 16px;">
                         <label class="form-label" for="short_description">Short Summary Description</label>
-                        <textarea name="short_description" id="short_description" rows="3" class="form-textarea">{{ old('short_description', $product->short_description) }}</textarea>
+                        @include('admin.partials.rich-editor', ['id' => 'short_description', 'name' => 'short_description', 'value' => old('short_description', $product->short_description), 'rows' => 4, 'defaultMode' => 'html'])
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label" for="content">Full Chemical Properties & Overview</label>
-                        <textarea name="content" id="content" rows="6" class="form-textarea">{{ old('content', $product->content) }}</textarea>
+                        <label class="form-label" for="content">Full Chemical Properties, Applications & Overview</label>
+                        @include('admin.partials.rich-editor', ['id' => 'content', 'name' => 'content', 'value' => old('content', $product->content), 'rows' => 12, 'defaultMode' => 'html'])
                     </div>
                 </div>
             </div>
 
-            <!-- Technical Chemical Specifications Card -->
+            <!-- 2. Technical Chemical Specifications -->
             <div class="card">
                 <div class="card-header">2. Technical Chemical Specifications</div>
                 <div class="card-body">
@@ -91,27 +90,41 @@
                         </div>
                     </div>
 
-                    <div>
+                    <div style="margin-bottom: 20px;">
                         <label class="form-label" for="packaging">Packaging</label>
                         <input type="text" name="packaging" id="packaging" value="{{ old('packaging', $product->packaging) }}" class="form-input">
+                    </div>
+
+                    <div style="border-top: 1px solid var(--border); padding-top: 16px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <label class="form-label" style="margin: 0;">Custom TDS / Attribute Rows</label>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="addAttrRow()">+ Add Attribute</button>
+                        </div>
+                        <div id="attr-rows">
+                            @foreach((array) ($product->attributes_json ?? []) as $k => $v)
+                                <div style="display:grid; grid-template-columns:1fr 1fr auto; gap:8px; margin-bottom:8px;">
+                                    <input type="text" name="attr_keys[]" class="form-input" value="{{ $k }}">
+                                    <input type="text" name="attr_values[]" class="form-input" value="{{ is_array($v) ? json_encode($v) : $v }}">
+                                    <button type="button" class="btn btn-danger btn-sm" onclick="this.parentElement.remove()">✕</button>
+                                </div>
+                            @endforeach
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- SEO Metadata Card (Rank Math Replica) -->
+            <!-- 3. SEO Metadata -->
             <div class="card">
-                <div class="card-header">3. SEO Settings (Rank Math Compatible)</div>
+                <div class="card-header">3. SEO Settings</div>
                 <div class="card-body">
                     <div class="form-group" style="margin-bottom: 16px;">
                         <label class="form-label" for="meta_title">SEO Meta Title</label>
                         <input type="text" name="meta_title" id="meta_title" value="{{ old('meta_title', optional($product->seo)->meta_title) }}" class="form-input">
                     </div>
-
                     <div class="form-group" style="margin-bottom: 16px;">
                         <label class="form-label" for="meta_description">Meta Description</label>
                         <textarea name="meta_description" id="meta_description" rows="3" class="form-textarea">{{ old('meta_description', optional($product->seo)->meta_description) }}</textarea>
                     </div>
-
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
                         <div>
                             <label class="form-label" for="focus_keyword">Focus Keyword</label>
@@ -126,13 +139,12 @@
             </div>
         </div>
 
-        <!-- Right Column: Publishing & Taxonomies -->
+        <!-- Right Column -->
         <div>
-            <!-- Publish Status Card -->
             <div class="card">
-                <div class="card-header">Publish Status</div>
+                <div class="card-header">Publish &amp; Display Controls</div>
                 <div class="card-body">
-                    <div class="form-group" style="margin-bottom: 20px;">
+                    <div class="form-group" style="margin-bottom: 14px;">
                         <label class="form-label" for="status">Catalog Status</label>
                         <select name="status" id="status" class="form-select">
                             <option value="publish" {{ $product->status == 'publish' ? 'selected' : '' }}>Published (Live)</option>
@@ -140,36 +152,53 @@
                         </select>
                     </div>
 
+                    <div class="form-group" style="margin-bottom: 14px;">
+                        <label class="form-label" for="sort_order">Display Order</label>
+                        <input type="number" name="sort_order" id="sort_order" value="{{ old('sort_order', $product->sort_order ?? 0) }}" class="form-input">
+                    </div>
+
+                    <div style="margin-bottom: 18px; padding: 12px; background: #f8fafc; border-radius: 6px; font-size: 13px;">
+                        <div style="font-weight: 600; margin-bottom: 8px;">Frontend Section Visibility</div>
+                        <label style="display:flex; align-items:center; gap:8px; margin-bottom:6px;"><input type="checkbox" name="show_toc" value="1" {{ ($product->show_toc ?? true) ? 'checked' : '' }}> Show Table of Contents</label>
+                        <label style="display:flex; align-items:center; gap:8px; margin-bottom:6px;"><input type="checkbox" name="show_whatsapp_cta" value="1" {{ ($product->show_whatsapp_cta ?? true) ? 'checked' : '' }}> Show WhatsApp Contact Box</label>
+                        <label style="display:flex; align-items:center; gap:8px; margin-bottom:6px;"><input type="checkbox" name="show_related" value="1" {{ ($product->show_related ?? true) ? 'checked' : '' }}> Show Related Products</label>
+                        <label style="display:flex; align-items:center; gap:8px;"><input type="checkbox" name="show_industries" value="1" {{ ($product->show_industries ?? true) ? 'checked' : '' }}> Show Industries We Serve</label>
+                    </div>
+
                     <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 15px;">Update Product</button>
                 </div>
             </div>
 
-            <!-- Image Card -->
             <div class="card">
-                <div class="card-header">Product Image</div>
+                <div class="card-header">Product Image &amp; TDS PDF</div>
                 <div class="card-body">
                     @if($product->image_url)
                         <div style="text-align: center; margin-bottom: 16px; background: #f8fafc; padding: 10px; border-radius: 6px;">
-                            <img src="{{ $product->image_url }}" alt="{{ $product->title }}" style="max-height: 140px; max-width: 100%; object-fit: contain;">
+                            <img src="{{ $product->thumbnail_url }}" alt="{{ $product->title }}" style="max-height: 140px; max-width: 100%; object-fit: contain;">
                         </div>
                     @endif
-
-                    <div class="form-group" style="margin-bottom: 16px;">
+                    <div class="form-group" style="margin-bottom: 14px;">
                         <label class="form-label" for="image">Replace Image File</label>
                         <input type="file" name="image" id="image" class="form-input" accept="image/*">
                     </div>
-
-                    <div class="form-group">
+                    <div class="form-group" style="margin-bottom: 16px;">
                         <label class="form-label" for="image_url">Image URL Path</label>
                         <input type="text" name="image_url" id="image_url" value="{{ old('image_url', $product->image_url) }}" class="form-input">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 14px;">
+                        <label class="form-label" for="tds_pdf">Upload Custom TDS PDF</label>
+                        <input type="file" name="tds_pdf" id="tds_pdf" class="form-input" accept=".pdf">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="tds_pdf_url">Custom TDS PDF URL</label>
+                        <input type="text" name="tds_pdf_url" id="tds_pdf_url" value="{{ old('tds_pdf_url', $product->tds_pdf_url) }}" class="form-input">
                     </div>
                 </div>
             </div>
 
-            <!-- Categories Card -->
             <div class="card">
                 <div class="card-header">Product Categories</div>
-                <div class="card-body" style="max-height: 380px; overflow-y: auto;">
+                <div class="card-body" style="max-height: 360px; overflow-y: auto;">
                     @php $assigned = $product->categories->pluck('id')->toArray(); @endphp
                     @foreach($categories as $cat)
                         <div style="margin-bottom: 8px;">
@@ -184,4 +213,18 @@
         </div>
     </div>
 </form>
+
+@push('scripts')
+<script>
+function addAttrRow(k, v) {
+    var wrap = document.getElementById('attr-rows');
+    var div = document.createElement('div');
+    div.style.cssText = 'display:grid; grid-template-columns:1fr 1fr auto; gap:8px; margin-bottom:8px;';
+    div.innerHTML = '<input type="text" name="attr_keys[]" class="form-input" placeholder="Attribute Key" value="' + (k || '') + '">' +
+                    '<input type="text" name="attr_values[]" class="form-input" placeholder="Value" value="' + (v || '') + '">' +
+                    '<button type="button" class="btn btn-danger btn-sm" onclick="this.parentElement.remove()">✕</button>';
+    wrap.appendChild(div);
+}
+</script>
+@endpush
 @endsection

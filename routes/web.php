@@ -21,6 +21,11 @@ use App\Http\Controllers\Admin\PageController as AdminPage;
 use App\Http\Controllers\Admin\RedirectController as AdminRedirect;
 use App\Http\Controllers\Admin\SettingController as AdminSetting;
 use App\Http\Controllers\Admin\DeployController as AdminDeploy;
+use App\Http\Controllers\Admin\NavigationController as AdminMenu;
+use App\Http\Controllers\Admin\HomepageController as AdminHomepage;
+use App\Http\Controllers\Admin\IndustryController as AdminIndustry;
+use App\Http\Controllers\Admin\MediaController as AdminMedia;
+use App\Http\Controllers\Admin\UserController as AdminUser;
 
 /*
 |--------------------------------------------------------------------------
@@ -38,13 +43,17 @@ Route::prefix('admin')->group(function () {
         Route::get('/', [AdminDashboard::class, 'index'])->name('admin.dashboard');
         Route::get('/dashboard', [AdminDashboard::class, 'index']);
 
-        // Products CRUD
+        // Products CRUD + Bulk
+        Route::post('products/bulk', [AdminProduct::class, 'bulk'])->name('admin.products.bulk');
         Route::resource('products', AdminProduct::class, ['as' => 'admin']);
 
-        // Categories CRUD
-        Route::resource('categories', AdminCategory::class, ['as' => 'admin'])->only(['index', 'store', 'update', 'destroy']);
+        // Categories CRUD + Bulk
+        Route::post('categories/bulk', [AdminCategory::class, 'bulk'])->name('admin.categories.bulk');
+        Route::resource('categories', AdminCategory::class, ['as' => 'admin'])->only(['index', 'store', 'edit', 'update', 'destroy']);
 
-        // CMS Pages Management
+        // CMS Pages Management + Template Import + Bulk
+        Route::post('pages/bulk', [AdminPage::class, 'bulk'])->name('admin.pages.bulk');
+        Route::post('pages/{page}/import-template', [AdminPage::class, 'importTemplate'])->name('admin.pages.import_template');
         Route::resource('pages', AdminPage::class, ['as' => 'admin']);
 
         // 301/302 URL Redirects Management
@@ -55,10 +64,35 @@ Route::prefix('admin')->group(function () {
         Route::patch('inquiries/{inquiry}/status', [AdminInquiry::class, 'updateStatus'])->name('admin.inquiries.update_status');
         Route::resource('inquiries', AdminInquiry::class, ['as' => 'admin'])->only(['index', 'show', 'destroy']);
 
-        // Posts / Blogs Management
-        Route::resource('posts', AdminPost::class, ['as' => 'admin'])->only(['index', 'store', 'destroy']);
+        // Posts / Blogs Management (Full CRUD + Bulk)
+        Route::post('posts/bulk', [AdminPost::class, 'bulk'])->name('admin.posts.bulk');
+        Route::resource('posts', AdminPost::class, ['as' => 'admin']);
 
-        // Website Global Settings
+        // Navigation Menus & Footer Columns
+        Route::get('menus', [AdminMenu::class, 'index'])->name('admin.menus.index');
+        Route::post('menus', [AdminMenu::class, 'store'])->name('admin.menus.store');
+        Route::put('menus/{menu}', [AdminMenu::class, 'update'])->name('admin.menus.update');
+        Route::delete('menus/{menu}', [AdminMenu::class, 'destroy'])->name('admin.menus.destroy');
+
+        // Homepage Builder & Hero Slider
+        Route::get('homepage', [AdminHomepage::class, 'index'])->name('admin.homepage.index');
+        Route::post('homepage/slides', [AdminHomepage::class, 'storeSlide'])->name('admin.homepage.slides.store');
+        Route::put('homepage/slides/{slide}', [AdminHomepage::class, 'updateSlide'])->name('admin.homepage.slides.update');
+        Route::delete('homepage/slides/{slide}', [AdminHomepage::class, 'destroySlide'])->name('admin.homepage.slides.destroy');
+        Route::put('homepage/sections/{section}', [AdminHomepage::class, 'updateSection'])->name('admin.homepage.sections.update');
+
+        // Industries We Serve Manager
+        Route::resource('industries', AdminIndustry::class, ['as' => 'admin'])->only(['index', 'store', 'update', 'destroy']);
+
+        // Media & Asset Library
+        Route::get('media', [AdminMedia::class, 'index'])->name('admin.media.index');
+        Route::post('media/upload', [AdminMedia::class, 'upload'])->name('admin.media.upload');
+        Route::delete('media', [AdminMedia::class, 'destroy'])->name('admin.media.destroy');
+
+        // Admin Users
+        Route::resource('users', AdminUser::class, ['as' => 'admin'])->only(['index', 'store', 'update', 'destroy']);
+
+        // Website Global & Layout Settings
         Route::get('settings', [AdminSetting::class, 'index'])->name('admin.settings.index');
         Route::post('settings', [AdminSetting::class, 'update'])->name('admin.settings.update');
 

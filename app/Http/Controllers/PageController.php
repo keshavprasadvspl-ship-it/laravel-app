@@ -40,6 +40,10 @@ class PageController extends Controller
             ->orWhere('slug', trim($slug, '/'))
             ->firstOrFail();
 
+        if (($page->status ?? 'publish') === 'draft') {
+            abort(404);
+        }
+
         // Dedicated rendering for Country Landing Pages
         if (str_contains($page->slug, '-supplier-in-') || str_contains($page->slug, '-in-')) {
             return $this->renderCountryPage($page);
@@ -75,6 +79,9 @@ class PageController extends Controller
     public function applications()
     {
         $page = Page::where('slug', 'applications')->first();
+        if ($page && ($page->status ?? 'publish') === 'draft') {
+            abort(404);
+        }
 
         $seo = SeoHelper::generateTags($page, [
             'title' => 'Industrial Colorant Applications | Textiles, Plastics, Inks, Paints | SD International',
@@ -87,6 +94,10 @@ class PageController extends Controller
             'Applications' => url('/applications/'),
         ];
         $breadcrumbSchema = SeoHelper::breadcrumbSchema($breadcrumbs);
+
+        if ($page && ($page->use_db_content ?? false) && !empty($page->content)) {
+            return view('pages.show', compact('page', 'seo', 'breadcrumbs', 'breadcrumbSchema'));
+        }
 
         return view('pages.applications', compact('page', 'seo', 'breadcrumbs', 'breadcrumbSchema'));
     }
@@ -129,15 +140,18 @@ class PageController extends Controller
         ];
 
         $content = null;
-        foreach ($partialCandidates as $candidate) {
-            if (file_exists($candidate)) {
-                $content = file_get_contents($candidate);
-                break;
-            }
-        }
-
-        if ($content === null) {
+        if (($page->use_db_content ?? false) && !empty($page->content)) {
             $content = $page->content;
+        } else {
+            foreach ($partialCandidates as $candidate) {
+                if (file_exists($candidate)) {
+                    $content = file_get_contents($candidate);
+                    break;
+                }
+            }
+            if ($content === null) {
+                $content = $page->content;
+            }
         }
 
         // 1. Convert legacy /product/... links to direct /{slug}/
@@ -199,6 +213,9 @@ class PageController extends Controller
     public function sustainability()
     {
         $page = Page::where('slug', 'sustainability')->first();
+        if ($page && ($page->status ?? 'publish') === 'draft') {
+            abort(404);
+        }
 
         $seo = SeoHelper::generateTags($page, [
             'title' => 'Sustainability | Social & Environmental Responsibility | SD International',
@@ -212,12 +229,19 @@ class PageController extends Controller
         ];
         $breadcrumbSchema = SeoHelper::breadcrumbSchema($breadcrumbs);
 
+        if ($page && ($page->use_db_content ?? false) && !empty($page->content)) {
+            return view('pages.show', compact('page', 'seo', 'breadcrumbs', 'breadcrumbSchema'));
+        }
+
         return view('pages.sustainability', compact('page', 'seo', 'breadcrumbs', 'breadcrumbSchema'));
     }
 
     public function certifications()
     {
         $page = Page::where('slug', 'certifications')->first();
+        if ($page && ($page->status ?? 'publish') === 'draft') {
+            abort(404);
+        }
 
         $seo = SeoHelper::generateTags($page, [
             'title' => 'Certifications | ISO 9001:2015 & Export House | SD International',
@@ -231,12 +255,19 @@ class PageController extends Controller
         ];
         $breadcrumbSchema = SeoHelper::breadcrumbSchema($breadcrumbs);
 
+        if ($page && ($page->use_db_content ?? false) && !empty($page->content)) {
+            return view('pages.show', compact('page', 'seo', 'breadcrumbs', 'breadcrumbSchema'));
+        }
+
         return view('pages.certifications', compact('page', 'seo', 'breadcrumbs', 'breadcrumbSchema'));
     }
 
     public function aboutUs()
     {
         $page = Page::whereIn('slug', ['about-us', 'about'])->first();
+        if ($page && ($page->status ?? 'publish') === 'draft') {
+            abort(404);
+        }
 
         $seo = SeoHelper::generateTags($page, [
             'title' => 'About Us | SD International - Leading Dyes & Chemicals Manufacturer',
@@ -250,12 +281,19 @@ class PageController extends Controller
         ];
         $breadcrumbSchema = SeoHelper::breadcrumbSchema($breadcrumbs);
 
+        if ($page && ($page->use_db_content ?? false) && !empty($page->content)) {
+            return view('pages.show', compact('page', 'seo', 'breadcrumbs', 'breadcrumbSchema'));
+        }
+
         return view('pages.about', compact('page', 'seo', 'breadcrumbs', 'breadcrumbSchema'));
     }
 
     public function contact()
     {
         $page = Page::whereIn('slug', ['contact', 'contact-us'])->first();
+        if ($page && ($page->status ?? 'publish') === 'draft') {
+            abort(404);
+        }
 
         $seo = SeoHelper::generateTags($page, [
             'title' => 'Contact - SD International',
@@ -268,6 +306,10 @@ class PageController extends Controller
             'Contact' => url('/contact/'),
         ];
         $breadcrumbSchema = SeoHelper::breadcrumbSchema($breadcrumbs);
+
+        if ($page && ($page->use_db_content ?? false) && !empty($page->content)) {
+            return view('pages.show', compact('page', 'seo', 'breadcrumbs', 'breadcrumbSchema'));
+        }
 
         return view('pages.contact', compact('page', 'seo', 'breadcrumbs', 'breadcrumbSchema'));
     }

@@ -128,11 +128,18 @@ class Category extends Model
     public static function getSidebarCategories()
     {
         return static::whereHas('products')
+            ->where(function ($q) {
+                $q->where('is_active', true)->orWhereNull('is_active');
+            })
+            ->where(function ($q) {
+                $q->where('show_in_menu', true)->orWhereNull('show_in_menu');
+            })
             ->where('name', 'not like', '%Manufacturer%')
             ->where('name', 'not like', '%Exporter%')
             ->where('name', 'not like', '%Supplier%')
             ->where('name', 'not like', '%In %')
             ->withCount('products')
+            ->orderBy('sort_order')
             ->orderBy('name')
             ->get();
     }

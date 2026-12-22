@@ -242,6 +242,7 @@
                                                                     Read More »
                                                                 </a>
                                                             </div>
+                                                            @if(setting('show_blog_dates', '1') === '1')
                                                             <div class="elementor-post__meta-data">
                                                                 <span class="elementor-post-date">
                                                                     {{ $post->created_at ? $post->created_at->format('F d, Y') : 'October 27, 2026' }}
@@ -250,6 +251,7 @@
                                                                     No Comments
                                                                 </span>
                                                             </div>
+                                                            @endif
                                                         </div>
                                                     </article>
                                                     @endforeach

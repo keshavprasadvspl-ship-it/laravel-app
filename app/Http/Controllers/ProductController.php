@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Models\Industry;
 use App\Models\Product;
 use App\Services\ContentFormatter;
 use App\Services\ProductMetadataExtractor;
@@ -33,7 +34,8 @@ class ProductController extends Controller
             });
         }
 
-        $products = $query->paginate(24)->withQueryString();
+        $perPage = max(6, min(100, (int) setting('products_per_page', 24)));
+        $products = $query->orderBy('sort_order')->orderBy('title')->paginate($perPage)->withQueryString();
 
         $categories = Category::getSidebarCategories();
 
@@ -192,6 +194,7 @@ class ProductController extends Controller
         [$renderedContent, $tocItems] = $this->prepareProductContent($product);
 
         $allCategories = Category::getSidebarCategories();
+        $industries = Industry::where('is_active', true)->orderBy('sort_order')->orderBy('id')->get();
 
         return view('products.show', compact(
             'product',
@@ -203,7 +206,8 @@ class ProductController extends Controller
             'relatedProducts',
             'renderedContent',
             'tocItems',
-            'allCategories'
+            'allCategories',
+            'industries'
         ));
     }
 

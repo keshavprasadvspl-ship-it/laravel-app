@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Models\HeroSlide;
+use App\Models\HomeSection;
 use App\Models\Product;
 use App\Models\Page;
 use App\Models\Post;
@@ -20,8 +22,8 @@ class HomeController extends Controller
         $page = Page::where('slug', 'home')->first();
 
         $seo = SeoHelper::generateTags($page, [
-            'title' => 'SD International - Vat dyes manufacturer in india, solvent dyes manufacturer in india, Disperse dyes, food colours, organic pigments, Naphthols, fast bases & salts manufacturer in india',
-            'description' => 'Vat dyes manufacturer in india, solvent dyes manufacturer in india, Disperse dyes, food colours, organic pigments, Naphthols, fast bases & salts manufacturer in india',
+            'title' => setting('meta_title') ?: 'SD International - Vat dyes manufacturer in india, solvent dyes manufacturer in india, Disperse dyes, food colours, organic pigments, Naphthols, fast bases & salts manufacturer in india',
+            'description' => setting('meta_description') ?: 'Vat dyes manufacturer in india, solvent dyes manufacturer in india, Disperse dyes, food colours, organic pigments, Naphthols, fast bases & salts manufacturer in india',
             'canonical' => url('/'),
         ]);
 
@@ -45,10 +47,15 @@ class HomeController extends Controller
             $featuredProducts = Product::where('status', 'publish')->take(8)->get();
         }
 
-        $recentPosts = Post::latest()->take(3)->get();
+        $recentPosts = Post::where(function ($q) {
+            $q->where('status', 'publish')->orWhereNull('status');
+        })->latest()->take(3)->get();
+
+        $heroSlides = HeroSlide::where('is_active', true)->orderBy('sort_order')->orderBy('id')->get();
+        $homeSections = HomeSection::where('is_active', true)->orderBy('sort_order')->orderBy('id')->get();
 
         $schema = SeoHelper::organizationSchema();
 
-        return view('pages.home', compact('page', 'seo', 'featuredCategories', 'featuredProducts', 'recentPosts', 'schema'));
+        return view('pages.home', compact('page', 'seo', 'featuredCategories', 'featuredProducts', 'recentPosts', 'heroSlides', 'homeSections', 'schema'));
     }
 }

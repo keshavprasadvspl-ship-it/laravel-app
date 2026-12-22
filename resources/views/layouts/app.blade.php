@@ -2150,14 +2150,54 @@ a:hover .prod-name {
 }
 </style>
 
+@php
+    $cmsPrimary = setting('primary_color', '#64141f');
+    $cmsAccent = setting('accent_color', '#951634');
+    $cmsTopbarBg = setting('topbar_bg_color', '#b48b4e');
+    $cmsFooterBg = setting('footer_bg_color', '#64141f');
+    $cmsCustomCss = setting('custom_head_css', '');
+    $cmsGaId = trim((string) setting('google_analytics_id', ''));
+@endphp
+@if($cmsGaId !== '')
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ $cmsGaId }}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{ $cmsGaId }}');</script>
+@endif
+@if($cmsPrimary !== '#64141f' || $cmsAccent !== '#951634' || $cmsTopbarBg !== '#b48b4e' || $cmsFooterBg !== '#64141f' || !empty($cmsCustomCss))
+<style id="sd-cms-dynamic-theme">
+    @if($cmsPrimary !== '#64141f')
+    a, .page-title, .main-header-menu .menu-item:hover > .menu-link, .elementor-nav-menu--main .elementor-item.elementor-item-active { color: {{ $cmsPrimary }} !important; }
+    .elementor-element-f006f4c .elementor-button, .elementor-element-f7ce502 .elementor-button, .button, input[type="submit"] { background-color: {{ $cmsPrimary }} !important; border-color: {{ $cmsPrimary }} !important; }
+    @endif
+    @if($cmsTopbarBg !== '#b48b4e')
+    .elementor-21 .elementor-element.elementor-element-850d87a { background-color: {{ $cmsTopbarBg }} !important; }
+    @endif
+    @if($cmsFooterBg !== '#64141f')
+    .elementor-61 .elementor-element.elementor-element-2c99f6d { background-color: {{ $cmsFooterBg }} !important; background-image: none !important; }
+    @endif
+    @if($cmsAccent !== '#951634')
+    .elementor-heading-title, h2, h3 { --sd-accent-color: {{ $cmsAccent }}; }
+    @endif
+    {!! $cmsCustomCss !!}
+</style>
+@endif
 @stack("styles")
 </head>
 <body itemtype="https://schema.org/WebPage" itemscope="itemscope" class="{{ Request::is('about*') ? 'wp-singular page-template-default page page-id-2835 wp-custom-logo wp-theme-astra theme-astra woocommerce-no-js ast-desktop ast-page-builder-template ast-no-sidebar astra-3.7.10 ast-header-custom-item-inside ast-single-post ast-inherit-site-logo-transparent above-header-nav-padding-support ast-full-width-layout ast-sticky-header-shrink ast-inherit-site-logo-sticky elementor-default elementor-kit-17 elementor-page elementor-page-2835 astra-addon-3.6.6' : (Request::is('applications*') ? 'wp-singular page-template-default page page-id-2858 page-parent wp-custom-logo wp-theme-astra theme-astra woocommerce-no-js ast-desktop ast-page-builder-template ast-no-sidebar astra-3.7.10 ast-header-custom-item-inside ast-single-post ast-inherit-site-logo-transparent above-header-nav-padding-support ast-full-width-layout ast-sticky-header-shrink ast-inherit-site-logo-sticky elementor-default elementor-kit-17 elementor-page elementor-page-2858 astra-addon-3.6.6' : (Request::is('certifications*') ? 'wp-singular page-template-default page page-id-2882 wp-custom-logo wp-theme-astra theme-astra woocommerce-no-js ast-desktop ast-page-builder-template ast-no-sidebar astra-3.7.10 ast-header-custom-item-inside ast-single-post ast-inherit-site-logo-transparent above-header-nav-padding-support ast-full-width-layout ast-sticky-header-shrink ast-inherit-site-logo-sticky elementor-default elementor-kit-17 elementor-page astra-addon-3.6.6' : (Request::is('sustainability*') ? 'wp-singular page-template-default page page-id-2857 wp-custom-logo wp-theme-astra theme-astra woocommerce-no-js ast-desktop ast-page-builder-template ast-no-sidebar astra-3.7.10 ast-header-custom-item-inside ast-single-post ast-inherit-site-logo-transparent above-header-nav-padding-support ast-full-width-layout ast-sticky-header-shrink ast-inherit-site-logo-sticky elementor-default elementor-kit-17 elementor-page astra-addon-3.6.6' : (Request::is('contact*') ? 'wp-singular page-template-default page page-id-9833 wp-custom-logo wp-theme-astra theme-astra woocommerce-no-js ast-desktop ast-plain-container ast-no-sidebar astra-3.7.10 ast-header-custom-item-inside ast-single-post ast-inherit-site-logo-transparent above-header-nav-padding-support ast-full-width-layout ast-sticky-header-shrink ast-inherit-site-logo-sticky elementor-default elementor-kit-17 elementor-page elementor-page-9833 astra-addon-3.6.6' : 'home wp-singular page-template-default page page-id-136 wp-custom-logo wp-theme-astra theme-astra woocommerce-no-js ast-desktop ast-plain-container ast-no-sidebar astra-3.7.10 ast-header-custom-item-inside ast-single-post ast-inherit-site-logo-transparent above-header-nav-padding-support ast-full-width-layout ast-sticky-header-shrink ast-inherit-site-logo-sticky elementor-default elementor-kit-17 elementor-page elementor-page-136 astra-addon-3.6.6')))) }}">
 <div id="page" class="hfeed site">
 <a class="skip-link screen-reader-text" href="#content">Skip to content</a>
 
+@php
+    $cmsPhone = setting('phone', '+91 99206 69561');
+    $cmsWhatsappClean = preg_replace('/[^0-9]/', '', (string) setting('whatsapp', '919920669561')) ?: '919920669561';
+    $cmsEmail = setting('email', 'info@sdinternational.com');
+    $cmsLogo = setting('site_logo', '/uploads/2020/07/logo-180x55.png') ?: '/uploads/2020/07/logo-180x55.png';
+    $headerNavItems = \App\Models\NavigationItem::getActiveTree('header');
+    $socialTopItems = \App\Models\NavigationItem::getActiveTree('social_top');
+@endphp
+
 <div data-elementor-type="header" data-elementor-id="21" class="elementor elementor-21 elementor-location-header">
 		<div class="elementor-section-wrap">
+					@if(setting('show_topbar', '1') === '1')
 					<section class="elementor-section elementor-top-section elementor-element elementor-element-850d87a elementor-section-full_width elementor-section-height-default elementor-section-height-default" data-id="850d87a" data-element_type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;,&quot;ekit_has_onepagescroll_dot&quot;:&quot;yes&quot;}">
 						<div class="elementor-container elementor-column-gap-default">
 							<div class="elementor-row">
@@ -2168,19 +2208,19 @@ a:hover .prod-name {
 				<div class="elementor-widget-container">
 					<ul class="elementor-icon-list-items elementor-inline-items">
 							<li class="elementor-icon-list-item elementor-inline-item">
-											<a href="https://wa.me/919920669561" target="_blank" rel="noopener noreferrer">
+											<a href="https://wa.me/{{ $cmsWhatsappClean }}" target="_blank" rel="noopener noreferrer">
 
 												<span class="elementor-icon-list-icon">
 							<i aria-hidden="true" class="fas fa-phone-alt"></i>						</span>
-										<span class="elementor-icon-list-text"> +91 99206 69561 </span>
+										<span class="elementor-icon-list-text"> {{ $cmsPhone }} </span>
 											</a>
 									</li>
 								<li class="elementor-icon-list-item elementor-inline-item">
-											<a href="mailto:info@sdinternational.com" target="_blank">
+											<a href="mailto:{{ $cmsEmail }}" target="_blank">
 
 												<span class="elementor-icon-list-icon">
 							<i aria-hidden="true" class="far fa-envelope"></i>						</span>
-										<span class="elementor-icon-list-text">info@sdinternational.com</span>
+										<span class="elementor-icon-list-text">{{ $cmsEmail }}</span>
 											</a>
 									</li>
 						</ul>
@@ -2195,31 +2235,17 @@ a:hover .prod-name {
 						<div class="elementor-element elementor-element-7f0b87c elementor-icon-list--layout-inline elementor-align-center elementor-hidden-phone elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="7f0b87c" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="icon-list.default">
 				<div class="elementor-widget-container">
 					<ul class="elementor-icon-list-items elementor-inline-items">
+						@foreach($socialTopItems as $soc)
 							<li class="elementor-icon-list-item elementor-inline-item">
-											<a href="https://wa.link/owdi77" target="_blank">
-
-												<span class="elementor-icon-list-icon">
-							<i aria-hidden="true" class="fab fa-whatsapp"></i>						</span>
-										<span class="elementor-icon-list-text"></span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item elementor-inline-item">
-											<a href="https://msng.link/o/?https%3A%2F%2Fu.wechat.com%2FIP3hcBw97OBITMw8MkO7zuQ=wc" target="_blank">
-
-												<span class="elementor-icon-list-icon">
-							<i aria-hidden="true" class="fab fa-weixin"></i>						</span>
-										<span class="elementor-icon-list-text"></span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item elementor-inline-item">
-											<a href="https://msng.link/o/?+919920669561=sk" target="_blank">
-
-												<span class="elementor-icon-list-icon">
-							<i aria-hidden="true" class="fab fa-skype"></i>						</span>
-										<span class="elementor-icon-list-text"></span>
-											</a>
-									</li>
-						</ul>
+								<a href="{{ $soc->url }}" target="{{ $soc->target ?: '_blank' }}">
+									<span class="elementor-icon-list-icon">
+										<i aria-hidden="true" class="{{ $soc->icon_class ?: 'fas fa-link' }}"></i>
+									</span>
+									<span class="elementor-icon-list-text"></span>
+								</a>
+							</li>
+						@endforeach
+					</ul>
 				</div>
 				</div>
 						</div>
@@ -2228,6 +2254,7 @@ a:hover .prod-name {
 				<div class="elementor-column elementor-col-25 elementor-top-column elementor-element elementor-element-3d68fb3 elementor-hidden-phone" data-id="3d68fb3" data-element_type="column">
 			<div class="elementor-column-wrap elementor-element-populated">
 							<div class="elementor-widget-wrap">
+						@if(setting('show_translate_widget', '1') === '1')
 						<div class="elementor-element elementor-element-96d4d7e elementor-hidden-phone elementor-widget elementor-widget-html" data-id="96d4d7e" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="html.default">
 				<div class="elementor-widget-container">
 			<div id="google_translate_element"></div>
@@ -2240,12 +2267,14 @@ function googleTranslateElementInit() {
 
 <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>		</div>
 				</div>
+						@endif
 						</div>
 					</div>
 		</div>
 				<div class="elementor-column elementor-col-25 elementor-top-column elementor-element elementor-element-fa0359c" data-id="fa0359c" data-element_type="column">
 			<div class="elementor-column-wrap elementor-element-populated">
 							<div class="elementor-widget-wrap">
+						@if(setting('show_header_search', '1') === '1')
 						<div class="elementor-element elementor-element-18d08e4 elementor-search-form--skin-classic elementor-search-form--button-type-icon elementor-search-form--icon-search elementor-widget elementor-widget-search-form" data-id="18d08e4" data-element_type="widget" data-settings="{&quot;skin&quot;:&quot;classic&quot;,&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="search-form.default">
 				<div class="elementor-widget-container">
 					<form class="elementor-search-form" role="search" action="{{ slash_url('/products') }}" method="get" style="position: relative;">
@@ -2260,12 +2289,14 @@ function googleTranslateElementInit() {
 		</form>
 				</div>
 				</div>
+						@endif
 						</div>
 					</div>
 		</div>
 								</div>
 					</div>
 		</section>
+					@endif
 				<section class="elementor-section elementor-top-section elementor-element elementor-element-3397fd0b elementor-section-content-middle elementor-section-full_width elementor-section-height-default elementor-section-height-default" data-id="3397fd0b" data-element_type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;,&quot;sticky&quot;:&quot;top&quot;,&quot;animation&quot;:&quot;none&quot;,&quot;ekit_has_onepagescroll_dot&quot;:&quot;yes&quot;,&quot;sticky_on&quot;:[&quot;desktop&quot;,&quot;tablet&quot;,&quot;mobile&quot;],&quot;sticky_offset&quot;:0,&quot;sticky_effects_offset&quot;:0}">
 						<div class="elementor-container elementor-column-gap-default">
 							<div class="elementor-row">
@@ -2276,7 +2307,7 @@ function googleTranslateElementInit() {
 				<div class="elementor-widget-container">
 								<div class="elementor-image">
 													<a href="{{ slash_url('/') }}">
-							<img width="300" height="91" src="/uploads/2020/07/logo-180x55.png" class="attachment-full size-full" alt="" srcset="/uploads/2020/07/logo.png 300w, /uploads/2020/07/logo-120x36.png 120w, /uploads/2020/07/logo-64x19.png 64w, /uploads/2020/07/logo-180x55.png 180w" sizes="(max-width: 300px) 100vw, 300px" />								</a>
+							<img width="300" height="91" src="{{ asset(ltrim($cmsLogo, '/')) }}" class="attachment-full size-full" alt="{{ setting('company_name', 'SD International') }}" />								</a>
 														</div>
 						</div>
 				</div>
@@ -2288,108 +2319,12 @@ function googleTranslateElementInit() {
 							<div class="elementor-widget-wrap">
 						<div class="elementor-element elementor-element-71fa8a5 elementor-nav-menu--stretch elementor-nav-menu__align-right elementor-nav-menu--indicator-chevron elementor-nav-menu--dropdown-tablet elementor-nav-menu__text-align-aside elementor-nav-menu--toggle elementor-nav-menu--burger elementor-widget elementor-widget-nav-menu" data-id="71fa8a5" data-element_type="widget" data-settings="{&quot;full_width&quot;:&quot;stretch&quot;,&quot;layout&quot;:&quot;horizontal&quot;,&quot;toggle&quot;:&quot;burger&quot;,&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="nav-menu.default">
 				<div class="elementor-widget-container">
-						<nav role="navigation" class="elementor-nav-menu--main elementor-nav-menu__container elementor-nav-menu--layout-horizontal e--pointer-none"><ul id="menu-1-71fa8a5" class="elementor-nav-menu"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home {{ Request::is('/') ? 'current-menu-item page_item page-item-136 current_page_item' : '' }} menu-item-3324"><a href="/" {!! Request::is('/') ? 'aria-current="page"' : '' !!} class="elementor-item {{ Request::is('/') ? 'elementor-item-active' : '' }} menu-link">Home</a></li>
-<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2842"><a href="/about-us/" class="elementor-item menu-link">About Us</a></li>
-<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-2977"><a href="#" class="elementor-item elementor-item-anchor menu-link">Products</a>
-<ul class="sub-menu elementor-nav-menu--dropdown">
-	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-8520"><a href="/dyes/" class="elementor-sub-item menu-link">DYES</a>
-	<ul class="sub-menu elementor-nav-menu--dropdown">
-		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-8503"><a href="/basic-dyes/" class="elementor-sub-item menu-link">Basic Dyes</a></li>
-		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-8506"><a href="/disperse-dyes/" class="elementor-sub-item menu-link">Disperse Dyes</a></li>
-		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-has-children menu-item-13834"><a href="/solvent-dyes/" class="elementor-sub-item menu-link">Solvent Dyes</a>
-		<ul class="sub-menu elementor-nav-menu--dropdown">
-			<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-8509"><a href="/powder-solvent-dyes/" class="elementor-sub-item menu-link">Powder Solvent Dyes</a></li>
-			<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-13800"><a href="/liquid-solvent-dyes/" class="elementor-sub-item menu-link">Liquid Solvent Dyes</a></li>
-		</ul>
-</li>
-		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-8510"><a href="/vat-dyes/" class="elementor-sub-item menu-link">Vat Dyes</a></li>
-		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-8502"><a href="/acid-dyes/" class="elementor-sub-item menu-link">Acid Dyes</a></li>
-		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-8504"><a href="/cationic-dyes/" class="elementor-sub-item menu-link">Cationic Dyes</a></li>
-		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-8505"><a href="/direct-dyes/" class="elementor-sub-item menu-link">Direct Dyes</a></li>
-		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-8508"><a href="/reactive-dyes/" class="elementor-sub-item menu-link">Reactive Dyes</a></li>
-		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-8507"><a href="/metal-complex-solvent-dyes/" class="elementor-sub-item menu-link">Metal Complex Solvent Dyes</a></li>
-	</ul>
-</li>
-	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-10881"><a href="/f-d-c-colours/" class="elementor-sub-item menu-link">F D &#038; C COLOURS</a></li>
-	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-10882"><a href="/pigments/" class="elementor-sub-item menu-link">PIGMENTS</a>
-	<ul class="sub-menu elementor-nav-menu--dropdown">
-		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-8527"><a href="/organic-pigments/" class="elementor-sub-item menu-link">Organic Pigments</a></li>
-		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-8526"><a href="/high-performance-pigments/" class="elementor-sub-item menu-link">High Performance Pigments</a></li>
-		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-8525"><a href="/fluorescent-pigments/" class="elementor-sub-item menu-link">Fluorescent Pigments</a></li>
-		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-9534"><a href="/pu-foam-pigments/" class="elementor-sub-item menu-link">Pu Foam Pigments</a></li>
-		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-13432"><a href="/ultra-marine-pigments/" class="elementor-sub-item menu-link">Ultra Marine Pigments</a></li>
-	</ul>
-</li>
-	<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-has-children menu-item-13186"><a href="/other-products/" class="elementor-sub-item menu-link">OTHER PRODUCTS</a>
-	<ul class="sub-menu elementor-nav-menu--dropdown">
-		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-13190"><a href="/naphthols/" class="elementor-sub-item menu-link">Naphthols</a></li>
-		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-13188"><a href="/fast-colour-bases/" class="elementor-sub-item menu-link">Fast Colour Bases</a></li>
-		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-13189"><a href="/fast-colour-salts/" class="elementor-sub-item menu-link">Fast Colour Salts</a></li>
-		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-13191"><a href="/pyrazolone-intermediates/" class="elementor-sub-item menu-link">Pyrazolone Intermediates</a></li>
-		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-13187"><a href="/auxiliaries/" class="elementor-sub-item menu-link">Auxiliaries</a></li>
-	</ul>
-</li>
-</ul>
-</li>
-<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2873"><a href="/applications/" class="elementor-item menu-link">Applications</a></li>
-<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2882"><a href="/certifications/" class="elementor-item menu-link">Certifications</a></li>
-<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2857"><a href="/sustainability/" class="elementor-item menu-link">Sustainability</a></li>
-<li class="menu-item menu-item-type-post_type menu-item-object-page {{ Request::is('contact*') ? 'current-menu-item page_item page-item-9833 current_page_item' : '' }} menu-item-9876"><a href="/contact/" {!! Request::is('contact*') ? 'aria-current="page"' : '' !!} class="elementor-item {{ Request::is('contact*') ? 'elementor-item-active' : '' }} menu-link">Contact Us</a></li>
-<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-13595"><a href="/blogs/" class="elementor-item menu-link">blogs</a></li>
-</ul></nav>
+						<nav role="navigation" class="elementor-nav-menu--main elementor-nav-menu__container elementor-nav-menu--layout-horizontal e--pointer-none"><ul id="menu-1-71fa8a5" class="elementor-nav-menu">@include('partials.nav_items', ['items' => $headerNavItems, 'depth' => 0])</ul></nav>
 					<div class="elementor-menu-toggle" role="button" tabindex="0" aria-label="Menu Toggle" aria-expanded="false">
 			<i class="eicon-menu-bar" aria-hidden="true"></i>
 			<span class="elementor-screen-only">Menu</span>
 		</div>
-			<nav class="elementor-nav-menu--dropdown elementor-nav-menu__container" role="navigation" aria-hidden="true"><ul id="menu-2-71fa8a5" class="elementor-nav-menu"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home {{ Request::is('/') ? 'current-menu-item page_item page-item-136 current_page_item' : '' }} menu-item-3324"><a href="/" {!! Request::is('/') ? 'aria-current="page"' : '' !!} class="elementor-item {{ Request::is('/') ? 'elementor-item-active' : '' }} menu-link">Home</a></li>
-<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2842"><a href="/about-us/" class="elementor-item menu-link">About Us</a></li>
-<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-2977"><a href="#" class="elementor-item elementor-item-anchor menu-link">Products</a>
-<ul class="sub-menu elementor-nav-menu--dropdown">
-	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-8520"><a href="/dyes/" class="elementor-sub-item menu-link">DYES</a>
-	<ul class="sub-menu elementor-nav-menu--dropdown">
-		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-8503"><a href="/basic-dyes/" class="elementor-sub-item menu-link">Basic Dyes</a></li>
-		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-8506"><a href="/disperse-dyes/" class="elementor-sub-item menu-link">Disperse Dyes</a></li>
-		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-has-children menu-item-13834"><a href="/solvent-dyes/" class="elementor-sub-item menu-link">Solvent Dyes</a>
-		<ul class="sub-menu elementor-nav-menu--dropdown">
-			<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-8509"><a href="/powder-solvent-dyes/" class="elementor-sub-item menu-link">Powder Solvent Dyes</a></li>
-			<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-13800"><a href="/liquid-solvent-dyes/" class="elementor-sub-item menu-link">Liquid Solvent Dyes</a></li>
-		</ul>
-</li>
-		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-8510"><a href="/vat-dyes/" class="elementor-sub-item menu-link">Vat Dyes</a></li>
-		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-8502"><a href="/acid-dyes/" class="elementor-sub-item menu-link">Acid Dyes</a></li>
-		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-8504"><a href="/cationic-dyes/" class="elementor-sub-item menu-link">Cationic Dyes</a></li>
-		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-8505"><a href="/direct-dyes/" class="elementor-sub-item menu-link">Direct Dyes</a></li>
-		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-8508"><a href="/reactive-dyes/" class="elementor-sub-item menu-link">Reactive Dyes</a></li>
-		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-8507"><a href="/metal-complex-solvent-dyes/" class="elementor-sub-item menu-link">Metal Complex Solvent Dyes</a></li>
-	</ul>
-</li>
-	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-10881"><a href="/f-d-c-colours/" class="elementor-sub-item menu-link">F D &#038; C COLOURS</a></li>
-	<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-10882"><a href="/pigments/" class="elementor-sub-item menu-link">PIGMENTS</a>
-	<ul class="sub-menu elementor-nav-menu--dropdown">
-		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-8527"><a href="/organic-pigments/" class="elementor-sub-item menu-link">Organic Pigments</a></li>
-		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-8526"><a href="/high-performance-pigments/" class="elementor-sub-item menu-link">High Performance Pigments</a></li>
-		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-8525"><a href="/fluorescent-pigments/" class="elementor-sub-item menu-link">Fluorescent Pigments</a></li>
-		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-9534"><a href="/pu-foam-pigments/" class="elementor-sub-item menu-link">Pu Foam Pigments</a></li>
-		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-13432"><a href="/ultra-marine-pigments/" class="elementor-sub-item menu-link">Ultra Marine Pigments</a></li>
-	</ul>
-</li>
-	<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-has-children menu-item-13186"><a href="/other-products/" class="elementor-sub-item menu-link">OTHER PRODUCTS</a>
-	<ul class="sub-menu elementor-nav-menu--dropdown">
-		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-13190"><a href="/naphthols/" class="elementor-sub-item menu-link">Naphthols</a></li>
-		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-13188"><a href="/fast-colour-bases/" class="elementor-sub-item menu-link">Fast Colour Bases</a></li>
-		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-13189"><a href="/fast-colour-salts/" class="elementor-sub-item menu-link">Fast Colour Salts</a></li>
-		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-13191"><a href="/pyrazolone-intermediates/" class="elementor-sub-item menu-link">Pyrazolone Intermediates</a></li>
-		<li class="menu-item menu-item-type-taxonomy menu-item-object-product_cat menu-item-13187"><a href="/auxiliaries/" class="elementor-sub-item menu-link">Auxiliaries</a></li>
-	</ul>
-</li>
-</ul>
-</li>
-<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2873"><a href="/applications/" class="elementor-item menu-link">Applications</a></li>
-<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2882"><a href="/certifications/" class="elementor-item menu-link">Certifications</a></li>
-<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2857"><a href="/sustainability/" class="elementor-item menu-link">Sustainability</a></li>
-<li class="menu-item menu-item-type-post_type menu-item-object-page {{ Request::is('contact*') ? 'current-menu-item page_item page-item-9833 current_page_item' : '' }} menu-item-9876"><a href="/contact/" {!! Request::is('contact*') ? 'aria-current="page"' : '' !!} class="elementor-item {{ Request::is('contact*') ? 'elementor-item-active' : '' }} menu-link">Contact Us</a></li>
-<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-13595"><a href="/blogs/" class="elementor-item menu-link">blogs</a></li>
-</ul></nav>
+			<nav class="elementor-nav-menu--dropdown elementor-nav-menu__container" role="navigation" aria-hidden="true"><ul id="menu-2-71fa8a5" class="elementor-nav-menu">@include('partials.nav_items', ['items' => $headerNavItems, 'depth' => 0])</ul></nav>
 				</div>
 				</div>
 						</div>
@@ -2398,17 +2333,19 @@ function googleTranslateElementInit() {
 				<div class="elementor-column elementor-col-33 elementor-top-column elementor-element elementor-element-9d55ed1" data-id="9d55ed1" data-element_type="column">
 			<div class="elementor-column-wrap elementor-element-populated">
 							<div class="elementor-widget-wrap">
+						@if(setting('show_header_cta', '1') === '1')
 						<div class="elementor-element elementor-element-f006f4c elementor-align-right elementor-widget elementor-widget-button" data-id="f006f4c" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="button.default">
 				<div class="elementor-widget-container">
 					<div class="elementor-button-wrapper">
-			<a href="/contact/" class="elementor-button-link elementor-button elementor-size-sm" role="button">
+			<a href="{{ setting('header_cta_url', '/contact/') }}" class="elementor-button-link elementor-button elementor-size-sm" role="button">
 						<span class="elementor-button-content-wrapper">
-						<span class="elementor-button-text">Enquiry Now</span>
+						<span class="elementor-button-text">{{ setting('header_cta_text', 'Enquiry Now') }}</span>
 		</span>
 					</a>
 		</div>
 				</div>
 				</div>
+						@endif
 						</div>
 					</div>
 		</div>
@@ -2433,8 +2370,18 @@ function googleTranslateElementInit() {
     </div>
 @endif
 
+@php
+    $socialFooterItems = \App\Models\NavigationItem::getActiveTree('social_footer');
+    $footerCols = [
+        ['col' => 'footer_col_1', 'col_class' => 'elementor-element-6d77db1', 'head_class' => 'elementor-element-82e8fb8', 'list_class' => 'elementor-element-07a1b9d'],
+        ['col' => 'footer_col_2', 'col_class' => 'elementor-element-0b538b5', 'head_class' => 'elementor-element-194be36', 'list_class' => 'elementor-element-f69e79c'],
+        ['col' => 'footer_col_3', 'col_class' => 'elementor-element-04fd530', 'head_class' => 'elementor-element-aefce35', 'list_class' => 'elementor-element-ba90f06'],
+        ['col' => 'footer_col_4', 'col_class' => 'elementor-element-0f6d2a0', 'head_class' => 'elementor-element-89fb344', 'list_class' => 'elementor-element-1ab24ea'],
+    ];
+@endphp
 <div data-elementor-type="footer" data-elementor-id="61" class="elementor elementor-61 elementor-location-footer">
 		<div class="elementor-section-wrap">
+					@if(setting('show_footer_cta_bar', '1') === '1')
 					<section class="elementor-section elementor-top-section elementor-element elementor-element-f9b6c5f elementor-section-stretched elementor-section-full_width elementor-section-height-default elementor-section-height-default" data-id="f9b6c5f" data-element_type="section" data-settings="{&quot;background_background&quot;:&quot;gradient&quot;,&quot;stretch_section&quot;:&quot;section-stretched&quot;,&quot;ekit_has_onepagescroll_dot&quot;:&quot;yes&quot;}">
 						<div class="elementor-container elementor-column-gap-default">
 							<div class="elementor-row">
@@ -2449,12 +2396,12 @@ function googleTranslateElementInit() {
 							<div class="elementor-widget-wrap">
 						<div class="elementor-element elementor-element-5b2a206 elementor-widget elementor-widget-heading" data-id="5b2a206" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="heading.default">
 				<div class="elementor-widget-container">
-			<div class="elementor-heading-title elementor-size-default">Join the community</div>		</div>
+			<div class="elementor-heading-title elementor-size-default">{{ setting('footer_cta_left_title', 'Join the community') }}</div>		</div>
 				</div>
 				<div class="elementor-element elementor-element-d2e2e15 elementor-widget elementor-widget-text-editor" data-id="d2e2e15" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="text-editor.default">
 				<div class="elementor-widget-container">
 								<div class="elementor-text-editor elementor-clearfix">
-				<p>Follow us and stay connected and updated.</p>					</div>
+				<p>{{ setting('footer_cta_left_subtitle', 'Follow us and stay connected and updated.') }}</p>					</div>
 						</div>
 				</div>
 						</div>
@@ -2463,52 +2410,24 @@ function googleTranslateElementInit() {
 				<div class="elementor-column elementor-col-25 elementor-inner-column elementor-element elementor-element-8746849" data-id="8746849" data-element_type="column">
 			<div class="elementor-column-wrap elementor-element-populated">
 							<div class="elementor-widget-wrap">
+						@if(setting('show_footer_social', '1') === '1')
 						<div class="elementor-element elementor-element-dfa0568 elementor-icon-list--layout-inline elementor-align-center elementor-tablet-align-center elementor-mobile-align-center elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="dfa0568" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="icon-list.default">
 				<div class="elementor-widget-container">
 					<ul class="elementor-icon-list-items elementor-inline-items">
+						@foreach($socialFooterItems as $soc)
 							<li class="elementor-icon-list-item elementor-inline-item">
-											<a href="https://www.facebook.com/profile.php?id=61557321748434&#038;mibextid=ZbWKwL">
-
-												<span class="elementor-icon-list-icon">
-							<i aria-hidden="true" class="fab fa-facebook"></i>						</span>
-										<span class="elementor-icon-list-text"></span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item elementor-inline-item">
-											<a href="https://x.com/internatio90966?t=SGLWhZiHrb3BLkbTG81Tcw&#038;s=09">
-
-												<span class="elementor-icon-list-icon">
-							<i aria-hidden="true" class="fab fa-twitter"></i>						</span>
-										<span class="elementor-icon-list-text"></span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item elementor-inline-item">
-											<a href="https://youtube.com/@SDInternational172?si=542KqcRczxne1b6U">
-
-												<span class="elementor-icon-list-icon">
-							<i aria-hidden="true" class="fab fa-youtube"></i>						</span>
-										<span class="elementor-icon-list-text"></span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item elementor-inline-item">
-											<a href="https://www.instagram.com/sdinternational8?utm_source=qr&#038;igsh=aWdlZzk4OXd1aXJx">
-
-												<span class="elementor-icon-list-icon">
-							<i aria-hidden="true" class="fab fa-instagram"></i>						</span>
-										<span class="elementor-icon-list-text"></span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item elementor-inline-item">
-											<a href="https://www.linkedin.com/in/s-d-international-9096952b9">
-
-												<span class="elementor-icon-list-icon">
-							<i aria-hidden="true" class="fab fa-linkedin"></i>						</span>
-										<span class="elementor-icon-list-text"></span>
-											</a>
-									</li>
-						</ul>
+								<a href="{{ $soc->url }}" target="{{ $soc->target ?: '_blank' }}">
+									<span class="elementor-icon-list-icon">
+										<i aria-hidden="true" class="{{ $soc->icon_class ?: 'fas fa-link' }}"></i>
+									</span>
+									<span class="elementor-icon-list-text"></span>
+								</a>
+							</li>
+						@endforeach
+					</ul>
 				</div>
 				</div>
+						@endif
 						</div>
 					</div>
 		</div>
@@ -2517,12 +2436,12 @@ function googleTranslateElementInit() {
 							<div class="elementor-widget-wrap">
 						<div class="elementor-element elementor-element-cb98f69 elementor-widget elementor-widget-heading" data-id="cb98f69" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="heading.default">
 				<div class="elementor-widget-container">
-			<div class="elementor-heading-title elementor-size-default">We’d love to hear from you</div>		</div>
+			<div class="elementor-heading-title elementor-size-default">{{ setting('footer_cta_right_title', "We'd love to hear from you") }}</div>		</div>
 				</div>
 				<div class="elementor-element elementor-element-5011576 elementor-widget elementor-widget-text-editor" data-id="5011576" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="text-editor.default">
 				<div class="elementor-widget-container">
 								<div class="elementor-text-editor elementor-clearfix">
-				Fill out the form and we’ll be in touch as soon as possible.					</div>
+				{{ setting('footer_cta_right_subtitle', "Fill out the form and we'll be in touch as soon as possible.") }}					</div>
 						</div>
 				</div>
 						</div>
@@ -2536,7 +2455,7 @@ function googleTranslateElementInit() {
 					<div class="elementor-button-wrapper">
 			<a href="#elementor-action%3Aaction%3Dpopup%3Aopen%26settings%3DeyJpZCI6IjExNzE3IiwidG9nZ2xlIjpmYWxzZX0%3D" class="elementor-button-link elementor-button elementor-size-sm" role="button">
 						<span class="elementor-button-content-wrapper">
-						<span class="elementor-button-text">Enquire Now</span>
+						<span class="elementor-button-text">{{ setting('footer_cta_button_text', 'Enquire Now') }}</span>
 		</span>
 					</a>
 		</div>
@@ -2554,241 +2473,39 @@ function googleTranslateElementInit() {
 								</div>
 					</div>
 		</section>
+					@endif
 				<section class="elementor-section elementor-top-section elementor-element elementor-element-2c99f6d elementor-section-stretched elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="2c99f6d" data-element_type="section" data-settings="{&quot;background_background&quot;:&quot;gradient&quot;,&quot;stretch_section&quot;:&quot;section-stretched&quot;,&quot;ekit_has_onepagescroll_dot&quot;:&quot;yes&quot;}">
 						<div class="elementor-container elementor-column-gap-default">
 							<div class="elementor-row">
-					<div class="elementor-column elementor-col-25 elementor-top-column elementor-element elementor-element-6d77db1" data-id="6d77db1" data-element_type="column">
-			<div class="elementor-column-wrap elementor-element-populated">
+				@foreach($footerCols as $fc)
+					@php $colRoots = \App\Models\NavigationItem::getActiveTree($fc['col']); @endphp
+					<div class="elementor-column elementor-col-25 elementor-top-column elementor-element {{ $fc['col_class'] }}" data-element_type="column">
+						<div class="elementor-column-wrap elementor-element-populated">
 							<div class="elementor-widget-wrap">
-						<div class="elementor-element elementor-element-82e8fb8 elementor-widget elementor-widget-heading" data-id="82e8fb8" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="heading.default">
-				<div class="elementor-widget-container">
-			<div class="elementor-heading-title elementor-size-default"><a href="/dyes/">DYES</a></div>		</div>
-				</div>
-				<div class="elementor-element elementor-element-07a1b9d elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="07a1b9d" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="icon-list.default">
-				<div class="elementor-widget-container">
-					<ul class="elementor-icon-list-items">
-							<li class="elementor-icon-list-item">
-											<a href="/basic-dyes/">
-
-											<span class="elementor-icon-list-text">Basic Dyes </span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item">
-											<a href="/disperse-dyes/">
-
-											<span class="elementor-icon-list-text">Disperse Dyes</span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item">
-											<a href="/solvent-dyes/">
-
-											<span class="elementor-icon-list-text">Solvent Dyes</span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item">
-											<a href="/vat-dyes/">
-
-											<span class="elementor-icon-list-text">Vat Dyes</span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item">
-											<a href="/acid-dyes/">
-
-											<span class="elementor-icon-list-text">Acid Dyes</span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item">
-											<a href="/cationic-dyes/">
-
-											<span class="elementor-icon-list-text">Cationic Dyes</span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item">
-											<a href="/direct-dyes/">
-
-											<span class="elementor-icon-list-text">Direct Dyes</span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item">
-											<a href="/reactive-dyes/">
-
-											<span class="elementor-icon-list-text">Reactive dyes</span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item">
-											<a href="/metal-complex-solvent-dyes/">
-
-											<span class="elementor-icon-list-text">Metal Complex Solvent Dyes </span>
-											</a>
-									</li>
-						</ul>
-				</div>
-				</div>
+								@foreach($colRoots as $colRoot)
+								<div class="elementor-element {{ $fc['head_class'] }} elementor-widget elementor-widget-heading" data-element_type="widget" data-widget_type="heading.default">
+									<div class="elementor-widget-container">
+										<div class="elementor-heading-title elementor-size-default"><a href="{{ $colRoot->url }}" @if($colRoot->target === '_blank') target="_blank" rel="noopener noreferrer" @endif>{{ $colRoot->label }}</a></div>
+									</div>
+								</div>
+								<div class="elementor-element {{ $fc['list_class'] }} elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-element_type="widget" data-widget_type="icon-list.default">
+									<div class="elementor-widget-container">
+										<ul class="elementor-icon-list-items">
+											@foreach($colRoot->activeChildren as $childLink)
+												<li class="elementor-icon-list-item">
+													<a href="{{ $childLink->url }}" @if($childLink->target === '_blank') target="_blank" rel="noopener noreferrer" @endif>
+														<span class="elementor-icon-list-text">{{ $childLink->label }}</span>
+													</a>
+												</li>
+											@endforeach
+										</ul>
+									</div>
+								</div>
+								@endforeach
+							</div>
 						</div>
 					</div>
-		</div>
-				<div class="elementor-column elementor-col-25 elementor-top-column elementor-element elementor-element-0b538b5" data-id="0b538b5" data-element_type="column">
-			<div class="elementor-column-wrap elementor-element-populated">
-							<div class="elementor-widget-wrap">
-						<div class="elementor-element elementor-element-194be36 elementor-widget elementor-widget-heading" data-id="194be36" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="heading.default">
-				<div class="elementor-widget-container">
-			<div class="elementor-heading-title elementor-size-default"><a href="/f-d-c-colours/">F D & C COLOURS</a></div>		</div>
-				</div>
-				<div class="elementor-element elementor-element-f69e79c elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="f69e79c" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="icon-list.default">
-				<div class="elementor-widget-container">
-					<ul class="elementor-icon-list-items">
-							<li class="elementor-icon-list-item">
-											<a href="/tartrazine-dyes/">
-
-											<span class="elementor-icon-list-text">Tartrazine Dyes</span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item">
-											<a href="/sunset-yellow-f-d-c-colours/">
-
-											<span class="elementor-icon-list-text">Sunset Yellow F D & C Colours</span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item">
-											<a href="/carmoisine-f-d-c-colours/">
-
-											<span class="elementor-icon-list-text">Carmoisine F D & C Colours</span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item">
-											<a href="/ponceau-4r-f-d-c-colours/">
-
-											<span class="elementor-icon-list-text">Ponceau 4R F D & C Colours</span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item">
-											<a href="/amaranth-f-d-c-colours/">
-
-											<span class="elementor-icon-list-text">Amaranth F D & C Colours</span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item">
-											<a href="/altura-red-f-d-c-colours/">
-
-											<span class="elementor-icon-list-text">Altura Red F D & C Colours</span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item">
-											<a href="/brilliant-blue-fcf-f-d-c-colours/">
-
-											<span class="elementor-icon-list-text">Brilliant Blue Fcf F D & C Colours</span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item">
-											<a href="/indigo-carmine-f-d-c-colours/">
-
-											<span class="elementor-icon-list-text">Indigo Carmine F D & C Colours</span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item">
-											<a href="/f-d-c-colours/">
-
-											<span class="elementor-icon-list-text">More Links</span>
-											</a>
-									</li>
-						</ul>
-				</div>
-				</div>
-						</div>
-					</div>
-		</div>
-				<div class="elementor-column elementor-col-25 elementor-top-column elementor-element elementor-element-04fd530" data-id="04fd530" data-element_type="column">
-			<div class="elementor-column-wrap elementor-element-populated">
-							<div class="elementor-widget-wrap">
-						<div class="elementor-element elementor-element-aefce35 elementor-widget elementor-widget-heading" data-id="aefce35" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="heading.default">
-				<div class="elementor-widget-container">
-			<div class="elementor-heading-title elementor-size-default"><a href="/pigments/">PIGMENTS</a></div>		</div>
-				</div>
-				<div class="elementor-element elementor-element-ba90f06 elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="ba90f06" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="icon-list.default">
-				<div class="elementor-widget-container">
-					<ul class="elementor-icon-list-items">
-							<li class="elementor-icon-list-item">
-											<a href="/organic-pigments/">
-
-											<span class="elementor-icon-list-text">Organic Pigments</span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item">
-											<a href="/high-performance-pigments/">
-
-											<span class="elementor-icon-list-text">High Performance Pigments</span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item">
-											<a href="/fluorescent-pigments/">
-
-											<span class="elementor-icon-list-text">Fluorescent Pigments</span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item">
-											<a href="/pu-foam-pigments/">
-
-											<span class="elementor-icon-list-text">PU Foam Pigments</span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item">
-											<a href="/ultra-marine-pigments/">
-
-											<span class="elementor-icon-list-text">Ultramarine Pigments</span>
-											</a>
-									</li>
-						</ul>
-				</div>
-				</div>
-						</div>
-					</div>
-		</div>
-				<div class="elementor-column elementor-col-25 elementor-top-column elementor-element elementor-element-0f6d2a0" data-id="0f6d2a0" data-element_type="column">
-			<div class="elementor-column-wrap elementor-element-populated">
-							<div class="elementor-widget-wrap">
-						<div class="elementor-element elementor-element-89fb344 elementor-widget elementor-widget-heading" data-id="89fb344" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="heading.default">
-				<div class="elementor-widget-container">
-			<div class="elementor-heading-title elementor-size-default"><a href="/other-products/">OTHER PRODUCTS</a></div>		</div>
-				</div>
-				<div class="elementor-element elementor-element-1ab24ea elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="1ab24ea" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="icon-list.default">
-				<div class="elementor-widget-container">
-					<ul class="elementor-icon-list-items">
-							<li class="elementor-icon-list-item">
-											<a href="/naphthols/">
-
-											<span class="elementor-icon-list-text">Naphthols</span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item">
-											<a href="/fast-colour-bases/">
-
-											<span class="elementor-icon-list-text">Fast Colour Bases</span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item">
-											<a href="/fast-colour-salts/">
-
-											<span class="elementor-icon-list-text">Fast Colour Salts</span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item">
-											<a href="/pyrazolone-intermediates/">
-
-											<span class="elementor-icon-list-text">Pyrazolone Intermediates</span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item">
-											<a href="/auxiliaries/">
-
-											<span class="elementor-icon-list-text">Auxiliaries</span>
-											</a>
-									</li>
-						</ul>
-				</div>
-				</div>
-						</div>
-					</div>
-		</div>
+				@endforeach
 								</div>
 					</div>
 		</section>
@@ -2801,7 +2518,7 @@ function googleTranslateElementInit() {
 						<div class="elementor-element elementor-element-5c7e02c elementor-widget elementor-widget-text-editor" data-id="5c7e02c" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="text-editor.default">
 				<div class="elementor-widget-container">
 								<div class="elementor-text-editor elementor-clearfix">
-				<p class="copyLine">© 2020 SD International. all right reserved | Designed &amp; Marketed by <a href="https://newnessmarketing.com/"><b>Newness Marketing Technology</b></a></p>					</div>
+				<p class="copyLine">{!! setting('footer_copyright_text', '© 2020 SD International. all right reserved | Designed &amp; Marketed by <a href="https://newnessmarketing.com/"><b>Newness Marketing Technology</b></a>') !!}</p>					</div>
 						</div>
 				</div>
 						</div>
@@ -2810,52 +2527,24 @@ function googleTranslateElementInit() {
 				<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-2ba1fba" data-id="2ba1fba" data-element_type="column">
 			<div class="elementor-column-wrap elementor-element-populated">
 							<div class="elementor-widget-wrap">
+						@if(setting('show_footer_social', '1') === '1')
 						<div class="elementor-element elementor-element-1302f5a elementor-icon-list--layout-inline elementor-align-right elementor-list-item-link-inline elementor-widget elementor-widget-icon-list" data-id="1302f5a" data-element_type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="icon-list.default">
 				<div class="elementor-widget-container">
 					<ul class="elementor-icon-list-items elementor-inline-items">
+						@foreach($socialFooterItems as $soc)
 							<li class="elementor-icon-list-item elementor-inline-item">
-											<a href="https://www.linkedin.com/in/s-d-international-9096952b9">
-
-												<span class="elementor-icon-list-icon">
-							<i aria-hidden="true" class="fab fa-linkedin"></i>						</span>
-										<span class="elementor-icon-list-text"></span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item elementor-inline-item">
-											<a href="https://www.facebook.com/profile.php?id=61557321748434&#038;mibextid=ZbWKwL">
-
-												<span class="elementor-icon-list-icon">
-							<i aria-hidden="true" class="icon icon-facebook-2"></i>						</span>
-										<span class="elementor-icon-list-text"></span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item elementor-inline-item">
-											<a href="https://x.com/internatio90966?t=SGLWhZiHrb3BLkbTG81Tcw&#038;s=09">
-
-												<span class="elementor-icon-list-icon">
-							<i aria-hidden="true" class="fab fa-twitter"></i>						</span>
-										<span class="elementor-icon-list-text"></span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item elementor-inline-item">
-											<a href="https://www.instagram.com/sdinternational8?utm_source=qr&#038;igsh=aWdlZzk4OXd1aXJx">
-
-												<span class="elementor-icon-list-icon">
-							<i aria-hidden="true" class="fab fa-instagram"></i>						</span>
-										<span class="elementor-icon-list-text"></span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item elementor-inline-item">
-											<a href="https://youtube.com/@SDInternational172?si=542KqcRczxne1b6U">
-
-												<span class="elementor-icon-list-icon">
-							<i aria-hidden="true" class="fab fa-youtube"></i>						</span>
-										<span class="elementor-icon-list-text"></span>
-											</a>
-									</li>
-						</ul>
+								<a href="{{ $soc->url }}" target="{{ $soc->target ?: '_blank' }}">
+									<span class="elementor-icon-list-icon">
+										<i aria-hidden="true" class="{{ $soc->icon_class ?: 'fas fa-link' }}"></i>
+									</span>
+									<span class="elementor-icon-list-text"></span>
+								</a>
+							</li>
+						@endforeach
+					</ul>
 				</div>
 				</div>
+						@endif
 						</div>
 					</div>
 		</div>
@@ -2871,6 +2560,7 @@ function googleTranslateElementInit() {
 		<!-- Click to Chat - https://holithemes.com/plugins/click-to-chat/  v4.45 -->
 			<style id="ht-ctc-entry-animations">.ht_ctc_entry_animation{animation-duration:0.4s;animation-fill-mode:both;animation-delay:0s;animation-iteration-count:1;}			@keyframes ht_ctc_anim_corner {0% {opacity: 0;transform: scale(0);}100% {opacity: 1;transform: scale(1);}}.ht_ctc_an_entry_corner {animation-name: ht_ctc_anim_corner;animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1);transform-origin: bottom var(--side, right);}
 			</style>						
+@if(setting('show_whatsapp_float', '1') === '1')
 <div class="ht-ctc ht-ctc-chat ctc-analytics ctc_wp_desktop style-2  ht_ctc_entry_animation ht_ctc_an_entry_corner " id="ht-ctc-chat"  
 				style="display: none;  position: fixed; bottom: 15px; right: 15px;"   >
 												<div class="ht_ctc_style ht_ctc_chat_style">
@@ -2891,7 +2581,8 @@ function googleTranslateElementInit() {
         </svg></div>
 								</div>
 							</div>
-							<span class="ht_ctc_chat_data" data-settings="{&quot;number&quot;:&quot;919920669561&quot;,&quot;pre_filled&quot;:&quot;Hello SD International!\r\nName:\r\nLike to know more information about - &#039;Home&#039; - https:\/\/sdinternational.com\/&quot;,&quot;dis_m&quot;:&quot;show&quot;,&quot;dis_d&quot;:&quot;show&quot;,&quot;css&quot;:&quot;cursor: pointer; z-index: 99999999;&quot;,&quot;pos_d&quot;:&quot;position: fixed; bottom: 15px; right: 15px;&quot;,&quot;pos_m&quot;:&quot;position: fixed; bottom: 15px; right: 15px;&quot;,&quot;side_d&quot;:&quot;right&quot;,&quot;side_m&quot;:&quot;right&quot;,&quot;schedule&quot;:&quot;no&quot;,&quot;se&quot;:150,&quot;ani&quot;:&quot;no-animation&quot;,&quot;page_id&quot;:136,&quot;url_target_d&quot;:&quot;_blank&quot;,&quot;ga&quot;:&quot;yes&quot;,&quot;gtm&quot;:&quot;1&quot;,&quot;fb&quot;:&quot;yes&quot;,&quot;webhook_format&quot;:&quot;json&quot;,&quot;g_init&quot;:&quot;default&quot;,&quot;g_an_event_name&quot;:&quot;chat: {number}&quot;,&quot;gtm_event_name&quot;:&quot;Click to Chat&quot;,&quot;pixel_event_name&quot;:&quot;Click to Chat by HoliThemes&quot;}" data-rest="fe85ff23d4"></span>
+							<span class="ht_ctc_chat_data" data-settings="{&quot;number&quot;:&quot;{{ $cmsWhatsappClean }}&quot;,&quot;pre_filled&quot;:&quot;Hello SD International!\r\nName:\r\nLike to know more information about - &#039;Home&#039; - https:\/\/sdinternational.com\/&quot;,&quot;dis_m&quot;:&quot;show&quot;,&quot;dis_d&quot;:&quot;show&quot;,&quot;css&quot;:&quot;cursor: pointer; z-index: 99999999;&quot;,&quot;pos_d&quot;:&quot;position: fixed; bottom: 15px; right: 15px;&quot;,&quot;pos_m&quot;:&quot;position: fixed; bottom: 15px; right: 15px;&quot;,&quot;side_d&quot;:&quot;right&quot;,&quot;side_m&quot;:&quot;right&quot;,&quot;schedule&quot;:&quot;no&quot;,&quot;se&quot;:150,&quot;ani&quot;:&quot;no-animation&quot;,&quot;page_id&quot;:136,&quot;url_target_d&quot;:&quot;_blank&quot;,&quot;ga&quot;:&quot;yes&quot;,&quot;gtm&quot;:&quot;1&quot;,&quot;fb&quot;:&quot;yes&quot;,&quot;webhook_format&quot;:&quot;json&quot;,&quot;g_init&quot;:&quot;default&quot;,&quot;g_an_event_name&quot;:&quot;chat: {number}&quot;,&quot;gtm_event_name&quot;:&quot;Click to Chat&quot;,&quot;pixel_event_name&quot;:&quot;Click to Chat by HoliThemes&quot;}" data-rest="fe85ff23d4"></span>
+@endif
 						
 
 <div id="elementor-popup-modal-11717" role="dialog" aria-modal="true">
@@ -2987,7 +2678,7 @@ var astra = {"break_point":"921","isRtl":"","edit_post_url":"https:\/\/sdinterna
 </script>
 <script src="/js/live/style.min.js" id="astra-theme-js-js"></script>
 <script id="ht_ctc_app_js-js-extra">
-var ht_ctc_chat_var = {"number":"919920669561","pre_filled":"Hello SD International!\r\nName:\r\nLike to know more information about - 'Home' - https:\/\/sdinternational.com\/","dis_m":"show","dis_d":"show","css":"cursor: pointer; z-index: 99999999;","pos_d":"position: fixed; bottom: 15px; right: 15px;","pos_m":"position: fixed; bottom: 15px; right: 15px;","side_d":"right","side_m":"right","schedule":"no","se":"150","ani":"no-animation","page_id":"136","url_target_d":"_blank","ga":"yes","gtm":"1","fb":"yes","webhook_format":"json","g_init":"default","g_an_event_name":"chat: {number}","gtm_event_name":"Click to Chat","pixel_event_name":"Click to Chat by HoliThemes"};
+var ht_ctc_chat_var = {"number":"{{ $cmsWhatsappClean ?? '919920669561' }}","pre_filled":"Hello SD International!\r\nName:\r\nLike to know more information about - 'Home' - https:\/\/sdinternational.com\/","dis_m":"show","dis_d":"show","css":"cursor: pointer; z-index: 99999999;","pos_d":"position: fixed; bottom: 15px; right: 15px;","pos_m":"position: fixed; bottom: 15px; right: 15px;","side_d":"right","side_m":"right","schedule":"no","se":"150","ani":"no-animation","page_id":"136","url_target_d":"_blank","ga":"yes","gtm":"1","fb":"yes","webhook_format":"json","g_init":"default","g_an_event_name":"chat: {number}","gtm_event_name":"Click to Chat","pixel_event_name":"Click to Chat by HoliThemes"};
 var ht_ctc_variables = {"g_an_event_name":"chat: {number}","gtm_event_name":"Click to Chat","pixel_event_type":"trackCustom","pixel_event_name":"Click to Chat by HoliThemes","g_an_params_v4":[{"key":"event_category","value":"Click to Chat for WhatsApp"},{"key":"event_label","value":"{title}, {url}"}],"g_an_params":["g_an_param_1","g_an_param_2"],"g_an_param_1":{"key":"event_category","value":"Click to Chat for WhatsApp"},"g_an_param_2":{"key":"event_label","value":"{title}, {url}"},"pixel_params_v4":[{"key":"Category","value":"Click to Chat for WhatsApp"},{"key":"ID","value":"{number}"},{"key":"Title","value":"{title}"},{"key":"URL","value":"{url}"}],"pixel_params":["pixel_param_1","pixel_param_2","pixel_param_3","pixel_param_4"],"pixel_param_1":{"key":"Category","value":"Click to Chat for WhatsApp"},"pixel_param_2":{"key":"ID","value":"{number}"},"pixel_param_3":{"key":"Title","value":"{title}"},"pixel_param_4":{"key":"URL","value":"{url}"},"gtm_params_v4":[{"key":"type","value":"chat"},{"key":"number","value":"{number}"},{"key":"title","value":"{title}"},{"key":"url","value":"{url}"},{"key":"ref","value":"dataLayer push"}],"gtm_params":["gtm_param_1","gtm_param_2","gtm_param_3","gtm_param_4","gtm_param_5"],"gtm_param_1":{"key":"type","value":"chat"},"gtm_param_2":{"key":"number","value":"{number}"},"gtm_param_3":{"key":"title","value":"{title}"},"gtm_param_4":{"key":"url","value":"{url}"},"gtm_param_5":{"key":"ref","value":"dataLayer push"}};
 </script>
 <script src="/js/live/app.js" id="ht_ctc_app_js-js" defer data-wp-strategy="defer"></script>
@@ -3366,6 +3057,7 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 </script>
 
+{!! setting('custom_footer_scripts', '') !!}
 @stack("scripts")
 </body>
 </html>

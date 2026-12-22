@@ -1003,103 +1003,30 @@
             @endif
 
             <!-- 4. Industries We Serve (Elementor Inner Sections 1986e67 & a33570f) -->
+            @if(setting('show_industries_we_serve', '1') === '1')
+            @php
+                $catIndustries = (isset($industries) && $industries->isNotEmpty())
+                    ? $industries->take(10)
+                    : collect();
+            @endphp
             <div class="industries-section">
                 <div class="elementor-element elementor-element-4ca5794 elementor-widget elementor-widget-heading">
                     <h4 class="elementor-heading-title elementor-size-default category-section-heading">Industries We Serve</h4>
                 </div>
                 <div class="industries-grid-5">
-                    <!-- 1. Plastic & Polymers -->
+                    @foreach($catIndustries as $ind)
                     <div class="industry-card-item">
-                        <a href="{{ url('/applications/plastic-polymers/') }}">
+                        <a href="{{ url(rtrim($ind->url, '/') . '/') }}">
                             <div class="industry-image-wrap">
-                                <img src="{{ asset('uploads/2020/07/plastic_polymer.jpg') }}" alt="Plastic & Polymers" onerror="this.onerror=null; this.src='https://sdinternational.com/wp-content/uploads/2020/07/plastic_polymer.jpg';">
+                                <img src="{{ asset(ltrim($ind->image_url, '/')) }}" alt="{{ $ind->name }}" onerror="this.onerror=null; this.src='{{ asset('uploads/woocommerce-placeholder-120x120.png') }}';">
                             </div>
-                            <h5 class="industry-title">Plastic &amp; Polymers</h5>
+                            <h5 class="industry-title">{{ $ind->name }}</h5>
                         </a>
                     </div>
-                    <!-- 2. Textiles -->
-                    <div class="industry-card-item">
-                        <a href="{{ url('/applications/textiles/') }}">
-                            <div class="industry-image-wrap">
-                                <img src="{{ asset('uploads/2020/07/textiles.jpg') }}" alt="Textiles" onerror="this.onerror=null; this.src='https://sdinternational.com/wp-content/uploads/2020/07/textiles.jpg';">
-                            </div>
-                            <h5 class="industry-title">Textiles</h5>
-                        </a>
-                    </div>
-                    <!-- 3. Leather -->
-                    <div class="industry-card-item">
-                        <a href="{{ url('/applications/leather/') }}">
-                            <div class="industry-image-wrap">
-                                <img src="{{ asset('uploads/2020/07/lather.jpg') }}" alt="Leather" onerror="this.onerror=null; this.src='https://sdinternational.com/wp-content/uploads/2020/07/lather.jpg';">
-                            </div>
-                            <h5 class="industry-title">Leather</h5>
-                        </a>
-                    </div>
-                    <!-- 4. Petroleum & Lubricants -->
-                    <div class="industry-card-item">
-                        <a href="{{ url('/applications/petroleum-lubricants/') }}">
-                            <div class="industry-image-wrap">
-                                <img src="{{ asset('uploads/2020/07/petroleum_and_lubricant.jpg') }}" alt="Petroleum & Lubricants" onerror="this.onerror=null; this.src='https://sdinternational.com/wp-content/uploads/2020/07/petroleum_and_lubricant.jpg';">
-                            </div>
-                            <h5 class="industry-title">Petroleum &amp; Lubricants</h5>
-                        </a>
-                    </div>
-                    <!-- 5. Paper & Pulp -->
-                    <div class="industry-card-item">
-                        <a href="{{ url('/applications/paper-pulp/') }}">
-                            <div class="industry-image-wrap">
-                                <img src="{{ asset('uploads/2020/07/paper_and_pulp.jpg') }}" alt="Paper & Pulp" onerror="this.onerror=null; this.src='https://sdinternational.com/wp-content/uploads/2020/07/paper_and_pulp.jpg';">
-                            </div>
-                            <h5 class="industry-title">Paper &amp; Pulp</h5>
-                        </a>
-                    </div>
-                    <!-- 6. Printing Inks -->
-                    <div class="industry-card-item">
-                        <a href="{{ url('/applications/printing-inks/') }}">
-                            <div class="industry-image-wrap">
-                                <img src="{{ asset('uploads/2020/07/ink_industry.jpg') }}" alt="Printing Inks" onerror="this.onerror=null; this.src='https://sdinternational.com/wp-content/uploads/2020/07/ink_industry.jpg';">
-                            </div>
-                            <h5 class="industry-title">Printing Inks</h5>
-                        </a>
-                    </div>
-                    <!-- 7. Food Drug & Cosmetics -->
-                    <div class="industry-card-item">
-                        <a href="{{ url('/applications/food-drug-cosmetics/') }}">
-                            <div class="industry-image-wrap">
-                                <img src="{{ asset('uploads/2020/07/food_drug_app-1.jpg') }}" alt="Food Drug & Cosmetics" onerror="this.onerror=null; this.src='https://sdinternational.com/wp-content/uploads/2020/07/food_drug_app-1.jpg';">
-                            </div>
-                            <h5 class="industry-title">Food Drug &amp; Cosmetics</h5>
-                        </a>
-                    </div>
-                    <!-- 8. Coatings -->
-                    <div class="industry-card-item">
-                        <a href="{{ url('/applications/coating/') }}">
-                            <div class="industry-image-wrap">
-                                <img src="{{ asset('uploads/2020/07/coating_dyes.jpg') }}" alt="Coatings" onerror="this.onerror=null; this.src='https://sdinternational.com/wp-content/uploads/2020/07/coating_dyes.jpg';">
-                            </div>
-                            <h5 class="industry-title">Coatings</h5>
-                        </a>
-                    </div>
-                    <!-- 9. Wood Stains -->
-                    <div class="industry-card-item">
-                        <a href="{{ url('/applications/wood-stains/') }}">
-                            <div class="industry-image-wrap">
-                                <img src="{{ asset('uploads/2020/07/wood_stain_treatment.jpg') }}" alt="Wood Stains" onerror="this.onerror=null; this.src='https://sdinternational.com/wp-content/uploads/2020/07/wood_stain_treatment.jpg';">
-                            </div>
-                            <h5 class="industry-title">Wood Stains</h5>
-                        </a>
-                    </div>
-                    <!-- 10. Smoke Dyes -->
-                    <div class="industry-card-item">
-                        <a href="{{ url('/applications/smoke-dyes/') }}">
-                            <div class="industry-image-wrap">
-                                <img src="{{ asset('uploads/2020/07/smoke-dyes.jpg') }}" alt="Smoke Dyes" onerror="this.onerror=null; this.src='https://sdinternational.com/wp-content/uploads/2020/07/smoke-dyes.jpg';">
-                            </div>
-                            <h5 class="industry-title">Smoke Dyes</h5>
-                        </a>
-                    </div>
+                    @endforeach
                 </div>
             </div>
+            @endif
         </div>
     </section>
 

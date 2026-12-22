@@ -18,7 +18,6 @@
 
     <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 25px;">
         <div>
-            <!-- Page Content Card -->
             <div class="card">
                 <div class="card-header">Page Details</div>
                 <div class="card-body">
@@ -33,44 +32,47 @@
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label">HTML / Page Content</label>
-                        <textarea name="content" rows="18" class="form-textarea" placeholder="Enter page content or HTML markup..." style="font-family: monospace; font-size: 13.5px;">{{ old('content') }}</textarea>
+                        <label class="form-label">Page Content</label>
+                        @include('admin.partials.rich-editor', ['id' => 'page_content', 'name' => 'content', 'value' => old('content'), 'rows' => 16])
                     </div>
                 </div>
             </div>
 
-            <!-- SEO Card -->
             <div class="card">
                 <div class="card-header">Search Engine Optimization (SEO)</div>
                 <div class="card-body">
                     <div class="form-group" style="margin-bottom: 16px;">
                         <label class="form-label">Meta Title</label>
-                        <input type="text" name="meta_title" value="{{ old('meta_title') }}" class="form-input" placeholder="Title for Google search results">
+                        <input type="text" name="meta_title" value="{{ old('meta_title') }}" class="form-input">
                     </div>
-
                     <div class="form-group" style="margin-bottom: 16px;">
                         <label class="form-label">Meta Description</label>
-                        <textarea name="meta_description" rows="3" class="form-textarea" placeholder="Brief summary for Google search snippet (150-160 characters)">{{ old('meta_description') }}</textarea>
+                        <textarea name="meta_description" rows="3" class="form-textarea">{{ old('meta_description') }}</textarea>
                     </div>
-
                     <div class="form-group" style="margin-bottom: 16px;">
                         <label class="form-label">Focus Keyword</label>
-                        <input type="text" name="focus_keyword" value="{{ old('focus_keyword') }}" class="form-input" placeholder="Primary keyword target">
+                        <input type="text" name="focus_keyword" value="{{ old('focus_keyword') }}" class="form-input">
                     </div>
-
                     <div class="form-group">
                         <label class="form-label">Canonical URL</label>
-                        <input type="text" name="canonical_url" value="{{ old('canonical_url') }}" class="form-input" placeholder="https://sdinternational.com/...">
+                        <input type="text" name="canonical_url" value="{{ old('canonical_url') }}" class="form-input">
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Sidebar Actions -->
         <div>
             <div class="card">
                 <div class="card-header">Publishing</div>
                 <div class="card-body">
+                    <div class="form-group" style="margin-bottom: 14px;">
+                        <label class="form-label">Status</label>
+                        <select name="status" class="form-select">
+                            <option value="publish" selected>Published</option>
+                            <option value="draft">Draft (Hidden)</option>
+                        </select>
+                    </div>
+                    <input type="hidden" name="use_db_content" value="1">
                     <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 12px;">Publish Page</button>
                     <a href="{{ route('admin.pages.index') }}" class="btn btn-outline" style="width: 100%; justify-content: center; margin-top: 10px;">Cancel</a>
                 </div>
@@ -79,4 +81,3 @@
     </div>
 </form>
 @endsection
-

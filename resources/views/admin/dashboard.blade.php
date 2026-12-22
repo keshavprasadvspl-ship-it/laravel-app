@@ -65,9 +65,12 @@
     <div class="quick-actions">
         <a href="{{ route('admin.deploy.index') }}" class="btn" style="background: #64141f; color: #ffffff; border: 1px solid #64141f; font-weight: 600;">🚀 Git Deployment</a>
         <a href="{{ route('admin.products.create') }}" class="btn btn-primary">+ Add Product</a>
+        <a href="{{ route('admin.posts.create') }}" class="btn btn-outline">+ Write Blog</a>
         <a href="{{ route('admin.pages.create') }}" class="btn btn-outline">+ Add CMS Page</a>
-        <a href="{{ route('admin.inquiries.index') }}" class="btn btn-outline">View Inquiries @if($stats['new_inquiries'] > 0)<span class="badge badge-danger" style="margin-left: 4px;">{{ $stats['new_inquiries'] }} NEW</span>@endif</a>
-        <a href="{{ route('admin.settings.index') }}" class="btn btn-outline">⚙️ Site Settings</a>
+        <a href="{{ route('admin.homepage.index') }}" class="btn btn-outline">🏠 Homepage &amp; Slider</a>
+        <a href="{{ route('admin.menus.index') }}" class="btn btn-outline">🧭 Menus &amp; Footer</a>
+        <a href="{{ route('admin.media.index') }}" class="btn btn-outline">🖼️ Media</a>
+        <a href="{{ route('admin.settings.index') }}" class="btn btn-outline">⚙️ Site &amp; Layout</a>
     </div>
 </div>
 

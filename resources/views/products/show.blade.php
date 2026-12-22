@@ -680,23 +680,29 @@
     if (!str_starts_with($prodImage, 'http')) {
         $prodImage = asset($prodImage);
     }
-    $industriesList = [
-        ['title' => 'Plastic & Polymers', 'url' => '/applications/plastic-polymers', 'img' => 'uploads/2020/07/plastic_polymer.jpg'],
-        ['title' => 'Textiles', 'url' => '/applications/textiles', 'img' => 'uploads/2020/07/textiles.jpg'],
-        ['title' => 'Leather', 'url' => '/applications/leather', 'img' => 'uploads/2020/07/lather.jpg'],
-        ['title' => 'Petroleum & Lubricants', 'url' => '/applications/petroleum-lubricants', 'img' => 'uploads/2020/07/petroleum_and_lubricant.jpg'],
-        ['title' => 'Paper & Pulp', 'url' => '/applications/paper-pulp', 'img' => 'uploads/2020/07/paper_and_pulp.jpg'],
-        ['title' => 'Printing Inks', 'url' => '/applications/printing-inks', 'img' => 'uploads/2020/07/ink_industry.jpg'],
-        ['title' => 'Food Drug & Cosmetics', 'url' => '/applications/food-drug-cosmetics', 'img' => 'uploads/2020/07/food_drug_app-1.jpg'],
-        ['title' => 'Coatings', 'url' => '/applications/coating', 'img' => 'uploads/2020/07/coating_dyes.jpg'],
-        ['title' => 'Wood Stains', 'url' => '/applications/wood-stains', 'img' => 'uploads/2020/07/wood_stain_treatment.jpg'],
-        ['title' => 'Smoke Dyes', 'url' => '/applications/smoke-dyes', 'img' => 'uploads/2020/07/smoke-dyes.jpg'],
-        ['title' => 'Pigment Intermediates', 'url' => '/applications/pigment-intermediates', 'img' => 'uploads/applications/pigmanets_intermediates_app.jpg'],
-        ['title' => 'Wax', 'url' => '/applications/wax', 'img' => 'uploads/applications/wax.jpg'],
-        ['title' => 'Rubber', 'url' => '/applications/rubber', 'img' => 'uploads/applications/rubberq.jpg'],
-        ['title' => 'Glass', 'url' => '/applications/glass', 'img' => 'uploads/applications/glass.jpg'],
-        ['title' => 'Intermediates', 'url' => '/applications/intermediates', 'img' => 'uploads/applications/interm.jpg'],
-    ];
+    $industriesList = (isset($industries) && $industries->isNotEmpty())
+        ? $industries->map(fn($i) => ['title' => $i->name, 'url' => $i->url, 'img' => $i->image_url])->toArray()
+        : [
+            ['title' => 'Plastic & Polymers', 'url' => '/applications/plastic-polymers', 'img' => 'uploads/2020/07/plastic_polymer.jpg'],
+            ['title' => 'Textiles', 'url' => '/applications/textiles', 'img' => 'uploads/2020/07/textiles.jpg'],
+            ['title' => 'Leather', 'url' => '/applications/leather', 'img' => 'uploads/2020/07/lather.jpg'],
+            ['title' => 'Petroleum & Lubricants', 'url' => '/applications/petroleum-lubricants', 'img' => 'uploads/2020/07/petroleum_and_lubricant.jpg'],
+            ['title' => 'Paper & Pulp', 'url' => '/applications/paper-pulp', 'img' => 'uploads/2020/07/paper_and_pulp.jpg'],
+            ['title' => 'Printing Inks', 'url' => '/applications/printing-inks', 'img' => 'uploads/2020/07/ink_industry.jpg'],
+            ['title' => 'Food Drug & Cosmetics', 'url' => '/applications/food-drug-cosmetics', 'img' => 'uploads/2020/07/food_drug_app-1.jpg'],
+            ['title' => 'Coatings', 'url' => '/applications/coating', 'img' => 'uploads/2020/07/coating_dyes.jpg'],
+            ['title' => 'Wood Stains', 'url' => '/applications/wood-stains', 'img' => 'uploads/2020/07/wood_stain_treatment.jpg'],
+            ['title' => 'Smoke Dyes', 'url' => '/applications/smoke-dyes', 'img' => 'uploads/2020/07/smoke-dyes.jpg'],
+            ['title' => 'Pigment Intermediates', 'url' => '/applications/pigment-intermediates', 'img' => 'uploads/applications/pigmanets_intermediates_app.jpg'],
+            ['title' => 'Wax', 'url' => '/applications/wax', 'img' => 'uploads/applications/wax.jpg'],
+            ['title' => 'Rubber', 'url' => '/applications/rubber', 'img' => 'uploads/applications/rubberq.jpg'],
+            ['title' => 'Glass', 'url' => '/applications/glass', 'img' => 'uploads/applications/glass.jpg'],
+            ['title' => 'Intermediates', 'url' => '/applications/intermediates', 'img' => 'uploads/applications/interm.jpg'],
+        ];
+    $showToc = setting('show_product_toc', '1') === '1' && ($product->show_toc ?? true);
+    $showRelated = setting('show_related_products', '1') === '1' && ($product->show_related ?? true);
+    $showIndustries = setting('show_industries_we_serve', '1') === '1' && ($product->show_industries ?? true);
+    $showSidebar = setting('show_category_sidebar', '1') === '1';
 @endphp
 
 <div class="elementor elementor-2712 elementor-location-single product">
@@ -802,6 +808,7 @@
                                                         </div>
 
                                                         <!-- Table of Contents -->
+                                                        @if($showToc)
                                                         <div class="elementor-element elementor-element-2acfc1c elementor-widget elementor-widget-pp-table-of-contents">
                                                             <div class="elementor-widget-container">
                                                                 <div class="pp-toc">
@@ -812,17 +819,22 @@
                                                                                 <li class="pp-toc__list-item"><a href="#{{ $item['id'] }}">{{ $item['label'] }}</a></li>
                                                                             @endforeach
                                                                         @endif
+                                                                        @if($showRelated)
                                                                         <li class="pp-toc__list-item"><a href="#related-products">Browse Related Products offered by SD International</a></li>
                                                                         @foreach($relatedProducts as $rel)
                                                                             <li class="pp-toc__list-item"><a href="#related-prod-{{ $loop->index }}">{{ $rel->title }}</a></li>
                                                                         @endforeach
+                                                                        @endif
+                                                                        @if($showIndustries)
                                                                         <li class="pp-toc__list-item"><a href="#industries-we-serve">Industries We Serve</a></li>
+                                                                        @endif
                                                                         <li class="pp-toc__list-item"><a href="#why-sd-international">Why SD International</a></li>
                                                                         <li class="pp-toc__list-item"><a href="#market-area-sd">Market Area of SD International</a></li>
                                                                     </ul>
                                                                 </div>
                                                             </div>
                                                         </div>
+                                                        @endif
                                                     </div>
                                                 </div>
                                             </div>
@@ -841,6 +853,7 @@
                     </div>
 
                     <!-- Right Column (33% Width): PRODUCTS RANGE Sidebar -->
+                    @if($showSidebar)
                     <div class="elementor-column elementor-col-33 elementor-top-column elementor-element elementor-element-26cd99a">
                         <div class="elementor-column-wrap elementor-element-populated">
                             <div class="elementor-widget-wrap">
@@ -859,17 +872,20 @@
                             </div>
                         </div>
                     </div>
+                    @endif
                 </div>
             </div>
         </section>
 
         <!-- SECTION 2: Browse Related Products & Industries We Serve (Elementor 4cf059b) -->
+        @if($showRelated || $showIndustries)
         <section class="elementor-section elementor-top-section elementor-element elementor-element-4cf059b elementor-section-full_width elementor-section-stretched elementor-section-height-default" data-id="4cf059b">
             <div class="elementor-container elementor-column-gap-default">
                 <div class="elementor-row">
                     <div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-513f4f2">
                         <div class="elementor-column-wrap elementor-element-populated">
                             <div class="elementor-widget-wrap">
+                                @if($showRelated)
                                 <!-- Browse Related Products Heading -->
                                 <div class="elementor-element elementor-element-7961484 elementor-widget elementor-widget-heading">
                                     <div class="elementor-widget-container">
@@ -879,10 +895,11 @@
                                     </div>
                                 </div>
 
-                                <!-- 12 Related Products in 6-Column Grid -->
+                                <!-- Related Products Grid -->
+                                @php $gridCols = (int) setting('products_grid_columns', 6); @endphp
                                 <div class="elementor-element elementor-element-f9a736d elementor-widget elementor-widget-pp-woo-products">
                                     <div class="elementor-widget-container">
-                                        <ul class="related-products-grid-6">
+                                        <ul class="related-products-grid-6" @if($gridCols !== 6) style="grid-template-columns: repeat({{ $gridCols }}, 1fr) !important;" @endif>
                                             @foreach($relatedProducts as $rel)
                                                 @php
                                                     $relImg = $rel->image_url ?: 'uploads/woocommerce-placeholder-120x120.png';
@@ -904,7 +921,9 @@
                                         </ul>
                                     </div>
                                 </div>
+                                @endif
 
+                                @if($showIndustries)
                                 <!-- Industries We Serve Heading -->
                                 <div class="elementor-element elementor-element-e2186c9 elementor-widget elementor-widget-heading">
                                     <div class="elementor-widget-container">
@@ -914,23 +933,25 @@
                                     </div>
                                 </div>
 
-                                <!-- Industries We Serve Grid (15 Items) -->
+                                <!-- Industries We Serve Grid -->
                                 <div class="industries-grid-5">
                                     @foreach($industriesList as $ind)
-                                        <a href="{{ $ind['url'] }}/" class="industry-card-item">
-                                            <img src="{{ asset($ind['img']) }}"
+                                        <a href="{{ rtrim($ind['url'], '/') }}/" class="industry-card-item">
+                                            <img src="{{ asset(ltrim($ind['img'], '/')) }}"
                                                  alt="{{ $ind['title'] }}"
                                                  onerror="this.onerror=null; this.src='{{ asset('uploads/woocommerce-placeholder-120x120.png') }}';">
                                             <h5>{{ $ind['title'] }}</h5>
                                         </a>
                                     @endforeach
                                 </div>
+                                @endif
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
+        @endif
 
         <!-- SECTION 3: Why SD International & Market Area (Elementor 4136403) -->
         <section class="elementor-section elementor-top-section elementor-element elementor-element-4136403 elementor-section-full_width elementor-section-height-default" data-id="4136403">

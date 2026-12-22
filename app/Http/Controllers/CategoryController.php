@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Models\Industry;
 use App\Models\Product;
 use App\Services\CountryCategoryHelper;
 use App\Services\SeoHelper;
@@ -12,7 +13,11 @@ class CategoryController extends Controller
 {
     public function show(string $slug)
     {
-        $category = Category::where('slug', $slug)->firstOrFail();
+        $category = Category::where('slug', $slug)
+            ->where(function ($q) {
+                $q->where('is_active', true)->orWhereNull('is_active');
+            })
+            ->firstOrFail();
 
         // Get direct child categories with product count
         $childCategories = Category::where('parent_id', $category->wp_term_id ?: $category->id)
@@ -188,8 +193,9 @@ class CategoryController extends Controller
 
         $breadcrumbSchema = SeoHelper::breadcrumbSchema($breadcrumbs);
         $allCategories = Category::getSidebarCategories();
+        $industries = Industry::where('is_active', true)->orderBy('sort_order')->orderBy('id')->get();
 
-        return view('categories.show', compact('category', 'childCategories', 'products', 'seo', 'breadcrumbs', 'breadcrumbSchema', 'allCategories'));
+        return view('categories.show', compact('category', 'childCategories', 'products', 'seo', 'breadcrumbs', 'breadcrumbSchema', 'allCategories', 'industries'));
     }
 
     /**

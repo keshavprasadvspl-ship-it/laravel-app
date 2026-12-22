@@ -11,7 +11,10 @@ class BlogController extends Controller
 {
     public function index()
     {
-        $posts = Post::orderBy('created_at', 'desc')->paginate(10);
+        $perPage = max(3, min(50, (int) setting('blogs_per_page', 10)));
+        $posts = Post::where(function ($q) {
+            $q->where('status', 'publish')->orWhereNull('status');
+        })->orderBy('created_at', 'desc')->paginate($perPage);
 
         $canonical = $posts->currentPage() > 1 
             ? url('/blogs/page/' . $posts->currentPage() . '/') 
@@ -42,7 +45,10 @@ class BlogController extends Controller
     public function show(string $slug, ?Request $request = null)
     {
         $request = $request ?: request();
-        $post = Post::where('slug', $slug)->first();
+        $post = Post::where('slug', $slug)
+            ->where(function ($q) {
+                $q->where('status', 'publish')->orWhereNull('status');
+            })->first();
 
         if (!$post) {
             // Check redirects for blogs/{slug}

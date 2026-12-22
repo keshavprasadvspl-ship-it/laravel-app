@@ -437,10 +437,18 @@
                                                             </div>
 
                                                             <div class="elementor-element elementor-element-d079d28 elementor-widget elementor-widget-heading" data-id="d079d28" data-element_type="widget" data-settings='{"ekit_we_effect_on":"none"}' data-widget_type="heading.default">
+@php
+    $cAddress = setting('corporate_address', '701, Ashok heights, Off Old Nagardas Road, Near Saraswati Towers, Gundavali Hill, Andheri East, Mumbai, Maharashtra, India. Pincode: 400069');
+    $cPhone = setting('phone', '+91 99206 69561');
+    $cPhoneAlt = setting('phone_alt', '+91 98204 54441');
+    $cLandline = setting('landline', '022 2683 6000 / 7000');
+    $cEmail = setting('email', 'info@sdinternational.com');
+    $cWhatsapp = preg_replace('/[^0-9]/', '', (string) setting('whatsapp', '919920669561')) ?: '919920669561';
+@endphp
                                                                 <div class="elementor-widget-container">
                                                                     <span class="elementor-heading-title elementor-size-default">
                                                                         <b>Corporate Address</b><br/>
-                                                                        701, Ashok heights, Off Old Nagardas Road, Near Saraswati Towers, Gundavali Hill, Andheri East, Mumbai, Maharashtra, India. Pincode: 400069
+                                                                        {{ $cAddress }}
                                                                     </span>
                                                                 </div>
                                                             </div>
@@ -468,27 +476,27 @@
                                                                                         <div class="elementor-widget-container">
                                                                                             <ul class="elementor-icon-list-items elementor-inline-items">
                                                                                                 <li class="elementor-icon-list-item elementor-inline-item">
-                                                                                                    <a href="tel:+9198204%2054441%20" target="_blank">
+                                                                                                    <a href="tel:{{ preg_replace('/\s+/', '', $cPhone) }}" target="_blank">
                                                                                                         <span class="elementor-icon-list-icon">
                                                                                                             <i aria-hidden="true" class="fas fa-phone-square-alt"></i>
                                                                                                         </span>
-                                                                                                        <span class="elementor-icon-list-text">+91 99206 69561</span>
+                                                                                                        <span class="elementor-icon-list-text">{{ $cPhone }}</span>
                                                                                                     </a>
                                                                                                 </li>
                                                                                                 <li class="elementor-icon-list-item elementor-inline-item">
-                                                                                                    <a href="mailto:info@sdinternational.com" target="_blank">
+                                                                                                    <a href="mailto:{{ $cEmail }}" target="_blank">
                                                                                                         <span class="elementor-icon-list-icon">
                                                                                                             <i aria-hidden="true" class="far fa-envelope"></i>
                                                                                                         </span>
-                                                                                                        <span class="elementor-icon-list-text">info@sdinternational.com</span>
+                                                                                                        <span class="elementor-icon-list-text">{{ $cEmail }}</span>
                                                                                                     </a>
                                                                                                 </li>
                                                                                                 <li class="elementor-icon-list-item elementor-inline-item">
-                                                                                                    <a href="tel:+9198204%2054441%20" target="_blank">
+                                                                                                    <a href="tel:{{ preg_replace('/\s+/', '', $cPhoneAlt) }}" target="_blank">
                                                                                                         <span class="elementor-icon-list-icon">
                                                                                                             <i aria-hidden="true" class="fas fa-phone-square-alt"></i>
                                                                                                         </span>
-                                                                                                        <span class="elementor-icon-list-text">+91 98204 54441 </span>
+                                                                                                        <span class="elementor-icon-list-text">{{ $cPhoneAlt }}</span>
                                                                                                     </a>
                                                                                                 </li>
                                                                                             </ul>
@@ -500,11 +508,11 @@
                                                                                         <div class="elementor-widget-container">
                                                                                             <ul class="elementor-icon-list-items elementor-inline-items">
                                                                                                 <li class="elementor-icon-list-item elementor-inline-item">
-                                                                                                    <a href="https://wa.link/owdi77" rel="nofollow noopener" target="_blank">
+                                                                                                    <a href="https://wa.me/{{ $cWhatsapp }}" rel="nofollow noopener" target="_blank">
                                                                                                         <span class="elementor-icon-list-icon">
                                                                                                             <i aria-hidden="true" class="fab fa-whatsapp"></i>
                                                                                                         </span>
-                                                                                                        <span class="elementor-icon-list-text">+91 99206 69561</span>
+                                                                                                        <span class="elementor-icon-list-text">{{ $cPhone }}</span>
                                                                                                     </a>
                                                                                                 </li>
                                                                                                 <li class="elementor-icon-list-item elementor-inline-item">
