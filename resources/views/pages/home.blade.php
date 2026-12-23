@@ -82,6 +82,16 @@
         font-weight: 600 !important;
         line-height: 1.3 !important;
     }
+    @media (min-width: 768px) {
+        .elementor-element-425a92a3 .elementor-element-4ab342ca {
+            align-self: center !important;
+        }
+        .elementor-element-425a92a3 .elementor-element-7d601044,
+        .elementor-element-425a92a3 .elementor-element-44f13a04,
+        .elementor-element-425a92a3 .elementor-element-6f06cb8f {
+            align-self: flex-start !important;
+        }
+    }
     @media (max-width: 767px) {
         .elementor-element-425a92a3 .pp-dual-heading {
             text-align: center !important;
