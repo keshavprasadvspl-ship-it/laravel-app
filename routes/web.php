@@ -125,11 +125,15 @@ Route::get('/system/run-migrate', function () {
 | Public Website Routes
 |--------------------------------------------------------------------------
 */
-// Media / Uploads Fallback (redirect missing assets to live CDN)
+// Media / Uploads Fallback (serve local file or redirect to legacy WP only when on staging host)
 Route::get('/uploads/{path}', function ($path) {
     $localPath = public_path('uploads/' . $path);
     if (file_exists($localPath)) {
         return response()->file($localPath);
+    }
+    $host = strtolower(request()->getHost());
+    if (str_contains($host, 'sdinternational.com')) {
+        abort(404);
     }
     return redirect('https://sdinternational.com/wp-content/uploads/' . $path, 302);
 })->where('path', '.*');
@@ -138,6 +142,10 @@ Route::get('/wp-content/uploads/{path}', function ($path) {
     $localPath = public_path('uploads/' . $path);
     if (file_exists($localPath)) {
         return response()->file($localPath);
+    }
+    $host = strtolower(request()->getHost());
+    if (str_contains($host, 'sdinternational.com')) {
+        abort(404);
     }
     return redirect('https://sdinternational.com/wp-content/uploads/' . $path, 302);
 })->where('path', '.*');

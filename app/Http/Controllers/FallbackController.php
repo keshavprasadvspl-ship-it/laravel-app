@@ -40,6 +40,9 @@ class FallbackController extends Controller
             if (file_exists($localPath)) {
                 return response()->file($localPath);
             }
+            if (str_contains(strtolower($request->getHost()), 'sdinternational.com')) {
+                abort(404);
+            }
             return redirect('https://sdinternational.com/wp-content/uploads/' . $imgPath, 302);
         }
 
