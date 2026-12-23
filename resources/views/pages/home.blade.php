@@ -11,6 +11,82 @@
         margin-top: 0 !important;
         padding-top: 0 !important;
     }
+    /* Section 5: Facts Counters layout & inline number + suffix alignment */
+    .elementor-element-425a92a3 .pp-dual-heading {
+        text-align: right;
+        margin: 0;
+    }
+    .elementor-element-425a92a3 .pp-dual-heading .pp-first-text {
+        color: #000000;
+        font-size: 22px;
+        font-weight: 400;
+    }
+    .elementor-element-425a92a3 .pp-dual-heading .pp-second-text {
+        color: #820024;
+        font-size: 22px;
+        font-weight: 700;
+    }
+    .elementor-element-425a92a3 .pp-counter-container {
+        text-align: center !important;
+    }
+    .elementor-element-425a92a3 .pp-counter {
+        display: block !important;
+        width: 100% !important;
+    }
+    .elementor-element-425a92a3 .pp-counter-icon-wrap {
+        display: block !important;
+        margin-bottom: 14px !important;
+    }
+    .elementor-element-425a92a3 .pp-counter-icon-img {
+        display: inline-block !important;
+        line-height: 0 !important;
+    }
+    .elementor-element-425a92a3 .pp-counter-icon img {
+        width: 80px !important;
+        height: 80px !important;
+        max-width: 80px !important;
+        object-fit: contain !important;
+        display: block !important;
+        margin: 0 auto !important;
+    }
+    .elementor-element-425a92a3 .pp-counter-number-wrap {
+        display: inline-flex !important;
+        align-items: baseline !important;
+        justify-content: center !important;
+        white-space: nowrap !important;
+        font-size: 40px !important;
+        font-weight: 700 !important;
+        line-height: 1.15 !important;
+        color: #820024 !important;
+        margin-bottom: 8px !important;
+    }
+    .elementor-element-425a92a3 .pp-counter-number,
+    .elementor-element-425a92a3 .pp-counter-number-suffix {
+        display: inline-block !important;
+        color: #820024 !important;
+        line-height: 1.15 !important;
+    }
+    .elementor-element-425a92a3 .pp-counter-num-divider-wrap {
+        margin-bottom: 10px !important;
+        line-height: 0 !important;
+        text-align: center !important;
+    }
+    .elementor-element-425a92a3 .pp-counter-num-divider {
+        display: inline-block !important;
+        border-bottom: 2px solid #222222 !important;
+        width: 50px !important;
+    }
+    .elementor-element-425a92a3 .pp-counter-title {
+        color: #000000 !important;
+        font-size: 20px !important;
+        font-weight: 600 !important;
+        line-height: 1.3 !important;
+    }
+    @media (max-width: 767px) {
+        .elementor-element-425a92a3 .pp-dual-heading {
+            text-align: center !important;
+        }
+    }
     @if(isset($heroSlides) && $heroSlides->isNotEmpty())
         @foreach($heroSlides as $idx => $sl)
             .sd-hero-slide-{{ $idx }} .swiper-slide-bg {
@@ -246,24 +322,25 @@
 													</div>
 												</div>
 												@foreach($counters as $cIdx => $cnt)
-												<div class="elementor-column elementor-col-25 elementor-top-column elementor-element {{ ['elementor-element-7d601044', 'elementor-element-44f13a04', 'elementor-element-6f06cb8f'][$cIdx % 3] }}" data-element_type="column">
+												@php
+													$colId = ['7d601044', '44f13a04', '6f06cb8f'][$cIdx % 3];
+													$widId = ['32890997', '127fea33', '534f0d7'][$cIdx % 3];
+												@endphp
+												<div class="elementor-column elementor-col-25 elementor-top-column elementor-element elementor-element-{{ $colId }}" data-id="{{ $colId }}" data-element_type="column">
 													<div class="elementor-column-wrap elementor-element-populated">
 														<div class="elementor-widget-wrap">
-															<div class="elementor-element elementor-widget elementor-widget-pp-counter">
+															<div class="elementor-element elementor-element-{{ $widId }} elementor-widget elementor-widget-pp-counter" data-id="{{ $widId }}" data-element_type="widget" data-widget_type="pp-counter.default">
 																<div class="elementor-widget-container">
 																	<div class="pp-counter-container">
-																		<div class="pp-counter pp-counter-layout-1">
+																		<div class="pp-counter pp-counter-{{ $widId }} pp-counter-layout-1" data-target=".pp-counter-number-{{ $widId }}">
 																			<span class="pp-counter-icon-wrap">
 																				<span class="pp-counter-icon pp-counter-icon-img">
-																					<img loading="lazy" decoding="async" width="512" height="512" src="{{ asset(ltrim($cnt['icon'] ?? '', '/')) }}" class="attachment-full size-full" alt="" />
+																					<img loading="lazy" decoding="async" width="80" height="80" src="{{ asset(ltrim($cnt['icon'] ?? '', '/')) }}" class="attachment-full size-full" alt="{{ $cnt['label'] ?? '' }}" />
 																				</span>
 																			</span>
 																			<div class="pp-counter-number-title-wrap">
 																				<div class="pp-counter-number-wrap">
-																					<div class="pp-counter-number" data-from="0" data-to="{{ $cnt['value'] ?? 0 }}" data-speed="1500" data-separator="yes" data-separator-char="">{{ $cnt['value'] ?? 0 }}</div>
-																					@if(!empty($cnt['suffix']))
-																						<span class="pp-counter-number-suffix">{{ $cnt['suffix'] }}</span>
-																					@endif
+																					<div class="pp-counter-number pp-counter-number-{{ $widId }}" data-from="0" data-to="{{ $cnt['value'] ?? 0 }}" data-speed="1500" data-separator="yes" data-separator-char="">{{ $cnt['value'] ?? 0 }}</div>@if(!empty($cnt['suffix']))<span class="pp-counter-number-suffix">{{ $cnt['suffix'] }}</span>@endif
 																				</div>
 																				<div class="pp-counter-num-divider-wrap"><span class="pp-counter-num-divider"></span></div>
 																				<div class="pp-counter-title-wrap"><div class="pp-counter-title">{{ $cnt['label'] ?? '' }}</div></div>
