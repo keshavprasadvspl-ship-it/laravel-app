@@ -5,6 +5,14 @@
 
     RewriteEngine On
 
+    # Block abusive scraper subnets & aggressive SEO/AI bots before booting PHP/MySQL
+    RewriteCond %{REMOTE_ADDR} ^161\.115\.141\. [OR]
+    RewriteCond %{HTTP_USER_AGENT} (AhrefsBot|SemrushBot|MJ12bot|DotBot|BLEXBot|Bytespider|PetalBot|GPTBot|ClaudeBot|CCBot|DataForSeoBot|Barkrowler|MegaIndex|ImagesiftBot) [NC]
+    RewriteRule .* - [F,L]
+
+    # Reject legacy WordPress probe endpoints cleanly without touching PHP/MySQL
+    RewriteRule ^(wp-login\.php|xmlrpc\.php|wp-cron\.php)$ - [F,L]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
@@ -17,7 +25,7 @@
     RewriteCond %{REQUEST_METHOD} !^(POST|PUT|DELETE|PATCH)$ [NC]
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteCond %{REQUEST_URI} !^/(api|webhook|system|uploads|wp-content|admin) [NC]
+    RewriteCond %{REQUEST_URI} !^/(api|webhook|system|uploads|wp-content|admin|\.well-known) [NC]
     RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]{2,5}$
     RewriteCond %{REQUEST_URI} !/$
     RewriteRule ^(.*)$ /$1/ [L,R=301]

@@ -4,7 +4,6 @@ namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\View;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Pagination\Paginator;
 use App\Models\Setting;
 
@@ -28,10 +27,8 @@ class AppServiceProvider extends ServiceProvider
         Paginator::useBootstrapFive();
 
         try {
-            if (Schema::hasTable('settings')) {
-                $allSettings = Setting::all()->pluck('value', 'key')->toArray();
-                View::share('siteSettings', $allSettings);
-            }
+            $allSettings = Setting::allMap();
+            View::share('siteSettings', $allSettings);
         } catch (\Throwable $e) {
             View::share('siteSettings', []);
         }

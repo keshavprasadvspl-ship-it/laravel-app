@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Redirect;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 
 class RedirectController extends Controller
 {
@@ -36,6 +37,7 @@ class RedirectController extends Controller
         $validated['source_pattern'] = ltrim($validated['source_pattern'], '/');
 
         Redirect::create($validated);
+        Cache::forget('rankmath.redirects.map');
 
         return back()->with('success', 'URL Redirect rule created successfully!');
     }
@@ -51,6 +53,7 @@ class RedirectController extends Controller
         $validated['source_pattern'] = ltrim($validated['source_pattern'], '/');
 
         $redirect->update($validated);
+        Cache::forget('rankmath.redirects.map');
 
         return back()->with('success', 'URL Redirect rule updated successfully!');
     }
@@ -58,6 +61,7 @@ class RedirectController extends Controller
     public function destroy(Redirect $redirect)
     {
         $redirect->delete();
+        Cache::forget('rankmath.redirects.map');
         return back()->with('success', 'URL Redirect rule deleted successfully!');
     }
 }
